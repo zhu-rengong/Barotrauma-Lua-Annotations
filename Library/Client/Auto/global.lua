@@ -53,6 +53,11 @@ CS = {
         Ugc = {}
     },
     System = {
+        Collections = {
+            Concurrent = {},
+            Generic = {},
+            Immutable = {}
+        },
         Net = {},
         Text = {},
         Xml = {
@@ -350,69 +355,123 @@ CS = {
 
 ---@class System.ArgumentException
 
----@class System.Array
+---@class System.AttributeUsageAttribute
 
----@class System.Attribute
+---@class System.Collections.Concurrent.ConcurrentBag.WorkStealingQueue<T>
 
----@class System.CharEnumerator
+---@class System.Collections.Concurrent.ConcurrentDictionary.Node<TKey, TValue>
 
----@class System.Collections.Concurrent.ConcurrentBag<T>
+---@class System.Collections.Concurrent.ConcurrentDictionary.Tables<TKey, TValue>
 
----@class System.Collections.Concurrent.ConcurrentDictionary<TKey, TValue>
+---@class System.Collections.Concurrent.ConcurrentQueueSegment<T>
 
----@class System.Collections.Concurrent.ConcurrentQueue<T>
+---@class System.Collections.Concurrent.IProducerConsumerCollection<T>
 
----@class System.Collections.Generic.Dictionary<TKey, TValue>
+---@class System.Collections.DictionaryEntry
 
----@class System.Collections.Generic.HashSet<T>
+---@class System.Collections.Generic.Dictionary.Entry<TKey, TValue>
 
----@class System.Collections.Generic.ICollection<T>
+---@class System.Collections.Generic.Dictionary.Enumerator<TKey, TValue>
 
----@class System.Collections.Generic.IDictionary<TKey, TValue>
+---@class System.Collections.Generic.Dictionary.KeyCollection<TKey, TValue>
 
----@class System.Collections.Generic.IEnumerable<T>
+---@class System.Collections.Generic.Dictionary.ValueCollection<TKey, TValue>
 
----@class System.Collections.Generic.IEnumerator<T>
+---@class System.Collections.Generic.HashSet.Entry<T>
 
----@class System.Collections.Generic.IList<T>
+---@class System.Collections.Generic.HashSet.Enumerator<T>
 
----@class System.Collections.Generic.IReadOnlyCollection<T>
+---@class System.Collections.Generic.IHashKeyCollection<TKey>
 
----@class System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>
+---@class System.Collections.Generic.InsertionBehavior
 
----@class System.Collections.Generic.IReadOnlyList<T>
+---@class System.Collections.Generic.LinkedList.Enumerator<T>
 
----@class System.Collections.Generic.IReadOnlySet<T>
+---@class System.Collections.Generic.LinkedListNode<T>
 
----@class System.Collections.Generic.KeyValuePair<TKey, TValue>
+---@class System.Collections.Generic.List.Enumerator<T>
 
----@class System.Collections.Generic.LinkedList<T>
+---@class System.Collections.Generic.PriorityQueue.UnorderedItemsCollection<TElement, TPriority>
 
----@class System.Collections.Generic.List<T>
+---@class System.Collections.Generic.Queue.Enumerator<T>
 
----@class System.Collections.Generic.PriorityQueue<TElement, TPriority>
+---@class System.Collections.Generic.SortedList.KeyList<TKey, TValue>
 
----@class System.Collections.Generic.Queue<T>
+---@class System.Collections.Generic.SortedList.ValueList<TKey, TValue>
 
----@class System.Collections.Generic.SortedList<TKey, TValue>
-
----@class System.Collections.Generic.Stack<T>
+---@class System.Collections.Generic.Stack.Enumerator<T>
 
 ---@class System.Collections.Generic.ValueListBuilder<T>
 
----@class System.Collections.IDictionary
+---@class System.Collections.ICollection
 
----@class System.Collections.IEnumerable
+---@class System.Collections.IComparer
 
----@class System.Collections.IEnumerator
+---@class System.Collections.IDictionaryEnumerator
 
----@class System.Collections.Immutable.ImmutableArray<T>
+---@class System.Collections.IEqualityComparer
 
----@class System.Collections.Immutable.ImmutableDictionary<TKey, TValue>
+---@class System.Collections.IList
 
----@class System.Collections.Immutable.ImmutableHashSet<T>
+---@class System.Collections.IStructuralComparable
 
----@class System.Collections.Immutable.ImmutableList<T>
+---@class System.Collections.IStructuralEquatable
+
+---@class System.Collections.Immutable.IBinaryTree
+
+---@class System.Collections.Immutable.IImmutableArray
+
+---@class System.Collections.Immutable.IImmutableDictionary<TKey, TValue>
+
+---@class System.Collections.Immutable.IImmutableDictionaryInternal<TKey, TValue>
+
+---@class System.Collections.Immutable.IImmutableList<T>
+
+---@class System.Collections.Immutable.IImmutableListQueries<T>
+
+---@class System.Collections.Immutable.IImmutableSet<T>
+
+---@class System.Collections.Immutable.IOrderedCollection<T>
+
+---@class System.Collections.Immutable.IStrongEnumerable<T, TEnumerator>
+
+---@class System.Collections.Immutable.ImmutableArray.Builder<T>
+
+---@class System.Collections.Immutable.ImmutableArray.Enumerator<T>
+
+---@class System.Collections.Immutable.ImmutableDictionary.Builder<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableDictionary.Comparers<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableDictionary.Enumerator<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableDictionary.HashBucket<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior
+
+---@class System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
+
+---@class System.Collections.Immutable.ImmutableHashSet.Builder<T>
+
+---@class System.Collections.Immutable.ImmutableHashSet.Enumerator<T>
+
+---@class System.Collections.Immutable.ImmutableHashSet.HashBucket<T>
+
+---@class System.Collections.Immutable.ImmutableHashSet.MutationInput<T>
+
+---@class System.Collections.Immutable.ImmutableHashSet.MutationResult<T>
+
+---@class System.Collections.Immutable.ImmutableList.Builder<T>
+
+---@class System.Collections.Immutable.ImmutableList.Enumerator<T>
+
+---@class System.Collections.Immutable.ImmutableList.Node<T>
+
+---@class System.Collections.Immutable.SortedInt32KeyNode<TValue>
+
+---@class System.Collections.ObjectModel.ReadOnlyCollection<T>
 
 ---@class System.ConsoleCancelEventArgs
 
@@ -610,6 +669,8 @@ CS = {
 
 ---@class System.Reflection.ConstructorInfo
 
+---@class System.Reflection.CorElementType
+
 ---@class System.Reflection.Emit.ILGenerator
 
 ---@class System.Reflection.Emit.ModuleBuilder
@@ -635,6 +696,8 @@ CS = {
 ---@class System.Reflection.MethodInfo
 
 ---@class System.Reflection.Module
+
+---@class System.Reflection.ParameterInfo
 
 ---@class System.Reflection.ParameterModifier
 

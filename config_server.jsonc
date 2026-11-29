@@ -30,6 +30,60 @@
 
         "System.TimeSpan",
         "System.Exception",
+
+        "System.Array",
+        "System.Attribute",
+        "System.CharEnumerator",
+
+        // Collection interfaces and base types forwarded by System.Runtime.
+        "System.Collections.Generic.ICollection`1",
+        "System.Collections.Generic.IComparer`1",
+        "System.Collections.Generic.IDictionary`2",
+        "System.Collections.Generic.IEnumerable`1",
+        "System.Collections.Generic.IEnumerator`1",
+        "System.Collections.Generic.IEqualityComparer`1",
+        "System.Collections.Generic.IList`1",
+        "System.Collections.Generic.IReadOnlyCollection`1",
+        "System.Collections.Generic.IReadOnlyDictionary`2",
+        "System.Collections.Generic.IReadOnlyList`1",
+        "System.Collections.Generic.IReadOnlySet`1",
+        "System.Collections.Generic.ISet`1",
+        "System.Collections.Generic.KeyValuePair`2",
+        "System.Collections.IDictionary",
+        "System.Collections.IEnumerable",
+        "System.Collections.IEnumerator",
+      ]
+    },
+    {
+      // System.Collections defines LinkedList/PriorityQueue/SortedList/Stack and forwards
+      // List/Dictionary/HashSet/Queue from System.Private.CoreLib.
+      "path": "G:/SteamLibrary/steamapps/common/Barotrauma/System.Collections.dll",
+      "types": [
+        "System.Collections.Generic.Dictionary`2",
+        "System.Collections.Generic.HashSet`1",
+        "System.Collections.Generic.LinkedList`1",
+        "System.Collections.Generic.List`1",
+        "System.Collections.Generic.PriorityQueue`2",
+        "System.Collections.Generic.Queue`1",
+        "System.Collections.Generic.SortedList`2",
+        "System.Collections.Generic.Stack`1",
+      ]
+    },
+    {
+      "path": "G:/SteamLibrary/steamapps/common/Barotrauma/System.Collections.Concurrent.dll",
+      "types": [
+        "System.Collections.Concurrent.ConcurrentBag`1",
+        "System.Collections.Concurrent.ConcurrentDictionary`2",
+        "System.Collections.Concurrent.ConcurrentQueue`1",
+      ]
+    },
+    {
+      "path": "G:/SteamLibrary/steamapps/common/Barotrauma/System.Collections.Immutable.dll",
+      "types": [
+        "System.Collections.Immutable.ImmutableArray`1",
+        "System.Collections.Immutable.ImmutableDictionary`2",
+        "System.Collections.Immutable.ImmutableHashSet`1",
+        "System.Collections.Immutable.ImmutableList`1",
       ]
     },
     {

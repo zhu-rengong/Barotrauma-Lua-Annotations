@@ -2,6 +2,745 @@
 --- Auto-generated from System.Runtime
 --- Namespace: System
 
+---@class System.Array: System.Object, System.ICloneable, System.Collections.IList, System.Collections.ICollection, System.Collections.IEnumerable, System.Collections.IStructuralComparable, System.Collections.IStructuralEquatable
+---@field Length System.Int32
+---@field package NativeLength System.UIntPtr
+---@field LongLength System.Int64
+---@field Rank System.Int32
+---@field private ["System.Collections.ICollection.Count"] System.Int32
+---@field SyncRoot System.Object
+---@field IsReadOnly System.Boolean
+---@field IsFixedSize System.Boolean
+---@field IsSynchronized System.Boolean
+---@field MaxLength System.Int32
+---@field [System.Int32] System.Object
+CS.System.Array = {}
+
+---@private
+---@nodiscard
+---@param elementType System.RuntimeType
+---@param rank System.Int32
+---@param pLengths userdata
+---@param pLowerBounds userdata
+---@return System.Array
+function CS.System.Array.InternalCreate(elementType, rank, pLengths, pLowerBounds) end
+
+---@private
+---@param sourceArray System.Array
+---@param sourceIndex System.Int32
+---@param destinationArray System.Array
+---@param destinationIndex System.Int32
+---@param length System.Int32
+---@param reliable System.Boolean
+function CS.System.Array.CopyImpl(sourceArray, sourceIndex, destinationArray, destinationIndex, length, reliable) end
+
+---@private
+---@nodiscard
+---@param sourceArray System.Array
+---@param destinationArray System.Array
+---@return System.Boolean
+function CS.System.Array.IsSimpleCopy(sourceArray, destinationArray) end
+
+---@private
+---@param sourceArray System.Array
+---@param sourceIndex System.Int32
+---@param destinationArray System.Array
+---@param destinationIndex System.Int32
+---@param length System.Int32
+function CS.System.Array.CopySlow(sourceArray, sourceIndex, destinationArray, destinationIndex, length) end
+
+---@param sourceArray System.Array
+---@param sourceIndex System.Int32
+---@param destinationArray System.Array
+---@param destinationIndex System.Int32
+---@param length System.Int32
+function CS.System.Array.ConstrainedCopy(sourceArray, sourceIndex, destinationArray, destinationIndex, length) end
+
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32)
+---@param array System.Array
+function CS.System.Array.Clear(array) end
+
+---@private
+---@nodiscard
+---@overload fun(indices: System.ReadOnlySpan<System.Int32>): System.IntPtr
+---@param rawIndex System.Int32
+---@return System.IntPtr
+function CS.System.Array.GetFlattenedIndex(rawIndex) end
+
+---@package
+---@nodiscard
+---@param flattenedIndex System.IntPtr
+---@return System.Object
+function CS.System.Array.InternalGetValue(flattenedIndex) end
+
+---@private
+---@param value System.Object
+---@param flattenedIndex System.IntPtr
+function CS.System.Array.InternalSetValue(value, flattenedIndex) end
+
+---@nodiscard
+---@param dimension System.Int32
+---@return System.Int32
+function CS.System.Array.GetLength(dimension) end
+
+---@nodiscard
+---@param dimension System.Int32
+---@return System.Int32
+function CS.System.Array.GetUpperBound(dimension) end
+
+---@nodiscard
+---@param dimension System.Int32
+---@return System.Int32
+function CS.System.Array.GetLowerBound(dimension) end
+
+---@package
+---@nodiscard
+---@return System.Reflection.CorElementType
+function CS.System.Array.GetCorElementTypeOfElementType() end
+
+---@private
+---@nodiscard
+---@param value System.Object
+---@return System.Boolean
+function CS.System.Array.IsValueOfElementType(value) end
+
+function CS.System.Array.Initialize() end
+
+---@nodiscard
+---@overload fun(elementType: System.Type, ...: System.Int32): System.Array
+---@overload fun(elementType: System.Type, ...: System.Int64): System.Array
+---@overload fun(elementType: System.Type, length1: System.Int32, length2: System.Int32): System.Array
+---@overload fun(elementType: System.Type, lengths: System.Int32[], lowerBounds: System.Int32[]): System.Array
+---@overload fun(elementType: System.Type, length1: System.Int32, length2: System.Int32, length3: System.Int32): System.Array
+---@param elementType System.Type
+---@param length System.Int32
+---@return System.Array
+function CS.System.Array.CreateInstance(elementType, length) end
+
+---@overload fun(sourceArray: System.Array, destinationArray: System.Array, length: System.Int32)
+---@overload fun(sourceArray: System.Array, sourceIndex: System.Int64, destinationArray: System.Array, destinationIndex: System.Int64, length: System.Int64)
+---@overload fun(sourceArray: System.Array, sourceIndex: System.Int32, destinationArray: System.Array, destinationIndex: System.Int32, length: System.Int32)
+---@param sourceArray System.Array
+---@param destinationArray System.Array
+---@param length System.Int64
+function CS.System.Array.Copy(sourceArray, destinationArray, length) end
+
+---@nodiscard
+---@overload fun(index: System.Int32): System.Object
+---@overload fun(index: System.Int64): System.Object
+---@overload fun(...: System.Int64): System.Object
+---@overload fun(index1: System.Int32, index2: System.Int32): System.Object
+---@overload fun(index1: System.Int64, index2: System.Int64): System.Object
+---@overload fun(index1: System.Int32, index2: System.Int32, index3: System.Int32): System.Object
+---@overload fun(index1: System.Int64, index2: System.Int64, index3: System.Int64): System.Object
+---@param ... System.Int32
+---@return System.Object
+function CS.System.Array.GetValue(...) end
+
+---@overload fun(value: System.Object, ...: System.Int32)
+---@overload fun(value: System.Object, index: System.Int64)
+---@overload fun(value: System.Object, ...: System.Int64)
+---@overload fun(value: System.Object, index1: System.Int32, index2: System.Int32)
+---@overload fun(value: System.Object, index1: System.Int64, index2: System.Int64)
+---@overload fun(value: System.Object, index1: System.Int32, index2: System.Int32, index3: System.Int32)
+---@overload fun(value: System.Object, index1: System.Int64, index2: System.Int64, index3: System.Int64)
+---@param value System.Object
+---@param index System.Int32
+function CS.System.Array.SetValue(value, index) end
+
+---@private
+---@nodiscard
+---@param low System.Int32
+---@param hi System.Int32
+---@return System.Int32
+function CS.System.Array.GetMedian(low, hi) end
+
+---@nodiscard
+---@param dimension System.Int32
+---@return System.Int64
+function CS.System.Array.GetLongLength(dimension) end
+
+---@private
+---@nodiscard
+---@param value System.Object
+---@return System.Int32
+function CS.System.Array.Add(value) end
+
+---@private
+---@nodiscard
+---@param value System.Object
+---@return System.Boolean
+function CS.System.Array.Contains(value) end
+
+---@private
+function CS.System.Array.Clear() end
+
+---@private
+---@nodiscard
+---@param value System.Object
+---@return System.Int32
+function CS.System.Array.IndexOf(value) end
+
+---@private
+---@param index System.Int32
+---@param value System.Object
+function CS.System.Array.Insert(index, value) end
+
+---@private
+---@param value System.Object
+function CS.System.Array.Remove(value) end
+
+---@private
+---@param index System.Int32
+function CS.System.Array.RemoveAt(index) end
+
+---@nodiscard
+---@return System.Object
+function CS.System.Array.Clone() end
+
+---@private
+---@nodiscard
+---@param other System.Object
+---@param comparer System.Collections.IComparer
+---@return System.Int32
+function CS.System.Array.CompareTo(other, comparer) end
+
+---@private
+---@nodiscard
+---@param other System.Object
+---@param comparer System.Collections.IEqualityComparer
+---@return System.Boolean
+function CS.System.Array.Equals(other, comparer) end
+
+---@private
+---@nodiscard
+---@param comparer System.Collections.IEqualityComparer
+---@return System.Int32
+function CS.System.Array.GetHashCode(comparer) end
+
+---@nodiscard
+---@overload fun(array: System.Array, value: System.Object, comparer: System.Collections.IComparer): System.Int32
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32, value: System.Object): System.Int32
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32, value: System.Object, comparer: System.Collections.IComparer): System.Int32
+---@param array System.Array
+---@param value System.Object
+---@return System.Int32
+function CS.System.Array.BinarySearch(array, value) end
+
+---@overload fun(array: System.Array, index: System.Int64)
+---@param array System.Array
+---@param index System.Int32
+function CS.System.Array.CopyTo(array, index) end
+
+---@nodiscard
+---@overload fun(array: System.Array, value: System.Object, startIndex: System.Int32): System.Int32
+---@overload fun(array: System.Array, value: System.Object, startIndex: System.Int32, count: System.Int32): System.Int32
+---@param array System.Array
+---@param value System.Object
+---@return System.Int32
+function CS.System.Array.IndexOf(array, value) end
+
+---@nodiscard
+---@overload fun(array: System.Array, value: System.Object, startIndex: System.Int32): System.Int32
+---@overload fun(array: System.Array, value: System.Object, startIndex: System.Int32, count: System.Int32): System.Int32
+---@param array System.Array
+---@param value System.Object
+---@return System.Int32
+function CS.System.Array.LastIndexOf(array, value) end
+
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32)
+---@param array System.Array
+function CS.System.Array.Reverse(array) end
+
+---@overload fun(keys: System.Array, items: System.Array)
+---@overload fun(array: System.Array, comparer: System.Collections.IComparer)
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32)
+---@overload fun(keys: System.Array, items: System.Array, comparer: System.Collections.IComparer)
+---@overload fun(keys: System.Array, items: System.Array, index: System.Int32, length: System.Int32)
+---@overload fun(array: System.Array, index: System.Int32, length: System.Int32, comparer: System.Collections.IComparer)
+---@overload fun(keys: System.Array, items: System.Array, index: System.Int32, length: System.Int32, comparer: System.Collections.IComparer)
+---@param array System.Array
+function CS.System.Array.Sort(array) end
+
+---@nodiscard
+---@return System.Collections.IEnumerator
+function CS.System.Array.GetEnumerator() end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@return System.Collections.ObjectModel.ReadOnlyCollection<T>
+function CS.System.Array.AsReadOnly(generic0, array) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param newSize System.Int32
+function CS.System.Array.Resize(generic0, array, newSize) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@return System.Int32
+function CS.System.Array.BinarySearch(generic0, array, value) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param comparer System.Collections.Generic.IComparer<T>
+---@return System.Int32
+function CS.System.Array.BinarySearch(generic0, array, value, comparer) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param index System.Int32
+---@param length System.Int32
+---@param value T
+---@return System.Int32
+function CS.System.Array.BinarySearch(generic0, array, index, length, value) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param index System.Int32
+---@param length System.Int32
+---@param value T
+---@param comparer System.Collections.Generic.IComparer<T>
+---@return System.Int32
+function CS.System.Array.BinarySearch(generic0, array, index, length, value, comparer) end
+
+---@nodiscard
+---@generic TInput
+---@generic TOutput
+---@param generic0 userdata
+---@param generic1 userdata
+---@param array TInput[]
+---@param converter fun(input: TInput): TOutput
+---@return TOutput[]
+function CS.System.Array.ConvertAll(generic0, generic1, array, converter) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@return T[]
+function CS.System.Array.Empty(generic0) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return System.Boolean
+function CS.System.Array.Exists(generic0, array, match) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+function CS.System.Array.Fill(generic0, array, value) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param startIndex System.Int32
+---@param count System.Int32
+function CS.System.Array.Fill(generic0, array, value, startIndex, count) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return T
+function CS.System.Array.Find(generic0, array, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return T[]
+function CS.System.Array.FindAll(generic0, array, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindIndex(generic0, array, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param startIndex System.Int32
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindIndex(generic0, array, startIndex, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param startIndex System.Int32
+---@param count System.Int32
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindIndex(generic0, array, startIndex, count, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return T
+function CS.System.Array.FindLast(generic0, array, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindLastIndex(generic0, array, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param startIndex System.Int32
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindLastIndex(generic0, array, startIndex, match) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param startIndex System.Int32
+---@param count System.Int32
+---@param match fun(obj: T): System.Boolean
+---@return System.Int32
+function CS.System.Array.FindLastIndex(generic0, array, startIndex, count, match) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param action fun(obj: T)
+function CS.System.Array.ForEach(generic0, array, action) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@return System.Int32
+function CS.System.Array.IndexOf(generic0, array, value) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param startIndex System.Int32
+---@return System.Int32
+function CS.System.Array.IndexOf(generic0, array, value, startIndex) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param startIndex System.Int32
+---@param count System.Int32
+---@return System.Int32
+function CS.System.Array.IndexOf(generic0, array, value, startIndex, count) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@return System.Int32
+function CS.System.Array.LastIndexOf(generic0, array, value) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param startIndex System.Int32
+---@return System.Int32
+function CS.System.Array.LastIndexOf(generic0, array, value, startIndex) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param value T
+---@param startIndex System.Int32
+---@param count System.Int32
+---@return System.Int32
+function CS.System.Array.LastIndexOf(generic0, array, value, startIndex, count) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+function CS.System.Array.Reverse(generic0, array) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param index System.Int32
+---@param length System.Int32
+function CS.System.Array.Reverse(generic0, array, index, length) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+function CS.System.Array.Sort(generic0, array) end
+
+---@generic TKey
+---@generic TValue
+---@param generic0 userdata
+---@param generic1 userdata
+---@param keys TKey[]
+---@param items TValue[]
+function CS.System.Array.Sort(generic0, generic1, keys, items) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param index System.Int32
+---@param length System.Int32
+function CS.System.Array.Sort(generic0, array, index, length) end
+
+---@generic TKey
+---@generic TValue
+---@param generic0 userdata
+---@param generic1 userdata
+---@param keys TKey[]
+---@param items TValue[]
+---@param index System.Int32
+---@param length System.Int32
+function CS.System.Array.Sort(generic0, generic1, keys, items, index, length) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param comparer System.Collections.Generic.IComparer<T>
+function CS.System.Array.Sort(generic0, array, comparer) end
+
+---@generic TKey
+---@generic TValue
+---@param generic0 userdata
+---@param generic1 userdata
+---@param keys TKey[]
+---@param items TValue[]
+---@param comparer System.Collections.Generic.IComparer<TKey>
+function CS.System.Array.Sort(generic0, generic1, keys, items, comparer) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param index System.Int32
+---@param length System.Int32
+---@param comparer System.Collections.Generic.IComparer<T>
+function CS.System.Array.Sort(generic0, array, index, length, comparer) end
+
+---@generic TKey
+---@generic TValue
+---@param generic0 userdata
+---@param generic1 userdata
+---@param keys TKey[]
+---@param items TValue[]
+---@param index System.Int32
+---@param length System.Int32
+---@param comparer System.Collections.Generic.IComparer<TKey>
+function CS.System.Array.Sort(generic0, generic1, keys, items, index, length, comparer) end
+
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param comparison fun(x: T, y: T): System.Int32
+function CS.System.Array.Sort(generic0, array, comparison) end
+
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array T[]
+---@param match fun(obj: T): System.Boolean
+---@return System.Boolean
+function CS.System.Array.TrueForAll(generic0, array, match) end
+
+---@private
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param array System.Array
+---@param adjustedIndex System.Int32
+---@param length System.Int32
+---@return System.Span<T>
+function CS.System.Array.UnsafeArrayAsSpan(generic0, array, adjustedIndex, length) end
+
+---@class System.Attribute: System.Object
+---@field TypeId System.Object
+CS.System.Attribute = {}
+
+---@private
+---@nodiscard
+---@overload fun(element: System.Reflection.EventInfo, type: System.Type, inherit: System.Boolean): (System.Attribute[])
+---@param element System.Reflection.PropertyInfo
+---@param type System.Type
+---@param inherit System.Boolean
+---@return System.Attribute[]
+function CS.System.Attribute.InternalGetCustomAttributes(element, type, inherit) end
+
+---@private
+---@nodiscard
+---@overload fun(element: System.Reflection.EventInfo, attributeType: System.Type, inherit: System.Boolean): System.Boolean
+---@param element System.Reflection.PropertyInfo
+---@param attributeType System.Type
+---@param inherit System.Boolean
+---@return System.Boolean
+function CS.System.Attribute.InternalIsDefined(element, attributeType, inherit) end
+
+---@private
+---@nodiscard
+---@overload fun(param: System.Reflection.ParameterInfo): System.Reflection.ParameterInfo
+---@overload fun(property: System.Reflection.PropertyInfo, propertyParameters: System.Type[]): System.Reflection.PropertyInfo
+---@param ev System.Reflection.EventInfo
+---@return System.Reflection.EventInfo
+function CS.System.Attribute.GetParentDefinition(ev) end
+
+---@private
+---@nodiscard
+---@param param System.Reflection.ParameterInfo
+---@param type System.Type
+---@param inherit System.Boolean
+---@return System.Attribute[]
+function CS.System.Attribute.InternalParamGetCustomAttributes(param, type, inherit) end
+
+---@private
+---@nodiscard
+---@param param System.Reflection.ParameterInfo
+---@param type System.Type
+---@param inherit System.Boolean
+---@return System.Boolean
+function CS.System.Attribute.InternalParamIsDefined(param, type, inherit) end
+
+---@private
+---@param attributeList System.Collections.Generic.List<System.Attribute>
+---@param attributes System.Attribute[]
+---@param types System.Collections.Generic.Dictionary<System.Type, System.AttributeUsageAttribute>
+function CS.System.Attribute.CopyToAttributeList(attributeList, attributes, types) end
+
+---@private
+---@nodiscard
+---@param element System.Reflection.PropertyInfo
+---@return System.Type[]
+function CS.System.Attribute.GetIndexParameterTypes(element) end
+
+---@private
+---@param attributeList System.Collections.Generic.List<System.Attribute>
+---@param attributes System.Attribute[]
+---@param types System.Collections.Generic.Dictionary<System.Type, System.AttributeUsageAttribute>
+function CS.System.Attribute.AddAttributesToList(attributeList, attributes, types) end
+
+---@private
+---@nodiscard
+---@param type System.Type
+---@return System.AttributeUsageAttribute
+function CS.System.Attribute.InternalGetAttributeUsage(type) end
+
+---@private
+---@nodiscard
+---@param elementType System.Type
+---@param elementCount System.Int32
+---@return System.Attribute[]
+function CS.System.Attribute.CreateAttributeArrayHelper(elementType, elementCount) end
+
+---@nodiscard
+---@overload fun(element: System.Reflection.ParameterInfo): (System.Attribute[])
+---@overload fun(element: System.Reflection.Module): (System.Attribute[])
+---@overload fun(element: System.Reflection.Assembly): (System.Attribute[])
+---@overload fun(element: System.Reflection.MemberInfo, attributeType: System.Type): (System.Attribute[])
+---@overload fun(element: System.Reflection.MemberInfo, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type): (System.Attribute[])
+---@overload fun(element: System.Reflection.ParameterInfo, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type): (System.Attribute[])
+---@overload fun(element: System.Reflection.Module, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type): (System.Attribute[])
+---@overload fun(element: System.Reflection.Assembly, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.MemberInfo, attributeType: System.Type, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type, inherit: System.Boolean): (System.Attribute[])
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type, inherit: System.Boolean): (System.Attribute[])
+---@param element System.Reflection.MemberInfo
+---@return System.Attribute[]
+function CS.System.Attribute.GetCustomAttributes(element) end
+
+---@nodiscard
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type): System.Boolean
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type): System.Boolean
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type): System.Boolean
+---@overload fun(element: System.Reflection.MemberInfo, attributeType: System.Type, inherit: System.Boolean): System.Boolean
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type, inherit: System.Boolean): System.Boolean
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type, inherit: System.Boolean): System.Boolean
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type, inherit: System.Boolean): System.Boolean
+---@param element System.Reflection.MemberInfo
+---@param attributeType System.Type
+---@return System.Boolean
+function CS.System.Attribute.IsDefined(element, attributeType) end
+
+---@nodiscard
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type): System.Attribute
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type): System.Attribute
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type): System.Attribute
+---@overload fun(element: System.Reflection.MemberInfo, attributeType: System.Type, inherit: System.Boolean): System.Attribute
+---@overload fun(element: System.Reflection.ParameterInfo, attributeType: System.Type, inherit: System.Boolean): System.Attribute
+---@overload fun(element: System.Reflection.Module, attributeType: System.Type, inherit: System.Boolean): System.Attribute
+---@overload fun(element: System.Reflection.Assembly, attributeType: System.Type, inherit: System.Boolean): System.Attribute
+---@param element System.Reflection.MemberInfo
+---@param attributeType System.Type
+---@return System.Attribute
+function CS.System.Attribute.GetCustomAttribute(element, attributeType) end
+
+---@nodiscard
+---@param obj System.Object
+---@return System.Boolean
+function CS.System.Attribute.Equals(obj) end
+
+---@nodiscard
+---@return System.Int32
+function CS.System.Attribute.GetHashCode() end
+
+---@private
+---@nodiscard
+---@param thisValue System.Object
+---@param thatValue System.Object
+---@return System.Boolean
+function CS.System.Attribute.AreFieldValuesEqual(thisValue, thatValue) end
+
+---@nodiscard
+---@param obj System.Object
+---@return System.Boolean
+function CS.System.Attribute.Match(obj) end
+
+---@nodiscard
+---@return System.Boolean
+function CS.System.Attribute.IsDefaultAttribute() end
+
 ---@class System.Boolean: System.ValueType, boolean, System.IComparable, System.IConvertible, System.IComparable<System.Boolean>, System.IEquatable<System.Boolean>, System.ISpanParsable<System.Boolean>, System.IParsable<System.Boolean>
 ---@field private m_value System.Boolean
 ---@field TrueString System.String
@@ -1893,6 +2632,25 @@ function CS.System.Char.TryConvertToSaturating(generic0, value) end
 ---@return System.Boolean
 ---@return TOther # result
 function CS.System.Char.TryConvertToTruncating(generic0, value) end
+
+---@class System.CharEnumerator: System.Object, System.Collections.IEnumerator, System.Collections.Generic.IEnumerator<System.Char>, System.IDisposable, System.ICloneable
+---@field private ["System.Collections.IEnumerator.Current"] System.Object
+---@field Current System.Char
+---@field private _str System.String
+---@field private _index System.Int32
+CS.System.CharEnumerator = {}
+
+---@nodiscard
+---@return System.Object
+function CS.System.CharEnumerator.Clone() end
+
+---@nodiscard
+---@return System.Boolean
+function CS.System.CharEnumerator.MoveNext() end
+
+function CS.System.CharEnumerator.Dispose() end
+
+function CS.System.CharEnumerator.Reset() end
 
 ---@class System.Decimal: System.ValueType, number, System.ISpanFormattable, System.IFormattable, System.IComparable, System.IConvertible, System.IComparable<System.Decimal>, System.IEquatable<System.Decimal>, System.Runtime.Serialization.ISerializable, System.Runtime.Serialization.IDeserializationCallback, System.Numerics.IFloatingPoint<System.Decimal>, System.Numerics.IFloatingPointConstants<System.Decimal>, System.Numerics.INumberBase<System.Decimal>, System.Numerics.IAdditionOperators<System.Decimal, System.Decimal, System.Decimal>, System.Numerics.IAdditiveIdentity<System.Decimal, System.Decimal>, System.Numerics.IDecrementOperators<System.Decimal>, System.Numerics.IDivisionOperators<System.Decimal, System.Decimal, System.Decimal>, System.Numerics.IEqualityOperators<System.Decimal, System.Decimal, System.Boolean>, System.Numerics.IIncrementOperators<System.Decimal>, System.Numerics.IMultiplicativeIdentity<System.Decimal, System.Decimal>, System.Numerics.IMultiplyOperators<System.Decimal, System.Decimal, System.Decimal>, System.ISpanParsable<System.Decimal>, System.IParsable<System.Decimal>, System.Numerics.ISubtractionOperators<System.Decimal, System.Decimal, System.Decimal>, System.Numerics.IUnaryPlusOperators<System.Decimal, System.Decimal>, System.Numerics.IUnaryNegationOperators<System.Decimal, System.Decimal>, System.IUtf8SpanFormattable, System.IUtf8SpanParsable<System.Decimal>, System.Numerics.INumber<System.Decimal>, System.Numerics.IComparisonOperators<System.Decimal, System.Decimal, System.Boolean>, System.Numerics.IModulusOperators<System.Decimal, System.Decimal, System.Decimal>, System.Numerics.ISignedNumber<System.Decimal>, System.Numerics.IMinMaxValue<System.Decimal>
 ---@field Scale System.Byte
