@@ -1,8 +1,8 @@
 ---@meta
----Auto-generated from System.Net.Primitives
----Namespace: System.Net
+--- Auto-generated from System.Net.Primitives
+--- Namespace: System.Net
 
----@class System.Net.IPAddress: System.Object, System.ISpanFormattable, System.IFormattable, System.IUtf8SpanFormattable
+---@class System.Net.IPAddress: System.Object
 ---@field private IsIPv4 System.Boolean
 ---@field private IsIPv6 System.Boolean
 ---@field package PrivateAddress System.UInt32
@@ -28,189 +28,158 @@
 ---@field IPv6Loopback System.Net.IPAddress
 ---@field IPv6None System.Net.IPAddress
 ---@field private s_loopbackMappedToIPv6 System.Net.IPAddress
+---@overload fun(newAddress: System.Int64): System.Net.IPAddress
+---@overload fun(address: System.Byte[]): System.Net.IPAddress
+---@overload fun(address: System.ReadOnlySpan<System.Byte>): System.Net.IPAddress
+---@overload fun(address: System.Byte[], scopeid: System.Int64): System.Net.IPAddress
+---@overload fun(address: System.ReadOnlySpan<System.Byte>, scopeid: System.Int64): System.Net.IPAddress
 CS.System.Net.IPAddress = {}
 
 ---@private
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv4() end
-
----@private
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6() end
-
----@package
----@return System.UInt32
-function CS.System.Net.IPAddress.get_PrivateAddress() end
-
----@private
----@param value System.UInt32
-function CS.System.Net.IPAddress.set_PrivateAddress(value) end
-
----@private
----@return System.UInt32
-function CS.System.Net.IPAddress.get_PrivateScopeId() end
-
----@private
----@param value System.UInt32
-function CS.System.Net.IPAddress.set_PrivateScopeId(value) end
-
----@private
----@param address userdata | { [System.Int32]: System.Byte }
+---@nodiscard
+---@param address System.ReadOnlySpan<System.Byte>
 ---@return System.UInt16[]
 function CS.System.Net.IPAddress.ReadUInt16NumbersFromBytes(address) end
 
----@overload fun(ipSpan: (userdata | { [System.Int32]: System.Char }), address: System.Net.IPAddress): System.Boolean
+---@nodiscard
+---@overload fun(ipSpan: System.ReadOnlySpan<System.Char>): System.Boolean, System.Net.IPAddress
 ---@param ipString System.String
----@param address System.Net.IPAddress
 ---@return System.Boolean
-function CS.System.Net.IPAddress.TryParse(ipString, address) end
+---@return System.Net.IPAddress # address
+function CS.System.Net.IPAddress.TryParse(ipString) end
 
 ---@private
----@overload fun(s: (userdata | { [System.Int32]: System.Char }), provider: System.IFormatProvider, result: System.Net.IPAddress): System.Boolean
+---@nodiscard
+---@overload fun(s: System.ReadOnlySpan<System.Char>, provider: System.IFormatProvider): System.Boolean, System.Net.IPAddress
 ---@param s System.String
 ---@param provider System.IFormatProvider
----@param result System.Net.IPAddress
 ---@return System.Boolean
-function CS.System.Net.IPAddress.TryParse(s, provider, result) end
+---@return System.Net.IPAddress # result
+function CS.System.Net.IPAddress.TryParse(s, provider) end
 
----@overload fun(ipSpan: (userdata | { [System.Int32]: System.Char })): System.Net.IPAddress
+---@nodiscard
+---@overload fun(ipSpan: System.ReadOnlySpan<System.Char>): System.Net.IPAddress
 ---@param ipString System.String
 ---@return System.Net.IPAddress
 function CS.System.Net.IPAddress.Parse(ipString) end
 
 ---@private
+---@nodiscard
 ---@overload fun(s: System.String, provider: System.IFormatProvider): System.Net.IPAddress
----@param s userdata | { [System.Int32]: System.Char }
+---@param s System.ReadOnlySpan<System.Char>
 ---@param provider System.IFormatProvider
 ---@return System.Net.IPAddress
 function CS.System.Net.IPAddress.Parse(s, provider) end
 
----@param destination userdata | { [System.Int32]: System.Byte }
----@param bytesWritten System.Int32
+---@nodiscard
+---@param destination System.Span<System.Byte>
 ---@return System.Boolean
-function CS.System.Net.IPAddress.TryWriteBytes(destination, bytesWritten) end
+---@return System.Int32 # bytesWritten
+function CS.System.Net.IPAddress.TryWriteBytes(destination) end
 
 ---@private
----@param destination userdata | { [System.Int32]: System.Byte }
+---@param destination System.Span<System.Byte>
 function CS.System.Net.IPAddress.WriteIPv6Bytes(destination) end
 
 ---@private
----@param destination userdata | { [System.Int32]: System.Byte }
+---@param destination System.Span<System.Byte>
 function CS.System.Net.IPAddress.WriteIPv4Bytes(destination) end
 
+---@nodiscard
 ---@return System.Byte[]
 function CS.System.Net.IPAddress.GetAddressBytes() end
 
----@return System.Net.Sockets.AddressFamily
-function CS.System.Net.IPAddress.get_AddressFamily() end
-
----@return System.Int64
-function CS.System.Net.IPAddress.get_ScopeId() end
-
----@param value System.Int64
-function CS.System.Net.IPAddress.set_ScopeId(value) end
-
+---@nodiscard
 ---@return System.String
 function CS.System.Net.IPAddress.ToString() end
 
 ---@private
+---@nodiscard
 ---@param format System.String
 ---@param formatProvider System.IFormatProvider
 ---@return System.String
 function CS.System.Net.IPAddress.ToString(format, formatProvider) end
 
----@overload fun(utf8Destination: (userdata | { [System.Int32]: System.Byte }), bytesWritten: System.Int32): System.Boolean
----@param destination userdata | { [System.Int32]: System.Char }
----@param charsWritten System.Int32
+---@nodiscard
+---@overload fun(utf8Destination: System.Span<System.Byte>): System.Boolean, System.Int32
+---@param destination System.Span<System.Char>
 ---@return System.Boolean
-function CS.System.Net.IPAddress.TryFormat(destination, charsWritten) end
+---@return System.Int32 # charsWritten
+function CS.System.Net.IPAddress.TryFormat(destination) end
 
 ---@private
----@overload fun(utf8Destination: (userdata | { [System.Int32]: System.Byte }), bytesWritten: System.Int32, format: (userdata | { [System.Int32]: System.Char }), provider: System.IFormatProvider): System.Boolean
----@param destination userdata | { [System.Int32]: System.Char }
----@param charsWritten System.Int32
----@param format userdata | { [System.Int32]: System.Char }
+---@nodiscard
+---@overload fun(utf8Destination: System.Span<System.Byte>, format: System.ReadOnlySpan<System.Char>, provider: System.IFormatProvider): System.Boolean, System.Int32
+---@param destination System.Span<System.Char>
+---@param format System.ReadOnlySpan<System.Char>
 ---@param provider System.IFormatProvider
 ---@return System.Boolean
-function CS.System.Net.IPAddress.TryFormat(destination, charsWritten, format, provider) end
+---@return System.Int32 # charsWritten
+function CS.System.Net.IPAddress.TryFormat(destination, format, provider) end
 
+---@nodiscard
 ---@overload fun(host: System.Int32): System.Int32
 ---@overload fun(host: System.Int16): System.Int16
 ---@param host System.Int64
 ---@return System.Int64
 function CS.System.Net.IPAddress.HostToNetworkOrder(host) end
 
+---@nodiscard
 ---@overload fun(network: System.Int32): System.Int32
 ---@overload fun(network: System.Int16): System.Int16
 ---@param network System.Int64
 ---@return System.Int64
 function CS.System.Net.IPAddress.NetworkToHostOrder(network) end
 
+---@nodiscard
 ---@param address System.Net.IPAddress
 ---@return System.Boolean
 function CS.System.Net.IPAddress.IsLoopback(address) end
 
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6Multicast() end
-
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6LinkLocal() end
-
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6SiteLocal() end
-
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6Teredo() end
-
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv6UniqueLocal() end
-
----@return System.Boolean
-function CS.System.Net.IPAddress.get_IsIPv4MappedToIPv6() end
-
----@return System.Int64
-function CS.System.Net.IPAddress.get_Address() end
-
----@param value System.Int64
-function CS.System.Net.IPAddress.set_Address(value) end
-
+---@nodiscard
 ---@param comparand System.Object
 ---@return System.Boolean
 function CS.System.Net.IPAddress.Equals(comparand) end
 
 ---@package
+---@nodiscard
 ---@param comparand System.Net.IPAddress
 ---@return System.Boolean
 function CS.System.Net.IPAddress.Equals(comparand) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.System.Net.IPAddress.GetHashCode() end
 
+---@nodiscard
 ---@return System.Net.IPAddress
 function CS.System.Net.IPAddress.MapToIPv6() end
 
+---@nodiscard
 ---@return System.Net.IPAddress
 function CS.System.Net.IPAddress.MapToIPv4() end
 
 ---@private
+---@nodiscard
 ---@return System.Byte[]
 function CS.System.Net.IPAddress.ThrowAddressNullException() end
 
 ---@private
 function CS.System.Net.IPAddress.ThrowSocketOperationNotSupported() end
 
-do
----@overload fun(address: System.Byte[], scopeid: System.Int64): System.Net.IPAddress
----@overload fun(address: (userdata | { [System.Int32]: System.Byte }), scopeid: System.Int64): System.Net.IPAddress
----@overload fun(numbers: (userdata | { [System.Int32]: System.UInt16 }), scopeid: System.UInt32): System.Net.IPAddress
----@overload fun(numbers: System.UInt16[], scopeid: System.UInt32): System.Net.IPAddress
+---@private
+---@nodiscard
+---@generic TChar : System.ValueType
+---@param generic0 userdata
+---@param destination System.Span<TChar>
+---@return System.Boolean
+---@return System.Int32 # charsWritten
+function CS.System.Net.IPAddress.TryFormatCore(generic0, destination) end
+
 ---@overload fun(address: System.Byte[]): System.Net.IPAddress
----@overload fun(address: (userdata | { [System.Int32]: System.Byte })): System.Net.IPAddress
----@overload fun(): System.Net.IPAddress
+---@overload fun(address: System.ReadOnlySpan<System.Byte>): System.Net.IPAddress
+---@overload fun(address: System.Byte[], scopeid: System.Int64): System.Net.IPAddress
+---@overload fun(address: System.ReadOnlySpan<System.Byte>, scopeid: System.Int64): System.Net.IPAddress
 ---@param newAddress System.Int64
 ---@return System.Net.IPAddress
-local __ctor = function(newAddress) end
-CS.System.Net.IPAddress = __ctor
-CS.System.Net.IPAddress.__new = __ctor
-end
-
+function CS.System.Net.IPAddress.__new(newAddress) end

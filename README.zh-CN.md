@@ -2,7 +2,9 @@
 
 # Barotrauma Lua Annotations
 
-使用 [EmmyLuaDocxgen](https://github.com/zhu-rengong/EmmyLuaDocxgen/tree/luacs_baro) 工具为 [LuaCsForBarotrauma](https://github.com/evilfactory/LuaCsForBarotrauma) 生成的Lua脚本注解，提供了强大的代码提示、自动补全功能。
+使用 [EmmyLuaDocxgen](https://github.com/zhu-rengong/EmmyLuaDocxgen) 工具为 [LuaCsForBarotrauma](https://github.com/Luatrauma/LuaCsForBarotraumaPlugin) 生成的Lua脚本注解，提供了强大的代码提示、自动补全功能。
+
+基于 Barotrauma 1.15.33.2 与 LuaCs 1.0.121（客户端与服务端）生成。
 
 ## 使用
 
@@ -39,7 +41,8 @@
 			"cast-local-type",
 			"deprecated",
 			"inject-field",
-			"lowercase-global"
+			"lowercase-global",
+			"discard-returns",
 		],
 		"Lua.diagnostics.workspaceDelay": 300000,
 	}

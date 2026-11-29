@@ -133,12 +133,20 @@ function printerror(o) end
 ---@param ... string
 function setmodulepaths(...) end
 
+---@param code string
+---@param globalTable? table
+---@param codeFriendlyName? string
+---@return userdata
+function dostring(code, globalTable, codeFriendlyName) end
+
 Game = CS.Barotrauma.LuaCs.LuaGame
 Hook = CS.Barotrauma.LuaCs.EventService
-Timer = CS.Barotrauma.LuaCs.Compatibility.ILuaCsTimer
+Timer = CS.Barotrauma.LuaCsTimer
 File = CS.Barotrauma.LuaCsFile
-ConfigService = CS.Barotrauma.LuaCs.ILuaConfigService
+ConfigService = CS.Barotrauma.LuaCs.ConfigService
 Networking = CS.Barotrauma.LuaCs.NetworkingService
+Logger = CS.Barotrauma.LuaCs.LoggerService
+SettingControl = CS.Barotrauma.LuaCs.Data.ISettingControl
 
 ---@param name string
 ---@return boolean
@@ -161,8 +169,8 @@ function debug.breakpoint() end
 SERVER = false
 CLIENT = true
 
----@type table<string, MoonSharp.Interpreter.Interop.IUserDataDescriptor>
-Descriptors = {}
+---@type Barotrauma.LuaCs.SafeLuaUserDataService | Barotrauma.LuaCs.LuaUserDataService
+Descriptors = nil
 
 SByte = CS.Barotrauma.LuaSByte
 Byte = CS.Barotrauma.LuaByte

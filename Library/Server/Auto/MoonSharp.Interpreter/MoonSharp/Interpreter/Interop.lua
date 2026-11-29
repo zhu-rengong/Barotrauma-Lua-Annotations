@@ -1,18 +1,13 @@
 ---@meta
----Auto-generated from MoonSharp.Interpreter
----Namespace: MoonSharp.Interpreter.Interop
+--- Auto-generated from MoonSharp.Interpreter
+--- Namespace: MoonSharp.Interpreter.Interop
 
 ---@class MoonSharp.Interpreter.Interop.IUserDataDescriptor
 ---@field Name System.String
 ---@field Type System.Type
 CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor = {}
 
----@return System.String
-function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.get_Name() end
-
----@return System.Type
-function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.get_Type() end
-
+---@nodiscard
 ---@param script MoonSharp.Interpreter.Script
 ---@param obj System.Object
 ---@param index MoonSharp.Interpreter.DynValue
@@ -20,6 +15,7 @@ function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.get_Type() end
 ---@return MoonSharp.Interpreter.DynValue
 function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.Index(script, obj, index, isDirectIndexing) end
 
+---@nodiscard
 ---@param script MoonSharp.Interpreter.Script
 ---@param obj System.Object
 ---@param index MoonSharp.Interpreter.DynValue
@@ -28,19 +24,20 @@ function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.Index(script, obj,
 ---@return System.Boolean
 function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.SetIndex(script, obj, index, value, isDirectIndexing) end
 
+---@nodiscard
 ---@param obj System.Object
 ---@return System.String
 function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.AsString(obj) end
 
+---@nodiscard
 ---@param script MoonSharp.Interpreter.Script
 ---@param obj System.Object
 ---@param metaname System.String
 ---@return MoonSharp.Interpreter.DynValue
 function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.MetaIndex(script, obj, metaname) end
 
+---@nodiscard
 ---@param type System.Type
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.MoonSharp.Interpreter.Interop.IUserDataDescriptor.IsTypeCompatible(type, obj) end
-
-

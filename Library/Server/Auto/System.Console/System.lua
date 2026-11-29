@@ -1,6 +1,6 @@
 ---@meta
----Auto-generated from System.Console
----Namespace: System
+--- Auto-generated from System.Console
+--- Namespace: System
 
 ---@class System.Console: System.Object
 ---@field In System.IO.TextReader
@@ -41,118 +41,27 @@
 ---@field private s_cancelCallbacks fun(sender: System.Object, e: System.ConsoleCancelEventArgs)
 ---@field private s_sigIntRegistration System.Runtime.InteropServices.PosixSignalRegistration
 ---@field private s_sigQuitRegistration System.Runtime.InteropServices.PosixSignalRegistration
----@field private _isStdInRedirected userdata
----@field private _isStdOutRedirected userdata
----@field private _isStdErrRedirected userdata
+---@field private _isStdInRedirected System.Runtime.CompilerServices.StrongBox<System.Boolean>
+---@field private _isStdOutRedirected System.Runtime.CompilerServices.StrongBox<System.Boolean>
+---@field private _isStdErrRedirected System.Runtime.CompilerServices.StrongBox<System.Boolean>
 CS.System.Console = {}
 
----@return System.IO.TextReader
-function CS.System.Console.get_In() end
-
----@return System.Text.Encoding
-function CS.System.Console.get_InputEncoding() end
-
----@param value System.Text.Encoding
-function CS.System.Console.set_InputEncoding(value) end
-
----@return System.Text.Encoding
-function CS.System.Console.get_OutputEncoding() end
-
----@param value System.Text.Encoding
-function CS.System.Console.set_OutputEncoding(value) end
-
----@return System.Boolean
-function CS.System.Console.get_KeyAvailable() end
-
+---@nodiscard
 ---@overload fun(intercept: System.Boolean): System.ConsoleKeyInfo
 ---@return System.ConsoleKeyInfo
 function CS.System.Console.ReadKey() end
 
----@return System.IO.TextWriter
-function CS.System.Console.get_Out() end
-
----@return System.IO.TextWriter
-function CS.System.Console.get_Error() end
-
 ---@private
+---@nodiscard
 ---@param outputStream System.IO.Stream
 ---@return System.IO.TextWriter
 function CS.System.Console.CreateOutputWriter(outputStream) end
 
----@return System.Boolean
-function CS.System.Console.get_IsInputRedirected() end
-
----@return System.Boolean
-function CS.System.Console.get_IsOutputRedirected() end
-
----@return System.Boolean
-function CS.System.Console.get_IsErrorRedirected() end
-
----@return System.Int32
-function CS.System.Console.get_CursorSize() end
-
----@param value System.Int32
-function CS.System.Console.set_CursorSize(value) end
-
----@return System.Boolean
-function CS.System.Console.get_NumberLock() end
-
----@return System.Boolean
-function CS.System.Console.get_CapsLock() end
-
----@return System.ConsoleColor
-function CS.System.Console.get_BackgroundColor() end
-
----@param value System.ConsoleColor
-function CS.System.Console.set_BackgroundColor(value) end
-
----@return System.ConsoleColor
-function CS.System.Console.get_ForegroundColor() end
-
----@param value System.ConsoleColor
-function CS.System.Console.set_ForegroundColor(value) end
-
 function CS.System.Console.ResetColor() end
-
----@return System.Int32
-function CS.System.Console.get_BufferWidth() end
-
----@param value System.Int32
-function CS.System.Console.set_BufferWidth(value) end
-
----@return System.Int32
-function CS.System.Console.get_BufferHeight() end
-
----@param value System.Int32
-function CS.System.Console.set_BufferHeight(value) end
 
 ---@param width System.Int32
 ---@param height System.Int32
 function CS.System.Console.SetBufferSize(width, height) end
-
----@return System.Int32
-function CS.System.Console.get_WindowLeft() end
-
----@param value System.Int32
-function CS.System.Console.set_WindowLeft(value) end
-
----@return System.Int32
-function CS.System.Console.get_WindowTop() end
-
----@param value System.Int32
-function CS.System.Console.set_WindowTop(value) end
-
----@return System.Int32
-function CS.System.Console.get_WindowWidth() end
-
----@param value System.Int32
-function CS.System.Console.set_WindowWidth(value) end
-
----@return System.Int32
-function CS.System.Console.get_WindowHeight() end
-
----@param value System.Int32
-function CS.System.Console.set_WindowHeight(value) end
 
 ---@param left System.Int32
 ---@param top System.Int32
@@ -162,38 +71,9 @@ function CS.System.Console.SetWindowPosition(left, top) end
 ---@param height System.Int32
 function CS.System.Console.SetWindowSize(width, height) end
 
----@return System.Int32
-function CS.System.Console.get_LargestWindowWidth() end
-
----@return System.Int32
-function CS.System.Console.get_LargestWindowHeight() end
-
----@return System.Boolean
-function CS.System.Console.get_CursorVisible() end
-
----@param value System.Boolean
-function CS.System.Console.set_CursorVisible(value) end
-
----@return System.Int32
-function CS.System.Console.get_CursorLeft() end
-
----@param value System.Int32
-function CS.System.Console.set_CursorLeft(value) end
-
----@return System.Int32
-function CS.System.Console.get_CursorTop() end
-
----@param value System.Int32
-function CS.System.Console.set_CursorTop(value) end
-
----@return userdata
+---@nodiscard
+---@return System.ValueTuple<System.Int32, System.Int32>
 function CS.System.Console.GetCursorPosition() end
-
----@return System.String
-function CS.System.Console.get_Title() end
-
----@param value System.String
-function CS.System.Console.set_Title(value) end
 
 ---@overload fun(frequency: System.Int32, duration: System.Int32)
 function CS.System.Console.Beep() end
@@ -213,26 +93,17 @@ function CS.System.Console.Clear() end
 ---@param top System.Int32
 function CS.System.Console.SetCursorPosition(left, top) end
 
----@param value fun(sender: System.Object, e: System.ConsoleCancelEventArgs)
-function CS.System.Console.add_CancelKeyPress(value) end
-
----@param value fun(sender: System.Object, e: System.ConsoleCancelEventArgs)
-function CS.System.Console.remove_CancelKeyPress(value) end
-
----@return System.Boolean
-function CS.System.Console.get_TreatControlCAsInput() end
-
----@param value System.Boolean
-function CS.System.Console.set_TreatControlCAsInput(value) end
-
+---@nodiscard
 ---@overload fun(bufferSize: System.Int32): System.IO.Stream
 ---@return System.IO.Stream
 function CS.System.Console.OpenStandardInput() end
 
+---@nodiscard
 ---@overload fun(bufferSize: System.Int32): System.IO.Stream
 ---@return System.IO.Stream
 function CS.System.Console.OpenStandardOutput() end
 
+---@nodiscard
 ---@overload fun(bufferSize: System.Int32): System.IO.Stream
 ---@return System.IO.Stream
 function CS.System.Console.OpenStandardError() end
@@ -246,16 +117,17 @@ function CS.System.Console.SetOut(newOut) end
 ---@param newError System.IO.TextWriter
 function CS.System.Console.SetError(newError) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.System.Console.Read() end
 
+---@nodiscard
 ---@return System.String
 function CS.System.Console.ReadLine() end
 
 ---@overload fun(value: System.Boolean)
 ---@overload fun(value: System.Char)
 ---@overload fun(buffer: System.Char[])
----@overload fun(buffer: System.Char[], index: System.Int32, count: System.Int32)
 ---@overload fun(value: System.Decimal)
 ---@overload fun(value: System.Double)
 ---@overload fun(value: System.Single)
@@ -266,18 +138,14 @@ function CS.System.Console.ReadLine() end
 ---@overload fun(value: System.Object)
 ---@overload fun(value: System.String)
 ---@overload fun(format: System.String, arg0: System.Object)
+---@overload fun(format: System.String, ...: System.Object)
+---@overload fun(buffer: System.Char[], index: System.Int32, count: System.Int32)
 ---@overload fun(format: System.String, arg0: System.Object, arg1: System.Object)
 ---@overload fun(format: System.String, arg0: System.Object, arg1: System.Object, arg2: System.Object)
----@overload fun(format: System.String, ...: System.Object)
 function CS.System.Console.WriteLine() end
 
----@overload fun(format: System.String, arg0: System.Object, arg1: System.Object)
----@overload fun(format: System.String, arg0: System.Object, arg1: System.Object, arg2: System.Object)
----@overload fun(format: System.String, ...: System.Object)
----@overload fun(value: System.Boolean)
 ---@overload fun(value: System.Char)
 ---@overload fun(buffer: System.Char[])
----@overload fun(buffer: System.Char[], index: System.Int32, count: System.Int32)
 ---@overload fun(value: System.Double)
 ---@overload fun(value: System.Decimal)
 ---@overload fun(value: System.Single)
@@ -287,19 +155,14 @@ function CS.System.Console.WriteLine() end
 ---@overload fun(value: System.UInt64)
 ---@overload fun(value: System.Object)
 ---@overload fun(value: System.String)
----@param format System.String
----@param arg0 System.Object
-function CS.System.Console.Write(format, arg0) end
+---@overload fun(format: System.String, arg0: System.Object)
+---@overload fun(format: System.String, ...: System.Object)
+---@overload fun(format: System.String, arg0: System.Object, arg1: System.Object)
+---@overload fun(buffer: System.Char[], index: System.Int32, count: System.Int32)
+---@overload fun(format: System.String, arg0: System.Object, arg1: System.Object, arg2: System.Object)
+---@param value System.Boolean
+function CS.System.Console.Write(value) end
 
 ---@private
 ---@param ctx System.Runtime.InteropServices.PosixSignalContext
 function CS.System.Console.HandlePosixSignal(ctx) end
-
-do
----@private
----@return System.Console
-local __ctor = function() end
-CS.System.Console = __ctor
-CS.System.Console.__new = __ctor
-end
-

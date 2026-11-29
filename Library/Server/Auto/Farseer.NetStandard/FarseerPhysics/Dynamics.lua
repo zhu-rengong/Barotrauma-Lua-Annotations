@@ -1,6 +1,6 @@
 ---@meta
----Auto-generated from Farseer.NetStandard
----Namespace: FarseerPhysics.Dynamics
+--- Auto-generated from Farseer.NetStandard
+--- Namespace: FarseerPhysics.Dynamics
 
 ---@class FarseerPhysics.Dynamics.Body: System.Object
 ---@field World FarseerPhysics.Dynamics.World
@@ -57,7 +57,7 @@
 ---@field package _lockOrder System.Int32
 ---@field ControllerFilter FarseerPhysics.Common.PhysicsLogic.ControllerFilter
 ---@field UserData System.Object
----@field FixtureList userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
+---@field FixtureList System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
 ---@field private gravityScale System.Single
 ---@field package onCollisionEventHandler fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact): System.Boolean
 ---@field package onSeparationEventHandler fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact)
@@ -65,61 +65,8 @@
 ---@field OnDisabled fun()
 ---@field private _collisionCategories FarseerPhysics.Dynamics.Category
 ---@field private _collidesWith FarseerPhysics.Dynamics.Category
+---@overload fun(): FarseerPhysics.Dynamics.Body
 CS.FarseerPhysics.Dynamics.Body = {}
-
----@return FarseerPhysics.Dynamics.World
-function CS.FarseerPhysics.Dynamics.Body.get_World() end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_Revolutions() end
-
----@return FarseerPhysics.BodyType
-function CS.FarseerPhysics.Dynamics.Body.get_BodyType() end
-
----@param value FarseerPhysics.BodyType
-function CS.FarseerPhysics.Dynamics.Body.set_BodyType(value) end
-
----@param value Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.set_LinearVelocity(value) end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.get_LinearVelocity() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_AngularVelocity(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_AngularVelocity() end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_LinearDamping() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_LinearDamping(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_AngularDamping() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_AngularDamping(value) end
-
----@param value System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.set_SleepingAllowed(value) end
-
----@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.get_SleepingAllowed() end
-
----@param value System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.set_Awake(value) end
-
----@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.get_Awake() end
-
----@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.get_Enabled() end
-
----@param value System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.set_Enabled(value) end
 
 ---@package
 function CS.FarseerPhysics.Dynamics.Body.CreateProxies() end
@@ -129,51 +76,6 @@ function CS.FarseerPhysics.Dynamics.Body.DestroyProxies() end
 
 ---@private
 function CS.FarseerPhysics.Dynamics.Body.DestroyContacts() end
-
----@param value System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.set_FixedRotation(value) end
-
----@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.get_FixedRotation() end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.get_Position() end
-
----@param value Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.set_Position(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_Rotation() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_Rotation(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_GravityScale() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_GravityScale(value) end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.get_WorldCenter() end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.get_LocalCenter() end
-
----@param value Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.set_LocalCenter(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_Mass() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_Mass(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Body.get_Inertia() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_Inertia(value) end
 
 function CS.FarseerPhysics.Dynamics.Body.ResetDynamics() end
 
@@ -193,22 +95,22 @@ function CS.FarseerPhysics.Dynamics.Body.SetTransform(position, rotation) end
 ---@param angle System.Single
 function CS.FarseerPhysics.Dynamics.Body.SetTransformIgnoreContacts(position, angle) end
 
----@overload fun(transform: FarseerPhysics.Common.Transform)
+---@nodiscard
+---@overload fun(): nil, FarseerPhysics.Common.Transform
 ---@return FarseerPhysics.Common.Transform
 function CS.FarseerPhysics.Dynamics.Body.GetTransform() end
 
 ---@overload fun(force: Microsoft.Xna.Framework.Vector2)
----@overload fun(force: Microsoft.Xna.Framework.Vector2)
+---@overload fun(force: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
 ---@overload fun(force: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
 ---@param force Microsoft.Xna.Framework.Vector2
----@param point Microsoft.Xna.Framework.Vector2
-function CS.FarseerPhysics.Dynamics.Body.ApplyForce(force, point) end
+function CS.FarseerPhysics.Dynamics.Body.ApplyForce(force) end
 
 ---@param torque System.Single
 function CS.FarseerPhysics.Dynamics.Body.ApplyTorque(torque) end
 
----@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
 ---@overload fun(impulse: Microsoft.Xna.Framework.Vector2)
+---@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
 ---@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
 ---@param impulse Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.ApplyLinearImpulse(impulse) end
@@ -218,31 +120,37 @@ function CS.FarseerPhysics.Dynamics.Body.ApplyAngularImpulse(impulse) end
 
 function CS.FarseerPhysics.Dynamics.Body.ResetMassData() end
 
+---@nodiscard
 ---@overload fun(localPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param localPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetWorldPoint(localPoint) end
 
+---@nodiscard
 ---@overload fun(localVector: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param localVector Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetWorldVector(localVector) end
 
+---@nodiscard
 ---@overload fun(worldPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param worldPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetLocalPoint(worldPoint) end
 
+---@nodiscard
 ---@overload fun(worldVector: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param worldVector Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetLocalVector(worldVector) end
 
+---@nodiscard
 ---@overload fun(worldPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param worldPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetLinearVelocityFromWorldPoint(worldPoint) end
 
+---@nodiscard
 ---@overload fun(localPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param localPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
@@ -255,6 +163,7 @@ function CS.FarseerPhysics.Dynamics.Body.SynchronizeFixtures() end
 function CS.FarseerPhysics.Dynamics.Body.SynchronizeTransform() end
 
 ---@package
+---@nodiscard
 ---@param other FarseerPhysics.Dynamics.Body
 ---@return System.Boolean
 function CS.FarseerPhysics.Dynamics.Body.ShouldCollide(other) end
@@ -263,41 +172,11 @@ function CS.FarseerPhysics.Dynamics.Body.ShouldCollide(other) end
 ---@param alpha System.Single
 function CS.FarseerPhysics.Dynamics.Body.Advance(alpha) end
 
----@param value fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact): System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.add_OnCollision(value) end
-
----@param value fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact): System.Boolean
-function CS.FarseerPhysics.Dynamics.Body.remove_OnCollision(value) end
-
----@param value fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact)
-function CS.FarseerPhysics.Dynamics.Body.add_OnSeparation(value) end
-
----@param value fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact)
-function CS.FarseerPhysics.Dynamics.Body.remove_OnSeparation(value) end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_Restitution(value) end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Body.set_Friction(value) end
-
 ---@param restitution System.Single
 function CS.FarseerPhysics.Dynamics.Body.SetRestitution(restitution) end
 
 ---@param friction System.Single
 function CS.FarseerPhysics.Dynamics.Body.SetFriction(friction) end
-
----@return FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Body.get_CollisionCategories() end
-
----@param value FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Body.set_CollisionCategories(value) end
-
----@return FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Body.get_CollidesWith() end
-
----@param value FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Body.set_CollidesWith(value) end
 
 function CS.FarseerPhysics.Dynamics.Body.RefreshCollisionCategoriesMatchBetweenFixtures() end
 
@@ -315,20 +194,24 @@ function CS.FarseerPhysics.Dynamics.Body.SetCollisionGroup(collisionGroup) end
 ---@param isSensor System.Boolean
 function CS.FarseerPhysics.Dynamics.Body.SetIsSensor(isSensor) end
 
+---@nodiscard
 ---@param world? FarseerPhysics.Dynamics.World
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.Body.Clone(world) end
 
+---@nodiscard
 ---@param world? FarseerPhysics.Dynamics.World
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.Body.DeepClone(world) end
 
+---@nodiscard
 ---@param shape FarseerPhysics.Collision.Shapes.Shape
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateFixture(shape, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param start Microsoft.Xna.Framework.Vector2
 ---@param __end__ Microsoft.Xna.Framework.Vector2
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
@@ -336,18 +219,21 @@ function CS.FarseerPhysics.Dynamics.Body.CreateFixture(shape, collisionCategory,
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateEdge(start, __end__, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateChainShape(vertices, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateLoopShape(vertices, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@overload fun(width: System.Single, height: System.Single, density: System.Single, rotation: System.Single, offset: Microsoft.Xna.Framework.Vector2, collisionCategory: FarseerPhysics.Dynamics.Category, collidesWith: FarseerPhysics.Dynamics.Category): FarseerPhysics.Dynamics.Fixture
 ---@param width System.Single
 ---@param height System.Single
@@ -358,6 +244,7 @@ function CS.FarseerPhysics.Dynamics.Body.CreateLoopShape(vertices, collisionCate
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateRectangle(width, height, density, offset, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@overload fun(radius: System.Single, density: System.Single, offset: Microsoft.Xna.Framework.Vector2, collisionCategory: FarseerPhysics.Dynamics.Category, collidesWith: FarseerPhysics.Dynamics.Category): FarseerPhysics.Dynamics.Fixture
 ---@param radius System.Single
 ---@param density System.Single
@@ -366,6 +253,7 @@ function CS.FarseerPhysics.Dynamics.Body.CreateRectangle(width, height, density,
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateCircle(radius, density, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param density System.Single
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
@@ -373,6 +261,7 @@ function CS.FarseerPhysics.Dynamics.Body.CreateCircle(radius, density, collision
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreatePolygon(vertices, density, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param xRadius System.Single
 ---@param yRadius System.Single
 ---@param edges System.Int32
@@ -382,13 +271,15 @@ function CS.FarseerPhysics.Dynamics.Body.CreatePolygon(vertices, density, collis
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateEllipse(xRadius, yRadius, edges, density, collisionCategory, collidesWith) end
 
----@param list userdata | { [System.Int32]: FarseerPhysics.Common.Vertices } | (fun(): FarseerPhysics.Common.Vertices)
+---@nodiscard
+---@param list System.Collections.Generic.List<FarseerPhysics.Common.Vertices>
 ---@param density System.Single
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
----@return userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
+---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
 function CS.FarseerPhysics.Dynamics.Body.CreateCompoundPolygon(list, density, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param radians System.Single
 ---@param sides System.Int32
 ---@param radius System.Single
@@ -398,21 +289,18 @@ function CS.FarseerPhysics.Dynamics.Body.CreateCompoundPolygon(list, density, co
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Body.CreateLineArc(radians, sides, radius, closed, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param density System.Single
 ---@param radians System.Single
 ---@param sides System.Int32
 ---@param radius System.Single
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
----@return userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
+---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
 function CS.FarseerPhysics.Dynamics.Body.CreateSolidArc(density, radians, sides, radius, collisionCategory, collidesWith) end
 
-do
 ---@return FarseerPhysics.Dynamics.Body
-local __ctor = function() end
-CS.FarseerPhysics.Dynamics.Body = __ctor
-CS.FarseerPhysics.Dynamics.Body.__new = __ctor
-end
+function CS.FarseerPhysics.Dynamics.Body.__new() end
 
 ---@class FarseerPhysics.Dynamics.Fixture: System.Object
 ---@field Proxies FarseerPhysics.Dynamics.FixtureProxy[]
@@ -436,44 +324,8 @@ end
 ---@field OnCollision fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact): System.Boolean
 ---@field OnSeparation fun(sender: FarseerPhysics.Dynamics.Fixture, other: FarseerPhysics.Dynamics.Fixture, contact: FarseerPhysics.Dynamics.Contacts.Contact)
 ---@field UserData System.Object
+---@overload fun(shape: FarseerPhysics.Collision.Shapes.Shape, collisionCategory: FarseerPhysics.Dynamics.Category, collidesWith: FarseerPhysics.Dynamics.Category): FarseerPhysics.Dynamics.Fixture
 CS.FarseerPhysics.Dynamics.Fixture = {}
-
----@param value System.Int16
-function CS.FarseerPhysics.Dynamics.Fixture.set_CollisionGroup(value) end
-
----@return System.Int16
-function CS.FarseerPhysics.Dynamics.Fixture.get_CollisionGroup() end
-
----@return FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Fixture.get_CollidesWith() end
-
----@param value FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Fixture.set_CollidesWith(value) end
-
----@return FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Fixture.get_CollisionCategories() end
-
----@package
----@param value FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.Fixture.set_CollisionCategories(value) end
-
----@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Fixture.get_IsSensor() end
-
----@param value System.Boolean
-function CS.FarseerPhysics.Dynamics.Fixture.set_IsSensor(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Fixture.get_Friction() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Fixture.set_Friction(value) end
-
----@return System.Single
-function CS.FarseerPhysics.Dynamics.Fixture.get_Restitution() end
-
----@param value System.Single
-function CS.FarseerPhysics.Dynamics.Fixture.set_Restitution(value) end
 
 ---@private
 function CS.FarseerPhysics.Dynamics.Fixture.Refilter() end
@@ -482,19 +334,22 @@ function CS.FarseerPhysics.Dynamics.Fixture.Refilter() end
 ---@param broadPhase FarseerPhysics.Collision.IBroadPhase
 function CS.FarseerPhysics.Dynamics.Fixture.TouchProxies(broadPhase) end
 
+---@nodiscard
 ---@param point Microsoft.Xna.Framework.Vector2
 ---@return System.Boolean
 function CS.FarseerPhysics.Dynamics.Fixture.TestPoint(point) end
 
----@param output FarseerPhysics.Collision.RayCastOutput
+---@nodiscard
 ---@param input FarseerPhysics.Collision.RayCastInput
 ---@param childIndex System.Int32
 ---@return System.Boolean
-function CS.FarseerPhysics.Dynamics.Fixture.RayCast(output, input, childIndex) end
+---@return FarseerPhysics.Collision.RayCastOutput # output
+function CS.FarseerPhysics.Dynamics.Fixture.RayCast(input, childIndex) end
 
----@param aabb FarseerPhysics.Collision.AABB
 ---@param childIndex System.Int32
-function CS.FarseerPhysics.Dynamics.Fixture.GetAABB(aabb, childIndex) end
+---@return nil
+---@return FarseerPhysics.Collision.AABB # aabb
+function CS.FarseerPhysics.Dynamics.Fixture.GetAABB(childIndex) end
 
 ---@package
 ---@param broadPhase FarseerPhysics.Collision.IBroadPhase
@@ -511,26 +366,23 @@ function CS.FarseerPhysics.Dynamics.Fixture.DestroyProxies(broadPhase) end
 ---@param transform2 FarseerPhysics.Common.Transform
 function CS.FarseerPhysics.Dynamics.Fixture.Synchronize(broadPhase, transform1, transform2) end
 
+---@nodiscard
 ---@param body FarseerPhysics.Dynamics.Body
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Fixture.CloneOnto(body) end
 
 ---@package
+---@nodiscard
 ---@param body FarseerPhysics.Dynamics.Body
 ---@param shape FarseerPhysics.Collision.Shapes.Shape
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.Fixture.CloneOnto(body, shape) end
 
-do
----@package
----@overload fun(shape: FarseerPhysics.Collision.Shapes.Shape, collisionCategory: FarseerPhysics.Dynamics.Category, collidesWith: FarseerPhysics.Dynamics.Category): FarseerPhysics.Dynamics.Fixture
+---@param shape FarseerPhysics.Collision.Shapes.Shape
 ---@param collisionCategory FarseerPhysics.Dynamics.Category
 ---@param collidesWith FarseerPhysics.Dynamics.Category
 ---@return FarseerPhysics.Dynamics.Fixture
-local __ctor = function(collisionCategory, collidesWith) end
-CS.FarseerPhysics.Dynamics.Fixture = __ctor
-CS.FarseerPhysics.Dynamics.Fixture.__new = __ctor
-end
+function CS.FarseerPhysics.Dynamics.Fixture.__new(shape, collisionCategory, collidesWith) end
 
 ---@class FarseerPhysics.Dynamics.World: System.Object
 ---@field Fluid FarseerPhysics.Fluids.FluidSystem2
@@ -550,17 +402,17 @@ end
 ---@field private _stepComplete System.Boolean
 ---@field private _invDt0 System.Single
 ---@field private _stack FarseerPhysics.Dynamics.Body[]
----@field private _bodyAddList userdata | (fun(): FarseerPhysics.Dynamics.Body)
----@field private _bodyRemoveList userdata | (fun(): FarseerPhysics.Dynamics.Body)
----@field private _jointAddList userdata | (fun(): FarseerPhysics.Dynamics.Joints.Joint)
----@field private _jointRemoveList userdata | (fun(): FarseerPhysics.Dynamics.Joints.Joint)
+---@field private _bodyAddList System.Collections.Generic.HashSet<FarseerPhysics.Dynamics.Body>
+---@field private _bodyRemoveList System.Collections.Generic.HashSet<FarseerPhysics.Dynamics.Body>
+---@field private _jointAddList System.Collections.Generic.HashSet<FarseerPhysics.Dynamics.Joints.Joint>
+---@field private _jointRemoveList System.Collections.Generic.HashSet<FarseerPhysics.Dynamics.Joints.Joint>
 ---@field private _queryAABBCallback fun(arg: FarseerPhysics.Dynamics.Fixture): System.Boolean
 ---@field private _queryAABBCallbackWrapper fun(arg: System.Int32): System.Boolean
 ---@field private _input FarseerPhysics.Collision.TOIInput
 ---@field private _myFixture FarseerPhysics.Dynamics.Fixture
 ---@field private _point1 Microsoft.Xna.Framework.Vector2
 ---@field private _point2 Microsoft.Xna.Framework.Vector2
----@field private _testPointAllFixtures userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
+---@field private _testPointAllFixtures System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
 ---@field private _watch System.Diagnostics.Stopwatch
 ---@field private _rayCastCallback fun(arg1: FarseerPhysics.Dynamics.Fixture, arg2: Microsoft.Xna.Framework.Vector2, arg3: Microsoft.Xna.Framework.Vector2, arg4: System.Single): System.Single
 ---@field private _rayCastCallbackWrapper fun(arg1: FarseerPhysics.Collision.RayCastInput, arg2: FarseerPhysics.Dynamics.FixtureProxy): System.Single
@@ -574,21 +426,26 @@ end
 ---@field JointRemoved fun(sender: FarseerPhysics.Dynamics.World, joint: FarseerPhysics.Dynamics.Joints.Joint)
 ---@field ControllerAdded fun(sender: FarseerPhysics.Dynamics.World, controller: FarseerPhysics.Controllers.Controller)
 ---@field ControllerRemoved fun(sender: FarseerPhysics.Dynamics.World, controller: FarseerPhysics.Controllers.Controller)
----@field ControllerList userdata | { [System.Int32]: FarseerPhysics.Controllers.Controller } | (fun(): FarseerPhysics.Controllers.Controller)
+---@field ControllerList System.Collections.Generic.List<FarseerPhysics.Controllers.Controller>
 ---@field Gravity Microsoft.Xna.Framework.Vector2
 ---@field ContactManager FarseerPhysics.Dynamics.ContactManager
----@field BodyList userdata | { [System.Int32]: FarseerPhysics.Dynamics.Body } | (fun(): FarseerPhysics.Dynamics.Body)
----@field JointList userdata | { [System.Int32]: FarseerPhysics.Dynamics.Joints.Joint } | (fun(): FarseerPhysics.Dynamics.Joints.Joint)
+---@field BodyList System.Collections.Generic.List<FarseerPhysics.Dynamics.Body>
+---@field JointList System.Collections.Generic.List<FarseerPhysics.Dynamics.Joints.Joint>
 ---@field private _warmStarting System.Boolean
 ---@field private _subStepping System.Boolean
+---@overload fun(): FarseerPhysics.Dynamics.World
+---@overload fun(gravity: Microsoft.Xna.Framework.Vector2): FarseerPhysics.Dynamics.World
+---@overload fun(broadPhase: FarseerPhysics.Collision.IBroadPhase): FarseerPhysics.Dynamics.World
 CS.FarseerPhysics.Dynamics.World = {}
 
 ---@private
+---@nodiscard
 ---@param proxyId System.Int32
 ---@return System.Boolean
 function CS.FarseerPhysics.Dynamics.World.QueryAABBCallbackWrapper(proxyId) end
 
 ---@private
+---@nodiscard
 ---@param rayCastInput FarseerPhysics.Collision.RayCastInput
 ---@param proxy FarseerPhysics.Dynamics.FixtureProxy
 ---@return System.Single
@@ -603,30 +460,19 @@ function CS.FarseerPhysics.Dynamics.World.Solve(step) end
 ---@param iterations FarseerPhysics.Dynamics.SolverIterations
 function CS.FarseerPhysics.Dynamics.World.SolveTOI(step, iterations) end
 
----@return System.Int32
-function CS.FarseerPhysics.Dynamics.World.get_ProxyCount() end
-
----@return System.Int32
-function CS.FarseerPhysics.Dynamics.World.get_ContactCount() end
-
----@return FarseerPhysics.Dynamics.Contacts.ContactListHead
-function CS.FarseerPhysics.Dynamics.World.get_ContactList() end
-
----@overload fun(joint: FarseerPhysics.Dynamics.Joints.Joint)
 ---@overload fun(controller: FarseerPhysics.Controllers.Controller)
----@param body FarseerPhysics.Dynamics.Body
----@param findNewContacts System.Boolean
-function CS.FarseerPhysics.Dynamics.World.Add(body, findNewContacts) end
+---@overload fun(body: FarseerPhysics.Dynamics.Body, findNewContacts: System.Boolean)
+---@param joint FarseerPhysics.Dynamics.Joints.Joint
+function CS.FarseerPhysics.Dynamics.World.Add(joint) end
 
 ---@overload fun(joint: FarseerPhysics.Dynamics.Joints.Joint)
 ---@overload fun(controller: FarseerPhysics.Controllers.Controller)
 ---@param body FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.Remove(body) end
 
----@overload fun(joint: FarseerPhysics.Dynamics.Joints.Joint)
----@param body FarseerPhysics.Dynamics.Body
----@param findNewContacts System.Boolean
-function CS.FarseerPhysics.Dynamics.World.AddAsync(body, findNewContacts) end
+---@overload fun(body: FarseerPhysics.Dynamics.Body, findNewContacts: System.Boolean)
+---@param joint FarseerPhysics.Dynamics.Joints.Joint
+function CS.FarseerPhysics.Dynamics.World.AddAsync(joint) end
 
 ---@overload fun(joint: FarseerPhysics.Dynamics.Joints.Joint)
 ---@param body FarseerPhysics.Dynamics.Body
@@ -634,40 +480,45 @@ function CS.FarseerPhysics.Dynamics.World.RemoveAsync(body) end
 
 function CS.FarseerPhysics.Dynamics.World.ProcessChanges() end
 
----@overload fun(dt: System.TimeSpan, iterations: FarseerPhysics.Dynamics.SolverIterations)
 ---@overload fun(dt: System.Single)
+---@overload fun(dt: System.TimeSpan, iterations: FarseerPhysics.Dynamics.SolverIterations)
 ---@overload fun(dt: System.Single, iterations: FarseerPhysics.Dynamics.SolverIterations)
 ---@param dt System.TimeSpan
 function CS.FarseerPhysics.Dynamics.World.Step(dt) end
 
 function CS.FarseerPhysics.Dynamics.World.ClearForces() end
 
----@overload fun(aabb: FarseerPhysics.Collision.AABB): userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
----@param callback fun(arg: FarseerPhysics.Dynamics.Fixture): System.Boolean
+---@nodiscard
+---@overload fun(callback: (fun(arg: FarseerPhysics.Dynamics.Fixture): System.Boolean), aabb: FarseerPhysics.Collision.AABB)
 ---@param aabb FarseerPhysics.Collision.AABB
-function CS.FarseerPhysics.Dynamics.World.QueryAABB(callback, aabb) end
+---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
+function CS.FarseerPhysics.Dynamics.World.QueryAABB(aabb) end
 
----@overload fun(point1: Microsoft.Xna.Framework.Vector2, point2: Microsoft.Xna.Framework.Vector2): userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
----@param callback fun(arg1: FarseerPhysics.Dynamics.Fixture, arg2: Microsoft.Xna.Framework.Vector2, arg3: Microsoft.Xna.Framework.Vector2, arg4: System.Single): System.Single
+---@nodiscard
+---@overload fun(callback: (fun(arg1: FarseerPhysics.Dynamics.Fixture, arg2: Microsoft.Xna.Framework.Vector2, arg3: Microsoft.Xna.Framework.Vector2, arg4: System.Single): System.Single), point1: Microsoft.Xna.Framework.Vector2, point2: Microsoft.Xna.Framework.Vector2, collisionCategory?: FarseerPhysics.Dynamics.Category)
 ---@param point1 Microsoft.Xna.Framework.Vector2
 ---@param point2 Microsoft.Xna.Framework.Vector2
----@param collisionCategory? FarseerPhysics.Dynamics.Category
-function CS.FarseerPhysics.Dynamics.World.RayCast(callback, point1, point2, collisionCategory) end
+---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
+function CS.FarseerPhysics.Dynamics.World.RayCast(point1, point2) end
 
+---@nodiscard
 ---@param point Microsoft.Xna.Framework.Vector2
 ---@return FarseerPhysics.Dynamics.Fixture
 function CS.FarseerPhysics.Dynamics.World.TestPoint(point) end
 
 ---@private
+---@nodiscard
 ---@param fixture FarseerPhysics.Dynamics.Fixture
 ---@return System.Boolean
 function CS.FarseerPhysics.Dynamics.World.TestPointCallback(fixture) end
 
+---@nodiscard
 ---@param point Microsoft.Xna.Framework.Vector2
----@return userdata | { [System.Int32]: FarseerPhysics.Dynamics.Fixture } | (fun(): FarseerPhysics.Dynamics.Fixture)
+---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
 function CS.FarseerPhysics.Dynamics.World.TestPointAll(point) end
 
 ---@private
+---@nodiscard
 ---@param fixture FarseerPhysics.Dynamics.Fixture
 ---@return System.Boolean
 function CS.FarseerPhysics.Dynamics.World.TestPointAllCallback(fixture) end
@@ -677,6 +528,7 @@ function CS.FarseerPhysics.Dynamics.World.ShiftOrigin(newOrigin) end
 
 function CS.FarseerPhysics.Dynamics.World.Clear() end
 
+---@nodiscard
 ---@param position? Microsoft.Xna.Framework.Vector2
 ---@param rotation? System.Single
 ---@param bodyType? FarseerPhysics.BodyType
@@ -684,6 +536,7 @@ function CS.FarseerPhysics.Dynamics.World.Clear() end
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateBody(position, rotation, bodyType, findNewContacts) end
 
+---@nodiscard
 ---@param start Microsoft.Xna.Framework.Vector2
 ---@param __end__ Microsoft.Xna.Framework.Vector2
 ---@param bodyType? FarseerPhysics.BodyType
@@ -693,6 +546,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateBody(position, rotation, bodyTyp
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateEdge(start, __end__, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param position? Microsoft.Xna.Framework.Vector2
 ---@param collisionCategory? FarseerPhysics.Dynamics.Category
@@ -701,6 +555,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateEdge(start, __end__, bodyType, c
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateChainShape(vertices, position, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param position? Microsoft.Xna.Framework.Vector2
 ---@param collisionCategory? FarseerPhysics.Dynamics.Category
@@ -709,6 +564,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateChainShape(vertices, position, c
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateLoopShape(vertices, position, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param width System.Single
 ---@param height System.Single
 ---@param density System.Single
@@ -721,6 +577,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateLoopShape(vertices, position, co
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateRectangle(width, height, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param radius System.Single
 ---@param density System.Single
 ---@param position? Microsoft.Xna.Framework.Vector2
@@ -731,6 +588,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateRectangle(width, height, density
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateCircle(radius, density, position, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param xRadius System.Single
 ---@param yRadius System.Single
 ---@param edges System.Int32
@@ -744,6 +602,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateCircle(radius, density, position
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateEllipse(xRadius, yRadius, edges, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param vertices FarseerPhysics.Common.Vertices
 ---@param density System.Single
 ---@param position? Microsoft.Xna.Framework.Vector2
@@ -755,7 +614,8 @@ function CS.FarseerPhysics.Dynamics.World.CreateEllipse(xRadius, yRadius, edges,
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreatePolygon(vertices, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
----@param list userdata | { [System.Int32]: FarseerPhysics.Common.Vertices } | (fun(): FarseerPhysics.Common.Vertices)
+---@nodiscard
+---@param list System.Collections.Generic.List<FarseerPhysics.Common.Vertices>
 ---@param density System.Single
 ---@param position? Microsoft.Xna.Framework.Vector2
 ---@param rotation? System.Single
@@ -766,6 +626,7 @@ function CS.FarseerPhysics.Dynamics.World.CreatePolygon(vertices, density, posit
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateCompoundPolygon(list, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param radius System.Single
 ---@param numberOfTeeth System.Int32
 ---@param tipPercentage System.Single
@@ -779,12 +640,10 @@ function CS.FarseerPhysics.Dynamics.World.CreateCompoundPolygon(list, density, p
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateGear(radius, numberOfTeeth, tipPercentage, toothHeight, density, position, rotation, bodyType, collisionCategory, collidesWith) end
 
----@overload fun(height: System.Single, endRadius: System.Single, density: System.Single, position?: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, bodyType?: FarseerPhysics.BodyType, collisionCategory?: FarseerPhysics.Dynamics.Category, collidesWith?: FarseerPhysics.Dynamics.Category, findNewContacts?: System.Boolean): FarseerPhysics.Dynamics.Body
+---@nodiscard
+---@overload fun(height: System.Single, topRadius: System.Single, topEdges: System.Int32, bottomRadius: System.Single, bottomEdges: System.Int32, density: System.Single, position?: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, bodyType?: FarseerPhysics.BodyType, collisionCategory?: FarseerPhysics.Dynamics.Category, collidesWith?: FarseerPhysics.Dynamics.Category, findNewContacts?: System.Boolean): FarseerPhysics.Dynamics.Body
 ---@param height System.Single
----@param topRadius System.Single
----@param topEdges System.Int32
----@param bottomRadius System.Single
----@param bottomEdges System.Int32
+---@param endRadius System.Single
 ---@param density System.Single
 ---@param position? Microsoft.Xna.Framework.Vector2
 ---@param rotation? System.Single
@@ -793,8 +652,9 @@ function CS.FarseerPhysics.Dynamics.World.CreateGear(radius, numberOfTeeth, tipP
 ---@param collidesWith? FarseerPhysics.Dynamics.Category
 ---@param findNewContacts? System.Boolean
 ---@return FarseerPhysics.Dynamics.Body
-function CS.FarseerPhysics.Dynamics.World.CreateCapsule(height, topRadius, topEdges, bottomRadius, bottomEdges, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
+function CS.FarseerPhysics.Dynamics.World.CreateCapsule(height, endRadius, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param width System.Single
 ---@param endRadius System.Single
 ---@param density System.Single
@@ -807,6 +667,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateCapsule(height, topRadius, topEd
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateCapsuleHorizontal(width, endRadius, density, position, rotation, bodyType, collisionCategory, collidesWith, findNewContacts) end
 
+---@nodiscard
 ---@param width System.Single
 ---@param height System.Single
 ---@param xRadius System.Single
@@ -821,6 +682,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateCapsuleHorizontal(width, endRadi
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateRoundedRectangle(width, height, xRadius, yRadius, segments, density, position, rotation, bodyType, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param radians System.Single
 ---@param sides System.Int32
 ---@param radius System.Single
@@ -833,6 +695,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateRoundedRectangle(width, height, 
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateLineArc(radians, sides, radius, closed, position, rotation, bodyType, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param density System.Single
 ---@param radians System.Single
 ---@param sides System.Int32
@@ -845,6 +708,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateLineArc(radians, sides, radius, 
 ---@return FarseerPhysics.Dynamics.Body
 function CS.FarseerPhysics.Dynamics.World.CreateSolidArc(density, radians, sides, radius, position, rotation, bodyType, collisionCategory, collidesWith) end
 
+---@nodiscard
 ---@param start Microsoft.Xna.Framework.Vector2
 ---@param __end__ Microsoft.Xna.Framework.Vector2
 ---@param linkWidth System.Single
@@ -855,12 +719,7 @@ function CS.FarseerPhysics.Dynamics.World.CreateSolidArc(density, radians, sides
 ---@return FarseerPhysics.Common.Path
 function CS.FarseerPhysics.Dynamics.World.CreateChain(start, __end__, linkWidth, linkHeight, numberOfLinks, linkDensity, attachRopeJoint) end
 
-do
 ---@overload fun(gravity: Microsoft.Xna.Framework.Vector2): FarseerPhysics.Dynamics.World
 ---@overload fun(broadPhase: FarseerPhysics.Collision.IBroadPhase): FarseerPhysics.Dynamics.World
 ---@return FarseerPhysics.Dynamics.World
-local __ctor = function() end
-CS.FarseerPhysics.Dynamics.World = __ctor
-CS.FarseerPhysics.Dynamics.World.__new = __ctor
-end
-
+function CS.FarseerPhysics.Dynamics.World.__new() end

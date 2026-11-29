@@ -45,6 +45,11 @@ function bit32.bor(v, ...) end
 
 ---@param v integer
 ---@param ... integer
+---@return integer
+function bit32.bxor(v, ...) end
+
+---@param v integer
+---@param ... integer
 ---@return boolean
 function bit32.btest(v, ...) end
 

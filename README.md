@@ -2,7 +2,9 @@
 
 # Barotrauma Lua Annotations
 
-Lua script annotations generated using the [EmmyLuaDocxgen](https://github.com/zhu-rengong/EmmyLuaDocxgen/tree/luacs_baro) tool for [LuaCsForBarotrauma](https://github.com/evilfactory/LuaCsForBarotrauma), providing powerful code hints and auto-completion features.
+Lua script annotations generated using the [EmmyLuaDocxgen](https://github.com/zhu-rengong/EmmyLuaDocxgen) tool for [LuaCsForBarotrauma](https://github.com/Luatrauma/LuaCsForBarotraumaPlugin), providing powerful code hints and auto-completion features.
+
+Generated against Barotrauma 1.15.33.2 and LuaCs 1.0.121 (client and server).
 
 ## Usage
 
@@ -39,7 +41,8 @@ You need to install the [Lua Language Server](https://luals.github.io/) plugin, 
 			"cast-local-type",
 			"deprecated",
 			"inject-field",
-			"lowercase-global"
+			"lowercase-global",
+			"discard-returns",
 		],
 		"Lua.diagnostics.workspaceDelay": 300000,
 	}

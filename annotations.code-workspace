@@ -1,10 +1,10 @@
 {
 	"folders": [
 		{
-			"path": "H:/Source/Repos/FakeFishGames/annotations/Library/Client",
+			"path": "Library/Client",
 		},
 		{
-			"path": "H:/Source/Repos/FakeFishGames/annotations/Library/Server",
+			"path": "Library/Server",
 		},
 	],
 	"settings": {

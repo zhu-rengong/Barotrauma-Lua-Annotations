@@ -1,6 +1,6 @@
 ---@meta
----Auto-generated from Barotrauma
----Namespace: Barotrauma.Particles
+--- Auto-generated from Barotrauma
+--- Namespace: Barotrauma.Particles
 
 ---@class Barotrauma.Particles.Particle: System.Object
 ---@field DrawOrder Barotrauma.Particles.ParticleDrawOrder
@@ -36,9 +36,9 @@
 ---@field private drawRotation System.Single
 ---@field private colliderRadius Microsoft.Xna.Framework.Vector2
 ---@field private currentHull Barotrauma.Hull
----@field private hullGaps userdata | { [System.Int32]: Barotrauma.Gap } | (fun(): Barotrauma.Gap)
+---@field private hullGaps System.Collections.Generic.List<Barotrauma.Gap>
 ---@field private hasSubEmitters System.Boolean
----@field private subEmitters userdata | { [System.Int32]: Barotrauma.Particles.ParticleEmitter } | (fun(): Barotrauma.Particles.ParticleEmitter)
+---@field private subEmitters System.Collections.Generic.List<Barotrauma.Particles.ParticleEmitter>
 ---@field private animState System.Single
 ---@field private animFrame System.Int32
 ---@field private collisionUpdateTimer System.Single
@@ -46,32 +46,14 @@
 ---@field HighQualityCollisionDetection System.Boolean
 ---@field ColorMultiplier Microsoft.Xna.Framework.Vector4
 ---@field VelocityChangeMultiplier System.Single
+---@field ParentEntity Barotrauma.Entity
+---@overload fun(): Barotrauma.Particles.Particle
 CS.Barotrauma.Particles.Particle = {}
 
----@return Barotrauma.Particles.ParticlePrefab.DrawTargetType
-function CS.Barotrauma.Particles.Particle.get_DrawTarget() end
+---@param newLifeTime System.Single
+function CS.Barotrauma.Particles.Particle.SetLifeTime(newLifeTime) end
 
----@return Barotrauma.Particles.ParticleBlendState
-function CS.Barotrauma.Particles.Particle.get_BlendState() end
-
----@return System.Single
-function CS.Barotrauma.Particles.Particle.get_StartDelay() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.Particle.set_StartDelay(value) end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.Particle.get_Size() end
-
----@param value Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.Particle.set_Size(value) end
-
----@return Barotrauma.Hull
-function CS.Barotrauma.Particles.Particle.get_CurrentHull() end
-
----@return Barotrauma.Particles.ParticlePrefab
-function CS.Barotrauma.Particles.Particle.get_Prefab() end
-
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Particles.Particle.ToString() end
 
@@ -83,14 +65,16 @@ function CS.Barotrauma.Particles.Particle.ToString() end
 ---@param drawOrder? Barotrauma.Particles.ParticleDrawOrder
 ---@param collisionIgnoreTimer? System.Single
 ---@param lifeTimeMultiplier? System.Single
----@param tracerPoints? userdata
+---@param tracerPoints? System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>
 function CS.Barotrauma.Particles.Particle.Init(prefab, spawnPosition, speed, spawnRotation, hullGuess, drawOrder, collisionIgnoreTimer, lifeTimeMultiplier, tracerPoints) end
 
+---@nodiscard
 ---@param deltaTime System.Single
 ---@return Barotrauma.Particles.Particle.UpdateResult
 function CS.Barotrauma.Particles.Particle.Update(deltaTime) end
 
 ---@private
+---@nodiscard
 ---@return Barotrauma.Particles.Particle.UpdateResult
 function CS.Barotrauma.Particles.Particle.CollisionUpdate() end
 
@@ -116,15 +100,14 @@ function CS.Barotrauma.Particles.Particle.UpdateDrawPos() end
 ---@param spriteBatch Microsoft.Xna.Framework.Graphics.SpriteBatch
 function CS.Barotrauma.Particles.Particle.Draw(spriteBatch) end
 
-do
+function CS.Barotrauma.Particles.Particle.Reset() end
+
 ---@return Barotrauma.Particles.Particle
-local __ctor = function() end
-CS.Barotrauma.Particles.Particle = __ctor
-CS.Barotrauma.Particles.Particle.__new = __ctor
-end
+function CS.Barotrauma.Particles.Particle.__new() end
 
 ---@class Barotrauma.Particles.ParticleEmitterProperties: System.Object, Barotrauma.ISerializableEntity
 ---@field Name System.String
+---@field ID Barotrauma.Identifier
 ---@field AngleMinRad System.Single
 ---@field AngleMaxRad System.Single
 ---@field AngleMin System.Single
@@ -153,59 +136,25 @@ end
 ---@field Angle System.Single
 ---@field Distance System.Single
 ---@field Velocity System.Single
----@field SerializableProperties userdata | { [Barotrauma.Identifier]: Barotrauma.SerializableProperty } | (fun(): userdata)
+---@field SerializableProperties System.Collections.Generic.Dictionary<Barotrauma.Identifier, Barotrauma.SerializableProperty>
 ---@field private angleMin System.Single
 ---@field private angleMax System.Single
 ---@field private MinValue System.Single
 ---@field private MaxValue System.Single
+---@overload fun(element: System.Xml.Linq.XElement): Barotrauma.Particles.ParticleEmitterProperties
 CS.Barotrauma.Particles.ParticleEmitterProperties = {}
 
----@return System.String
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_Name() end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_AngleMin() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.set_AngleMin(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_AngleMax() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.set_AngleMax(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_Angle() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.set_Angle(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_Distance() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.set_Distance(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.get_Velocity() end
-
----@param value System.Single
-function CS.Barotrauma.Particles.ParticleEmitterProperties.set_Velocity(value) end
-
-do
 ---@param element System.Xml.Linq.XElement
 ---@return Barotrauma.Particles.ParticleEmitterProperties
-local __ctor = function(element) end
-CS.Barotrauma.Particles.ParticleEmitterProperties = __ctor
-CS.Barotrauma.Particles.ParticleEmitterProperties.__new = __ctor
-end
+function CS.Barotrauma.Particles.ParticleEmitterProperties.__new(element) end
 
 ---@class Barotrauma.Particles.ParticleEmitter: System.Object
 ---@field private emitTimer System.Single
 ---@field private burstEmitTimer System.Single
 ---@field private initialDelay System.Single
 ---@field Prefab Barotrauma.Particles.ParticleEmitterPrefab
+---@overload fun(element: Barotrauma.ContentXElement): Barotrauma.Particles.ParticleEmitter
+---@overload fun(prefab: Barotrauma.Particles.ParticleEmitterPrefab): Barotrauma.Particles.ParticleEmitter
 CS.Barotrauma.Particles.ParticleEmitter = {}
 
 ---@param deltaTime System.Single
@@ -216,11 +165,12 @@ CS.Barotrauma.Particles.ParticleEmitter = {}
 ---@param velocityMultiplier? System.Single
 ---@param sizeMultiplier? System.Single
 ---@param amountMultiplier? System.Single
----@param colorMultiplier? Microsoft.Xna.Framework.Color|nil
+---@param colorMultiplier? Microsoft.Xna.Framework.Color | nil
 ---@param overrideParticle? Barotrauma.Particles.ParticlePrefab
 ---@param mirrorAngle? System.Boolean
----@param tracerPoints? userdata
-function CS.Barotrauma.Particles.ParticleEmitter.Emit(deltaTime, position, hullGuess, angle, particleRotation, velocityMultiplier, sizeMultiplier, amountMultiplier, colorMultiplier, overrideParticle, mirrorAngle, tracerPoints) end
+---@param tracerPoints? System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>
+---@param baseVelocity? Microsoft.Xna.Framework.Vector2
+function CS.Barotrauma.Particles.ParticleEmitter.Emit(deltaTime, position, hullGuess, angle, particleRotation, velocityMultiplier, sizeMultiplier, amountMultiplier, colorMultiplier, overrideParticle, mirrorAngle, tracerPoints, baseVelocity) end
 
 ---@private
 ---@param position Microsoft.Xna.Framework.Vector2
@@ -229,24 +179,22 @@ function CS.Barotrauma.Particles.ParticleEmitter.Emit(deltaTime, position, hullG
 ---@param particleRotation System.Single
 ---@param velocityMultiplier System.Single
 ---@param sizeMultiplier System.Single
----@param colorMultiplier? Microsoft.Xna.Framework.Color|nil
+---@param colorMultiplier? Microsoft.Xna.Framework.Color | nil
 ---@param overrideParticle? Barotrauma.Particles.ParticlePrefab
 ---@param mirrorAngle? System.Boolean
----@param tracerPoints? userdata
-function CS.Barotrauma.Particles.ParticleEmitter.Emit(position, hullGuess, angle, particleRotation, velocityMultiplier, sizeMultiplier, colorMultiplier, overrideParticle, mirrorAngle, tracerPoints) end
+---@param tracerPoints? System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>
+---@param baseVelocity? Microsoft.Xna.Framework.Vector2
+function CS.Barotrauma.Particles.ParticleEmitter.Emit(position, hullGuess, angle, particleRotation, velocityMultiplier, sizeMultiplier, colorMultiplier, overrideParticle, mirrorAngle, tracerPoints, baseVelocity) end
 
+---@nodiscard
 ---@param startPosition Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Rectangle
 function CS.Barotrauma.Particles.ParticleEmitter.CalculateParticleBounds(startPosition) end
 
-do
 ---@overload fun(prefab: Barotrauma.Particles.ParticleEmitterPrefab): Barotrauma.Particles.ParticleEmitter
 ---@param element Barotrauma.ContentXElement
 ---@return Barotrauma.Particles.ParticleEmitter
-local __ctor = function(element) end
-CS.Barotrauma.Particles.ParticleEmitter = __ctor
-CS.Barotrauma.Particles.ParticleEmitter.__new = __ctor
-end
+function CS.Barotrauma.Particles.ParticleEmitter.__new(element) end
 
 ---@class Barotrauma.Particles.ParticleEmitterPrefab: System.Object
 ---@field ParticlePrefab Barotrauma.Particles.ParticlePrefab
@@ -254,34 +202,26 @@ end
 ---@field ParticlePrefabName Barotrauma.Identifier
 ---@field Properties Barotrauma.Particles.ParticleEmitterProperties
 ---@field ContentPackage Barotrauma.ContentPackage
+---@overload fun(element: Barotrauma.ContentXElement): Barotrauma.Particles.ParticleEmitterPrefab
+---@overload fun(prefab: Barotrauma.Particles.ParticlePrefab, properties: Barotrauma.Particles.ParticleEmitterProperties): Barotrauma.Particles.ParticleEmitterPrefab
 CS.Barotrauma.Particles.ParticleEmitterPrefab = {}
 
----@return Barotrauma.Particles.ParticlePrefab
-function CS.Barotrauma.Particles.ParticleEmitterPrefab.get_ParticlePrefab() end
-
----@return Barotrauma.Particles.ParticleDrawOrder
-function CS.Barotrauma.Particles.ParticleEmitterPrefab.get_DrawOrder() end
-
-do
 ---@overload fun(prefab: Barotrauma.Particles.ParticlePrefab, properties: Barotrauma.Particles.ParticleEmitterProperties): Barotrauma.Particles.ParticleEmitterPrefab
 ---@param element Barotrauma.ContentXElement
 ---@return Barotrauma.Particles.ParticleEmitterPrefab
-local __ctor = function(element) end
-CS.Barotrauma.Particles.ParticleEmitterPrefab = __ctor
-CS.Barotrauma.Particles.ParticleEmitterPrefab.__new = __ctor
-end
+function CS.Barotrauma.Particles.ParticleEmitterPrefab.__new(element) end
 
 ---@enum Barotrauma.Particles.ParticleBlendState
 CS.Barotrauma.Particles.ParticleBlendState = {
     AlphaBlend = 0,
-    Additive = 1
+    Additive = 1,
 }
 
 ---@enum Barotrauma.Particles.ParticleDrawOrder
 CS.Barotrauma.Particles.ParticleDrawOrder = {
     Default = 0,
     Foreground = 1,
-    Background = 2
+    Background = 2,
 }
 
 ---@class Barotrauma.Particles.ParticleManager: System.Object
@@ -291,41 +231,31 @@ CS.Barotrauma.Particles.ParticleDrawOrder = {
 ---@field private particleCount System.Int32
 ---@field private maxParticles System.Int32
 ---@field private particles Barotrauma.Particles.Particle[]
----@field private particlesInCreationOrder userdata | (fun(): Barotrauma.Particles.Particle)
+---@field private particlesInCreationOrder System.Collections.Generic.LinkedList<Barotrauma.Particles.Particle>
 ---@field private cam Barotrauma.Camera
 ---@field private MaxOutOfViewDist System.Int32
+---@overload fun(cam: Barotrauma.Camera): Barotrauma.Particles.ParticleManager
 CS.Barotrauma.Particles.ParticleManager = {}
 
----@return System.Int32
-function CS.Barotrauma.Particles.ParticleManager.get_ParticleCount() end
-
----@return System.Int32
-function CS.Barotrauma.Particles.ParticleManager.get_MaxParticles() end
-
----@param value System.Int32
-function CS.Barotrauma.Particles.ParticleManager.set_MaxParticles(value) end
-
----@return Barotrauma.Camera
-function CS.Barotrauma.Particles.ParticleManager.get_Camera() end
-
----@param value Barotrauma.Camera
-function CS.Barotrauma.Particles.ParticleManager.set_Camera(value) end
-
----@overload fun(prefabName: System.String, position: Microsoft.Xna.Framework.Vector2, velocity: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, hullGuess?: Barotrauma.Hull, collisionIgnoreTimer?: System.Single, tracerPoints?: userdata): Barotrauma.Particles.Particle
----@overload fun(prefab: Barotrauma.Particles.ParticlePrefab, position: Microsoft.Xna.Framework.Vector2, velocity: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, hullGuess?: Barotrauma.Hull, drawOrder?: Barotrauma.Particles.ParticleDrawOrder, collisionIgnoreTimer?: System.Single, lifeTimeMultiplier?: System.Single, tracerPoints?: userdata): Barotrauma.Particles.Particle
+---@nodiscard
+---@overload fun(prefabName: System.String, position: Microsoft.Xna.Framework.Vector2, velocity: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, hullGuess?: Barotrauma.Hull, collisionIgnoreTimer?: System.Single, tracerPoints?: System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>): Barotrauma.Particles.Particle
+---@overload fun(prefab: Barotrauma.Particles.ParticlePrefab, position: Microsoft.Xna.Framework.Vector2, velocity: Microsoft.Xna.Framework.Vector2, rotation?: System.Single, hullGuess?: Barotrauma.Hull, drawOrder?: Barotrauma.Particles.ParticleDrawOrder, collisionIgnoreTimer?: System.Single, lifeTimeMultiplier?: System.Single, tracerPoints?: System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>): Barotrauma.Particles.Particle
 ---@param prefabName System.String
 ---@param position Microsoft.Xna.Framework.Vector2
 ---@param angle System.Single
 ---@param speed System.Single
 ---@param hullGuess? Barotrauma.Hull
 ---@param collisionIgnoreTimer? System.Single
----@param tracerPoints? userdata
+---@param tracerPoints? System.Tuple<Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2>
 ---@return Barotrauma.Particles.Particle
 function CS.Barotrauma.Particles.ParticleManager.CreateParticle(prefabName, position, angle, speed, hullGuess, collisionIgnoreTimer, tracerPoints) end
 
----@return userdata | { [System.Int32]: Barotrauma.Particles.ParticlePrefab } | (fun(): Barotrauma.Particles.ParticlePrefab)
+---@nodiscard
+---@return System.Collections.Generic.List<Barotrauma.Particles.ParticlePrefab>
 function CS.Barotrauma.Particles.ParticleManager.GetPrefabList() end
 
+---@nodiscard
+---@overload fun(prefabIdentifier: Barotrauma.Identifier): Barotrauma.Particles.ParticlePrefab
 ---@param prefabName System.String
 ---@return Barotrauma.Particles.ParticlePrefab
 function CS.Barotrauma.Particles.ParticleManager.FindPrefab(prefabName) end
@@ -342,28 +272,28 @@ function CS.Barotrauma.Particles.ParticleManager.Update(deltaTime) end
 
 function CS.Barotrauma.Particles.ParticleManager.UpdateTransforms() end
 
----@return userdata | { [Barotrauma.Particles.ParticlePrefab]: System.Int32 } | (fun(): userdata)
+---@nodiscard
+---@return System.Collections.Generic.Dictionary<Barotrauma.Particles.ParticlePrefab, System.Int32>
 function CS.Barotrauma.Particles.ParticleManager.CountActiveParticles() end
 
 ---@param spriteBatch Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param inWater System.Boolean
----@param inSub System.Boolean|nil
+---@param inSub System.Boolean | nil
 ---@param blendState Barotrauma.Particles.ParticleBlendState
----@param background? System.Boolean|nil
+---@param background? System.Boolean | nil
 function CS.Barotrauma.Particles.ParticleManager.Draw(spriteBatch, inWater, inSub, blendState, background) end
 
 function CS.Barotrauma.Particles.ParticleManager.ClearParticles() end
 
+---@private
+function CS.Barotrauma.Particles.ParticleManager.CleanUpReferences() end
+
 ---@param prefab Barotrauma.Particles.ParticlePrefab
 function CS.Barotrauma.Particles.ParticleManager.RemoveByPrefab(prefab) end
 
-do
 ---@param cam Barotrauma.Camera
 ---@return Barotrauma.Particles.ParticleManager
-local __ctor = function(cam) end
-CS.Barotrauma.Particles.ParticleManager = __ctor
-CS.Barotrauma.Particles.ParticleManager.__new = __ctor
-end
+function CS.Barotrauma.Particles.ParticleManager.__new(cam) end
 
 ---@class Barotrauma.Particles.ParticlePrefab: Barotrauma.Prefab, Barotrauma.ISerializableEntity
 ---@field Name System.String
@@ -409,119 +339,47 @@ end
 ---@field Priority System.Int32
 ---@field AnimDuration System.Single
 ---@field LoopAnim System.Boolean
----@field SerializableProperties userdata | { [Barotrauma.Identifier]: Barotrauma.SerializableProperty } | (fun(): userdata)
----@field Sprites userdata | { [System.Int32]: Barotrauma.Sprite } | (fun(): Barotrauma.Sprite)
+---@field SerializableProperties System.Collections.Generic.Dictionary<Barotrauma.Identifier, Barotrauma.SerializableProperty>
+---@field Sprites System.Collections.Generic.List<Barotrauma.Sprite>
 ---@field private angularVelocityMin System.Single
 ---@field private angularVelocityMax System.Single
 ---@field private startRotationMin System.Single
 ---@field private startRotationMax System.Single
 ---@field private velocityChange Microsoft.Xna.Framework.Vector2
 ---@field private velocityChangeWater Microsoft.Xna.Framework.Vector2
----@field SubEmitters userdata | { [System.Int32]: Barotrauma.Particles.ParticleEmitterPrefab } | (fun(): Barotrauma.Particles.ParticleEmitterPrefab)
----@field Prefabs userdata | { [Barotrauma.Identifier]: Barotrauma.Particles.ParticlePrefab } | { [System.String]: Barotrauma.Particles.ParticlePrefab } | (fun(): Barotrauma.Particles.ParticlePrefab)
+---@field SubEmitters System.Collections.Generic.List<Barotrauma.Particles.ParticleEmitterPrefab>
+---@field Prefabs Barotrauma.PrefabCollection<Barotrauma.Particles.ParticlePrefab>
+---@overload fun(element: Barotrauma.ContentXElement, file: Barotrauma.ContentFile): Barotrauma.Particles.ParticlePrefab
 CS.Barotrauma.Particles.ParticlePrefab = {}
 
 function CS.Barotrauma.Particles.ParticlePrefab.Dispose() end
 
----@return System.String
-function CS.Barotrauma.Particles.ParticlePrefab.get_Name() end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.get_AngularVelocityMin() end
-
----@private
----@param value System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.set_AngularVelocityMin(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.get_AngularVelocityMax() end
-
----@private
----@param value System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.set_AngularVelocityMax(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.get_StartRotationMin() end
-
----@private
----@param value System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.set_StartRotationMin(value) end
-
----@return System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.get_StartRotationMax() end
-
----@private
----@param value System.Single
-function CS.Barotrauma.Particles.ParticlePrefab.set_StartRotationMax(value) end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.ParticlePrefab.get_VelocityChange() end
-
----@private
----@param value Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.ParticlePrefab.set_VelocityChange(value) end
-
----@return Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.ParticlePrefab.get_VelocityChangeWater() end
-
----@private
----@param value Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.Particles.ParticlePrefab.set_VelocityChangeWater(value) end
-
+---@nodiscard
 ---@param startPosition Microsoft.Xna.Framework.Vector2
 ---@param velocity Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Particles.ParticlePrefab.CalculateEndPosition(startPosition, velocity) end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Particles.ParticlePrefab.CalculateEndSize() end
 
-do
----@overload fun(): Barotrauma.Particles.ParticlePrefab
 ---@param element Barotrauma.ContentXElement
 ---@param file Barotrauma.ContentFile
 ---@return Barotrauma.Particles.ParticlePrefab
-local __ctor = function(element, file) end
-CS.Barotrauma.Particles.ParticlePrefab = __ctor
-CS.Barotrauma.Particles.ParticlePrefab.__new = __ctor
-end
+function CS.Barotrauma.Particles.ParticlePrefab.__new(element, file) end
 
----@class Barotrauma.Particles.Particle.OnChangeHullHandler: System.MulticastDelegate, System.ICloneable, System.Runtime.Serialization.ISerializable
-CS.Barotrauma.Particles.Particle.OnChangeHullHandler = {}
-
----@param position Microsoft.Xna.Framework.Vector2
----@param currentHull Barotrauma.Hull
-function CS.Barotrauma.Particles.Particle.OnChangeHullHandler.Invoke(position, currentHull) end
-
----@param position Microsoft.Xna.Framework.Vector2
----@param currentHull Barotrauma.Hull
----@param callback fun(ar: System.IAsyncResult)
----@param object System.Object
----@return System.IAsyncResult
-function CS.Barotrauma.Particles.Particle.OnChangeHullHandler.BeginInvoke(position, currentHull, callback, object) end
-
----@param result System.IAsyncResult
-function CS.Barotrauma.Particles.Particle.OnChangeHullHandler.EndInvoke(result) end
-
-do
----@param object System.Object
----@param method System.IntPtr
----@return Barotrauma.Particles.Particle.OnChangeHullHandler
-local __ctor = function(object, method) end
-CS.Barotrauma.Particles.Particle.OnChangeHullHandler = __ctor
-CS.Barotrauma.Particles.Particle.OnChangeHullHandler.__new = __ctor
-end
+---@alias Barotrauma.Particles.Particle.OnChangeHullHandler fun(position: Microsoft.Xna.Framework.Vector2, currentHull: Barotrauma.Hull)
 
 ---@enum Barotrauma.Particles.Particle.UpdateResult
 CS.Barotrauma.Particles.Particle.UpdateResult = {
     Normal = 0,
-    Delete = 1
+    Delete = 1,
 }
 
 ---@enum Barotrauma.Particles.ParticlePrefab.DrawTargetType
 CS.Barotrauma.Particles.ParticlePrefab.DrawTargetType = {
     Air = 1,
     Water = 2,
-    Both = 3
+    Both = 3,
 }
-

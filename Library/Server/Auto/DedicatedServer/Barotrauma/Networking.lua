@@ -1,42 +1,38 @@
 ---@meta
----Auto-generated from DedicatedServer
----Namespace: Barotrauma.Networking
+--- Auto-generated from DedicatedServer
+--- Namespace: Barotrauma.Networking
 
 ---@class Barotrauma.Networking.BannedPlayer: System.Object
 ---@field Expired System.Boolean
 ---@field Name System.String
----@field AddressOrAccountId userdata
+---@field AddressOrAccountId Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>
 ---@field Reason System.String
----@field ExpirationTime userdata
+---@field ExpirationTime Barotrauma.Option<Barotrauma.SerializableDateTime>
 ---@field UniqueIdentifier System.UInt32
 ---@field private LastIdentifier System.UInt32
+---@overload fun(name: System.String, addressOrAccountId: Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>, reason: System.String, expirationTime: Barotrauma.Option<Barotrauma.SerializableDateTime>): Barotrauma.Networking.BannedPlayer
 CS.Barotrauma.Networking.BannedPlayer = {}
 
----@return System.Boolean
-function CS.Barotrauma.Networking.BannedPlayer.get_Expired() end
-
+---@nodiscard
 ---@param client Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.BannedPlayer.MatchesClient(client) end
 
-do
 ---@param name System.String
----@param addressOrAccountId userdata
+---@param addressOrAccountId Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>
 ---@param reason System.String
----@param expirationTime userdata
+---@param expirationTime Barotrauma.Option<Barotrauma.SerializableDateTime>
 ---@return Barotrauma.Networking.BannedPlayer
-local __ctor = function(name, addressOrAccountId, reason, expirationTime) end
-CS.Barotrauma.Networking.BannedPlayer = __ctor
-CS.Barotrauma.Networking.BannedPlayer.__new = __ctor
-end
+function CS.Barotrauma.Networking.BannedPlayer.__new(name, addressOrAccountId, reason, expirationTime) end
 
 ---@class Barotrauma.Networking.BanList: System.Object
----@field BannedPlayers userdata | { [System.Int32]: Barotrauma.Networking.BannedPlayer } | (fun(): Barotrauma.Networking.BannedPlayer)
----@field BannedNames userdata | (fun(): System.String)
----@field BannedAddresses userdata | (fun(): userdata)
----@field private bannedPlayers userdata | { [System.Int32]: Barotrauma.Networking.BannedPlayer } | (fun(): Barotrauma.Networking.BannedPlayer)
+---@field BannedPlayers System.Collections.Generic.IReadOnlyList<Barotrauma.Networking.BannedPlayer>
+---@field BannedNames System.Collections.Generic.IEnumerable<System.String>
+---@field BannedAddresses System.Collections.Generic.IEnumerable<Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>>
+---@field private bannedPlayers System.Collections.Generic.List<Barotrauma.Networking.BannedPlayer>
 ---@field private SavePath System.String
 ---@field private LegacySavePath System.String
+---@overload fun(): Barotrauma.Networking.BanList
 CS.Barotrauma.Networking.BanList = {}
 
 ---@private
@@ -48,22 +44,23 @@ function CS.Barotrauma.Networking.BanList.LoadBanList() end
 ---@private
 function CS.Barotrauma.Networking.BanList.RemoveExpired() end
 
----@overload fun(address: Barotrauma.Networking.Address, reason: System.String): System.Boolean
----@overload fun(accountId: Barotrauma.Networking.AccountId, reason: System.String): System.Boolean
----@overload fun(accountInfo: Barotrauma.Networking.AccountInfo, reason: System.String): System.Boolean
+---@nodiscard
+---@overload fun(address: Barotrauma.Networking.Address): System.Boolean, System.String
+---@overload fun(accountId: Barotrauma.Networking.AccountId): System.Boolean, System.String
+---@overload fun(accountInfo: Barotrauma.Networking.AccountInfo): System.Boolean, System.String
 ---@param endpoint Barotrauma.Networking.Endpoint
----@param reason System.String
 ---@return System.Boolean
-function CS.Barotrauma.Networking.BanList.IsBanned(endpoint, reason) end
+---@return System.String # reason
+function CS.Barotrauma.Networking.BanList.IsBanned(endpoint) end
 
----@overload fun(name: System.String, addressOrAccountId: userdata, reason: System.String, duration: (System.TimeSpan|nil))
+---@overload fun(name: System.String, addressOrAccountId: Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>, reason: System.String, duration: System.TimeSpan | nil)
 ---@param name System.String
 ---@param endpoint Barotrauma.Networking.Endpoint
 ---@param reason System.String
----@param duration System.TimeSpan|nil
+---@param duration System.TimeSpan | nil
 function CS.Barotrauma.Networking.BanList.BanPlayer(name, endpoint, reason, duration) end
 
----@overload fun(addressOrAccountId: userdata)
+---@overload fun(addressOrAccountId: Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>)
 ---@param endpoint Barotrauma.Networking.Endpoint
 function CS.Barotrauma.Networking.BanList.UnbanPlayer(endpoint) end
 
@@ -77,29 +74,17 @@ function CS.Barotrauma.Networking.BanList.Save() end
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.BanList.ServerAdminWrite(outMsg, c) end
 
+---@nodiscard
 ---@param incMsg Barotrauma.Networking.IReadMessage
 ---@param c Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.BanList.ServerAdminRead(incMsg, c) end
 
----@return userdata | { [System.Int32]: Barotrauma.Networking.BannedPlayer } | (fun(): Barotrauma.Networking.BannedPlayer)
-function CS.Barotrauma.Networking.BanList.get_BannedPlayers() end
-
----@return userdata | (fun(): System.String)
-function CS.Barotrauma.Networking.BanList.get_BannedNames() end
-
----@return userdata | (fun(): userdata)
-function CS.Barotrauma.Networking.BanList.get_BannedAddresses() end
-
 ---@private
 function CS.Barotrauma.Networking.BanList.InitProjectSpecific() end
 
-do
 ---@return Barotrauma.Networking.BanList
-local __ctor = function() end
-CS.Barotrauma.Networking.BanList = __ctor
-CS.Barotrauma.Networking.BanList.__new = __ctor
-end
+function CS.Barotrauma.Networking.BanList.__new() end
 
 ---@class Barotrauma.Networking.ChatMessage: System.Object
 ---@field TranslatedText System.String
@@ -116,16 +101,24 @@ end
 ---@field Sender Barotrauma.Entity
 ---@field SenderClient Barotrauma.Networking.Client
 ---@field SenderName System.String
----@field private customTextColor Microsoft.Xna.Framework.Color|nil
----@field private dateTimeFormatLongTimePattern System.String
----@field MessageColor Microsoft.Xna.Framework.Color[]
----@field LastID System.UInt16
+---@field private customTextColor Microsoft.Xna.Framework.Color | nil
 ---@field MaxLength System.Int32
 ---@field MaxMessagesPerPacket System.Int32
 ---@field SpeakRange System.Single
 ---@field SpeakRangeVOIP System.Single
 ---@field BlockedBySpamFilterTime System.Single
+---@field private dateTimeFormatLongTimePattern System.String
+---@field MessageColor Microsoft.Xna.Framework.Color[]
+---@field LastID System.UInt16
+---@field private MinGarbleAmount System.Single
 CS.Barotrauma.Networking.ChatMessage = {}
+
+---@private
+---@nodiscard
+---@param client Barotrauma.Networking.Client
+---@param text System.String
+---@return System.String
+function CS.Barotrauma.Networking.ChatMessage.SanitizeText(client, text) end
 
 ---@param msg Barotrauma.Networking.IReadMessage
 ---@param c Barotrauma.Networking.Client
@@ -133,52 +126,43 @@ function CS.Barotrauma.Networking.ChatMessage.ServerRead(msg, c) end
 
 ---@param c Barotrauma.Networking.Client
 ---@param messageText System.String
----@param flaggedAsSpam System.Boolean
 ---@param similarityMultiplier? System.Single
-function CS.Barotrauma.Networking.ChatMessage.HandleSpamFilter(c, messageText, flaggedAsSpam, similarityMultiplier) end
+---@return nil
+---@return System.Boolean # flaggedAsSpam
+function CS.Barotrauma.Networking.ChatMessage.HandleSpamFilter(c, messageText, similarityMultiplier) end
 
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@return System.Int32
 function CS.Barotrauma.Networking.ChatMessage.EstimateLengthBytesServer(c) end
 
----@param segmentTable userdata
+---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.ChatMessage.ServerWrite(segmentTable, msg, c) end
 
----@return System.String
-function CS.Barotrauma.Networking.ChatMessage.get_TranslatedText() end
-
----@return Barotrauma.Character
-function CS.Barotrauma.Networking.ChatMessage.get_SenderCharacter() end
-
----@return Microsoft.Xna.Framework.Color
-function CS.Barotrauma.Networking.ChatMessage.get_Color() end
-
----@param value Microsoft.Xna.Framework.Color
-function CS.Barotrauma.Networking.ChatMessage.set_Color(value) end
-
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.ChatMessage.GetTimeStamp() end
 
----@return System.String
-function CS.Barotrauma.Networking.ChatMessage.get_TextWithSender() end
-
+---@nodiscard
 ---@param senderName System.String
 ---@param text System.String
 ---@param type Barotrauma.Networking.ChatMessageType
 ---@param sender Barotrauma.Entity
 ---@param client? Barotrauma.Networking.Client
 ---@param changeType? Barotrauma.Networking.PlayerConnectionChangeType
----@param textColor? Microsoft.Xna.Framework.Color|nil
+---@param textColor? Microsoft.Xna.Framework.Color | nil
 ---@return Barotrauma.Networking.ChatMessage
 function CS.Barotrauma.Networking.ChatMessage.Create(senderName, text, type, sender, client, changeType, textColor) end
 
+---@nodiscard
 ---@param message System.String
----@param messageWithoutCommand System.String
 ---@return System.String
-function CS.Barotrauma.Networking.ChatMessage.GetChatMessageCommand(message, messageWithoutCommand) end
+---@return System.String # messageWithoutCommand
+function CS.Barotrauma.Networking.ChatMessage.GetChatMessageCommand(message) end
 
+---@nodiscard
 ---@param listener Barotrauma.Entity
 ---@param sender Barotrauma.Entity
 ---@param range System.Single
@@ -186,55 +170,35 @@ function CS.Barotrauma.Networking.ChatMessage.GetChatMessageCommand(message, mes
 ---@return System.Single
 function CS.Barotrauma.Networking.ChatMessage.GetGarbleAmount(listener, sender, range, obstructionMultiplier) end
 
----@param listener Barotrauma.Character
+---@nodiscard
+---@overload fun(text: System.String, garbleAmount: System.Single): System.String
+---@overload fun(message: System.String, type: Barotrauma.Networking.ChatMessageType, sender: Barotrauma.Character, receiver: Barotrauma.Character): System.String
+---@overload fun(listener: Barotrauma.Entity, sender: Barotrauma.Entity, text: System.String, range: System.Single, obstructionMultiplier?: System.Single): System.String
+---@param listener Barotrauma.Entity
 ---@return System.String
 function CS.Barotrauma.Networking.ChatMessage.ApplyDistanceEffect(listener) end
 
----@overload fun(text: System.String, garbleAmount: System.Single): System.String
----@overload fun(message: System.String, type: Barotrauma.Networking.ChatMessageType, sender: Barotrauma.Character, receiver: Barotrauma.Character): System.String
----@param listener Barotrauma.Entity
----@param sender Barotrauma.Entity
----@param text System.String
----@param range System.Single
----@param obstructionMultiplier? System.Single
----@return System.String
-function CS.Barotrauma.Networking.ChatMessage.ApplyDistanceEffect(listener, sender, text, range, obstructionMultiplier) end
-
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.ChatMessage.EstimateLengthBytesClient() end
 
----@overload fun(sender: Barotrauma.Character, radio: Barotrauma.Items.Components.WifiComponent, ignoreJamming?: System.Boolean): System.Boolean
+---@nodiscard
+---@overload fun(sender: Barotrauma.Character, ignoreJamming?: System.Boolean): System.Boolean, Barotrauma.Items.Components.WifiComponent
 ---@param sender Barotrauma.Character
 ---@param ignoreJamming? System.Boolean
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ChatMessage.CanUseRadio(sender, ignoreJamming) end
 
-do
----@protected
----@overload fun(): Barotrauma.Networking.ChatMessage
----@param senderName System.String
----@param text System.String
----@param type Barotrauma.Networking.ChatMessageType
----@param sender Barotrauma.Entity
----@param client Barotrauma.Networking.Client
----@param changeType? Barotrauma.Networking.PlayerConnectionChangeType
----@param textColor? Microsoft.Xna.Framework.Color|nil
----@return Barotrauma.Networking.ChatMessage
-local __ctor = function(senderName, text, type, sender, client, changeType, textColor) end
-CS.Barotrauma.Networking.ChatMessage = __ctor
-CS.Barotrauma.Networking.ChatMessage.__new = __ctor
-end
-
----@class Barotrauma.Networking.Client: System.Object, System.IDisposable
----@field JobPreferences userdata | { [System.Int32]: Barotrauma.JobVariant } | (fun(): Barotrauma.JobVariant)
+---@class Barotrauma.Networking.Client: System.Object
+---@field JobPreferences System.Collections.Generic.List<Barotrauma.JobVariant>
 ---@field CharacterInfo Barotrauma.CharacterInfo
 ---@field Connection Barotrauma.Networking.NetworkConnection
 ---@field Karma System.Single
 ---@field KickVoteCount System.Int32
----@field AccountId userdata
+---@field AccountId Barotrauma.Option<Barotrauma.Networking.AccountId>
 ---@field TeamID Barotrauma.CharacterTeamType
 ---@field Character Barotrauma.Character
----@field SpectatePos Microsoft.Xna.Framework.Vector2|nil
+---@field SpectatePos Microsoft.Xna.Framework.Vector2 | nil
 ---@field Spectating System.Boolean
 ---@field Muted System.Boolean
 ---@field HasPermissions System.Boolean
@@ -251,12 +215,12 @@ end
 ---@field LastRecvChatMsgID System.UInt16
 ---@field LastSentEntityEventID System.UInt16
 ---@field LastRecvEntityEventID System.UInt16
----@field LastRecvCampaignUpdate userdata | { [Barotrauma.MultiPlayerCampaign.NetFlags]: System.UInt16 } | (fun(): userdata)
+---@field LastRecvCampaignUpdate System.Collections.Generic.Dictionary<Barotrauma.MultiPlayerCampaign.NetFlags, System.UInt16>
 ---@field LastRecvCampaignSave System.UInt16
----@field LastCampaignSaveSendTime userdata
----@field ChatMsgQueue userdata | { [System.Int32]: Barotrauma.Networking.ChatMessage } | (fun(): Barotrauma.Networking.ChatMessage)
+---@field LastCampaignSaveSendTime System.ValueTuple<System.UInt16, System.Single>
+---@field ChatMsgQueue System.Collections.Generic.List<Barotrauma.Networking.ChatMessage>
 ---@field LastChatMsgQueueID System.UInt16
----@field LastSentChatMessages userdata | { [System.Int32]: System.String } | (fun(): System.String)
+---@field LastSentChatMessages System.Collections.Generic.List<System.String>
 ---@field ChatSpamSpeed System.Single
 ---@field ChatSpamTimer System.Single
 ---@field ChatSpamCount System.Int32
@@ -266,9 +230,10 @@ end
 ---@field NeedsMidRoundSync System.Boolean
 ---@field UnreceivedEntityEventCount System.UInt16
 ---@field FirstNewEventID System.UInt16
----@field EntityEventLastSent userdata | { [System.UInt16]: System.Double } | (fun(): userdata)
----@field PositionUpdateLastSent userdata | { [Barotrauma.Entity]: System.Single } | (fun(): userdata)
----@field PendingPositionUpdates userdata | (fun(): Barotrauma.Entity)
+---@field HasJoinedRoundDelegateFired System.Boolean
+---@field EntityEventLastSent System.Collections.Generic.Dictionary<System.UInt16, System.Double>
+---@field PositionUpdateLastSent System.Collections.Generic.Dictionary<Barotrauma.Entity, System.Single>
+---@field PendingPositionUpdates System.Collections.Generic.Queue<Barotrauma.Entity>
 ---@field ReadyToStart System.Boolean
 ---@field AssignedJob Barotrauma.JobVariant
 ---@field DeleteDisconnectedTimer System.Single
@@ -278,12 +243,12 @@ end
 ---@field PendingName System.String
 ---@field SpectateOnly System.Boolean
 ---@field AFK System.Boolean
----@field WaitForNextRoundRespawn System.Boolean|nil
+---@field WaitForNextRoundRespawn System.Boolean | nil
 ---@field KarmaKickCount System.Int32
 ---@field private syncedKarma System.Single
 ---@field private karma System.Single
----@field private kickVoters userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
----@field PreviousCharacter userdata
+---@field private kickVoters System.Collections.Generic.List<Barotrauma.Networking.Client>
+---@field PreviousCharacter System.WeakReference<Barotrauma.Character>
 ---@field Name System.String
 ---@field NameId System.UInt16
 ---@field SessionId System.Byte
@@ -300,36 +265,24 @@ end
 ---@field private muted System.Boolean
 ---@field private inGame System.Boolean
 ---@field HasSpawned System.Boolean
----@field GivenAchievements userdata | (fun(): Barotrauma.Identifier)
+---@field GivenAchievements System.Collections.Generic.HashSet<Barotrauma.Identifier>
 ---@field Permissions Barotrauma.Networking.ClientPermissions
----@field PermittedConsoleCommands userdata | (fun(): Barotrauma.DebugConsole.Command)
+---@field package PermittedConsoleCommands System.Collections.Generic.HashSet<Barotrauma.DebugConsole.Command>
 ---@field private votes System.Object[]
 ---@field NameChangeCoolDown System.TimeSpan
 ---@field MaxNameLength System.Int32
+---@overload fun(name: System.String, sessionId: System.Byte): Barotrauma.Networking.Client
 CS.Barotrauma.Networking.Client = {}
-
----@return Barotrauma.CharacterInfo
-function CS.Barotrauma.Networking.Client.get_CharacterInfo() end
-
----@param value Barotrauma.CharacterInfo
-function CS.Barotrauma.Networking.Client.set_CharacterInfo(value) end
-
----@return System.Single
-function CS.Barotrauma.Networking.Client.get_Karma() end
-
----@param value System.Single
-function CS.Barotrauma.Networking.Client.set_Karma(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.Client.get_KickVoteCount() end
 
 function CS.Barotrauma.Networking.Client.InitClientSync() end
 
+---@nodiscard
 ---@param name System.String
 ---@param serverSettings Barotrauma.Networking.ServerSettings
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.IsValidName(name, serverSettings) end
 
+---@nodiscard
 ---@param address Barotrauma.Networking.Address
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.AddressMatches(address) end
@@ -340,22 +293,25 @@ function CS.Barotrauma.Networking.Client.AddKickVote(voter) end
 ---@param voter Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.Client.RemoveKickVote(voter) end
 
+---@nodiscard
 ---@param voter Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.HasKickVoteFrom(voter) end
 
+---@nodiscard
 ---@param id System.Int32
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.HasKickVoteFromSessionId(id) end
 
----@param connectedClients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@param connectedClients System.Collections.Generic.IReadOnlyList<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.Client.UpdateKickVotes(connectedClients) end
 
 ---@param resetKickVotes System.Boolean
 function CS.Barotrauma.Networking.Client.ResetVotes(resetKickVotes) end
 
+---@package
 ---@param permissions Barotrauma.Networking.ClientPermissions
----@param permittedConsoleCommands userdata | (fun(): Barotrauma.DebugConsole.Command)
+---@param permittedConsoleCommands System.Collections.Generic.IEnumerable<Barotrauma.DebugConsole.Command>
 function CS.Barotrauma.Networking.Client.SetPermissions(permissions, permittedConsoleCommands) end
 
 ---@param permission Barotrauma.Networking.ClientPermissions
@@ -364,54 +320,17 @@ function CS.Barotrauma.Networking.Client.GivePermission(permission) end
 ---@param permission Barotrauma.Networking.ClientPermissions
 function CS.Barotrauma.Networking.Client.RemovePermission(permission) end
 
+---@nodiscard
 ---@param permission Barotrauma.Networking.ClientPermissions
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.HasPermission(permission) end
 
+---@nodiscard
 ---@param botCharacter Barotrauma.Character
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.TryTakeOverBot(botCharacter) end
 
 function CS.Barotrauma.Networking.Client.ResetSync() end
-
----@return userdata
-function CS.Barotrauma.Networking.Client.get_AccountId() end
-
----@return Barotrauma.CharacterTeamType
-function CS.Barotrauma.Networking.Client.get_TeamID() end
-
----@param value Barotrauma.CharacterTeamType
-function CS.Barotrauma.Networking.Client.set_TeamID(value) end
-
----@return Barotrauma.Character
-function CS.Barotrauma.Networking.Client.get_Character() end
-
----@param value Barotrauma.Character
-function CS.Barotrauma.Networking.Client.set_Character(value) end
-
----@return Microsoft.Xna.Framework.Vector2|nil
-function CS.Barotrauma.Networking.Client.get_SpectatePos() end
-
----@param value Microsoft.Xna.Framework.Vector2|nil
-function CS.Barotrauma.Networking.Client.set_SpectatePos(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.Client.get_Spectating() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.Client.get_Muted() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.Client.set_Muted(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.Client.get_HasPermissions() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.Client.get_InGame() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.Client.set_InGame(value) end
 
 ---@private
 function CS.Barotrauma.Networking.Client.InitProjSpecific() end
@@ -423,6 +342,7 @@ function CS.Barotrauma.Networking.Client.DisposeProjSpecific() end
 ---@param value System.Object
 function CS.Barotrauma.Networking.Client.SetVote(voteType, value) end
 
+---@nodiscard
 ---@param userId System.String
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Client.SessionOrAccountIdMatches(userId) end
@@ -430,14 +350,17 @@ function CS.Barotrauma.Networking.Client.SessionOrAccountIdMatches(userId) end
 ---@param msg Barotrauma.Networking.IWriteMessage
 function CS.Barotrauma.Networking.Client.WritePermissions(msg) end
 
+---@package
 ---@param inc Barotrauma.Networking.IReadMessage
----@param permissions Barotrauma.Networking.ClientPermissions
----@param permittedCommands userdata | { [System.Int32]: Barotrauma.DebugConsole.Command } | (fun(): Barotrauma.DebugConsole.Command)
-function CS.Barotrauma.Networking.Client.ReadPermissions(inc, permissions, permittedCommands) end
+---@return nil
+---@return Barotrauma.Networking.ClientPermissions # permissions
+---@return System.Collections.Generic.List<Barotrauma.DebugConsole.Command> # permittedCommands
+function CS.Barotrauma.Networking.Client.ReadPermissions(inc) end
 
 ---@param inc Barotrauma.Networking.IReadMessage
 function CS.Barotrauma.Networking.Client.ReadPermissions(inc) end
 
+---@nodiscard
 ---@param name System.String
 ---@param maxLength? System.Int32
 ---@return System.String
@@ -445,31 +368,32 @@ function CS.Barotrauma.Networking.Client.SanitizeName(name, maxLength) end
 
 function CS.Barotrauma.Networking.Client.Dispose() end
 
-do
----@overload fun(): Barotrauma.Networking.Client
+---@nodiscard
+---@generic T
+---@param generic0 userdata
+---@param voteType Barotrauma.Networking.VoteType
+---@return T
+function CS.Barotrauma.Networking.Client.GetVote(generic0, voteType) end
+
 ---@param name System.String
 ---@param sessionId System.Byte
 ---@return Barotrauma.Networking.Client
-local __ctor = function(name, sessionId) end
-CS.Barotrauma.Networking.Client = __ctor
-CS.Barotrauma.Networking.Client.__new = __ctor
-end
+function CS.Barotrauma.Networking.Client.__new(name, sessionId) end
 
 ---@class Barotrauma.Networking.FileSender: System.Object
----@field ActiveTransfers userdata | { [System.Int32]: Barotrauma.Networking.FileSender.FileTransferOut } | (fun(): Barotrauma.Networking.FileSender.FileTransferOut)
+---@field ActiveTransfers System.Collections.Generic.IReadOnlyList<Barotrauma.Networking.FileSender.FileTransferOut>
 ---@field OnStarted fun(fileStreamReceiver: Barotrauma.Networking.FileSender.FileTransferOut)
 ---@field OnEnded fun(fileStreamReceiver: Barotrauma.Networking.FileSender.FileTransferOut)
----@field private activeTransfers userdata | { [System.Int32]: Barotrauma.Networking.FileSender.FileTransferOut } | (fun(): Barotrauma.Networking.FileSender.FileTransferOut)
+---@field private activeTransfers System.Collections.Generic.List<Barotrauma.Networking.FileSender.FileTransferOut>
 ---@field private chunkLen System.Int32
 ---@field private peer Barotrauma.Networking.ServerPeer
----@field StartTime System.DateTime
 ---@field private MaxTransferCount System.Int32
 ---@field private MaxTransferCountPerRecipient System.Int32
+---@field StartTime System.DateTime
+---@overload fun(serverPeer: Barotrauma.Networking.ServerPeer, mtu: System.Int32): Barotrauma.Networking.FileSender
 CS.Barotrauma.Networking.FileSender = {}
 
----@return userdata | { [System.Int32]: Barotrauma.Networking.FileSender.FileTransferOut } | (fun(): Barotrauma.Networking.FileSender.FileTransferOut)
-function CS.Barotrauma.Networking.FileSender.get_ActiveTransfers() end
-
+---@nodiscard
 ---@param recipient Barotrauma.Networking.NetworkConnection
 ---@param fileType Barotrauma.Networking.FileTransferType
 ---@param filePath System.String
@@ -490,39 +414,62 @@ function CS.Barotrauma.Networking.FileSender.CancelTransfer(transfer) end
 ---@param client Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.FileSender.ReadFileRequest(inc, client) end
 
-do
 ---@param serverPeer Barotrauma.Networking.ServerPeer
 ---@param mtu System.Int32
 ---@return Barotrauma.Networking.FileSender
-local __ctor = function(serverPeer, mtu) end
-CS.Barotrauma.Networking.FileSender = __ctor
-CS.Barotrauma.Networking.FileSender.__new = __ctor
-end
+function CS.Barotrauma.Networking.FileSender.__new(serverPeer, mtu) end
+
+---@class Barotrauma.Networking.ModSender: System.Object
+---@field Ready System.Boolean
+---@field IsDisposed System.Boolean
+---@field UploadFolder System.String
+---@field Extension System.String
+---@overload fun(): Barotrauma.Networking.ModSender
+CS.Barotrauma.Networking.ModSender = {}
+
+---@nodiscard
+---@param mod Barotrauma.ContentPackage
+---@return System.String
+function CS.Barotrauma.Networking.ModSender.GetCompressedModPath(mod) end
+
+---@nodiscard
+---@async
+---@param mod Barotrauma.ContentPackage
+---@return System.Threading.Tasks.Task
+function CS.Barotrauma.Networking.ModSender.CompressMod(mod) end
+
+---@private
+function CS.Barotrauma.Networking.ModSender.DeleteDir() end
+
+function CS.Barotrauma.Networking.ModSender.Dispose() end
+
+---@return Barotrauma.Networking.ModSender
+function CS.Barotrauma.Networking.ModSender.__new() end
 
 ---@class Barotrauma.Networking.GameServer: Barotrauma.Networking.NetworkMember
 ---@field IsServer System.Boolean
 ---@field IsClient System.Boolean
 ---@field Voting Barotrauma.Voting
 ---@field ServerName System.String
----@field ServerPeer Barotrauma.Networking.ServerPeer
+---@field package ServerPeer Barotrauma.Networking.ServerPeer
 ---@field EndRoundTimer System.Single
 ---@field EndRoundDelay System.Single
 ---@field EndRoundTimeRemaining System.Single
 ---@field private Team1Count System.Int32
 ---@field private Team2Count System.Int32
----@field VoipServer Barotrauma.Networking.VoipServer
----@field FileSender Barotrauma.Networking.FileSender
+---@field package VoipServer Barotrauma.Networking.VoipServer
+---@field package FileSender Barotrauma.Networking.FileSender
 ---@field ModSender Barotrauma.Networking.ModSender
 ---@field TraitorManager Barotrauma.TraitorManager
----@field ConnectedClients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@field ConnectedClients System.Collections.Generic.IReadOnlyList<Barotrauma.Networking.Client>
 ---@field EntityEventManager Barotrauma.Networking.ServerEntityEventManager
 ---@field Port System.Int32
 ---@field QueryPort System.Int32
 ---@field OwnerConnection Barotrauma.Networking.NetworkConnection
 ---@field SubmarineSwitchLoad System.Boolean
----@field private connectedClients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
----@field private clientsAttemptingToReconnectSoon userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
----@field private previousPlayers userdata | { [System.Int32]: Barotrauma.Networking.PreviousPlayer } | (fun(): Barotrauma.Networking.PreviousPlayer)
+---@field private connectedClients System.Collections.Generic.List<Barotrauma.Networking.Client>
+---@field private clientsAttemptingToReconnectSoon System.Collections.Generic.List<Barotrauma.Networking.Client>
+---@field private previousPlayers System.Collections.Generic.List<Barotrauma.Networking.PreviousPlayer>
 ---@field private roundStartSeed System.Int32
 ---@field private started System.Boolean
 ---@field private serverPeer Barotrauma.Networking.ServerPeer
@@ -536,62 +483,23 @@ end
 ---@field private startGameCoroutine Barotrauma.CoroutineHandle
 ---@field private entityEventManager Barotrauma.Networking.ServerEntityEventManager
 ---@field private traitorManager Barotrauma.TraitorManager
----@field private ownerKey userdata
----@field private ownerEndpoint userdata
+---@field private ownerKey Barotrauma.Option<System.Int32>
+---@field private ownerEndpoint Barotrauma.Option<Barotrauma.Networking.P2PEndpoint>
 ---@field private lastPingTime System.Double
 ---@field private lastPingData System.Byte[]
 ---@field private dosProtection Barotrauma.DoSProtection
 ---@field private isRoundStartWarningActive System.Boolean
 ---@field private charInfoRateLimiter Barotrauma.RateLimiter
----@field JobAssignmentDebugLog userdata | { [System.Int32]: System.String } | (fun(): System.String)
----@field private pvpAutoBalanceCountdownRemaining System.Single
----@field private pendingMessagesToOwner userdata | (fun(): Barotrauma.Networking.ChatMessage)
+---@field JobAssignmentDebugLog System.Collections.Generic.List<System.String>
 ---@field private PvpAutoBalanceCountdown System.Int32
+---@field private pvpAutoBalanceCountdownRemaining System.Single
+---@field private pendingMessagesToOwner System.Collections.Generic.Queue<Barotrauma.Networking.ChatMessage>
+---@overload fun(name: System.String, port: System.Int32, queryPort: System.Int32, isPublic: System.Boolean, password: System.String, attemptUPnP: System.Boolean, maxPlayers: System.Int32, ownerKey: Barotrauma.Option<System.Int32>, ownerEndpoint: Barotrauma.Option<Barotrauma.Networking.P2PEndpoint>): Barotrauma.Networking.GameServer
 CS.Barotrauma.Networking.GameServer = {}
-
----@return System.Boolean
-function CS.Barotrauma.Networking.GameServer.get_IsServer() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.GameServer.get_IsClient() end
-
----@return System.String
-function CS.Barotrauma.Networking.GameServer.get_ServerName() end
-
----@param value System.String
-function CS.Barotrauma.Networking.GameServer.set_ServerName(value) end
-
----@return Barotrauma.Networking.ServerPeer
-function CS.Barotrauma.Networking.GameServer.get_ServerPeer() end
-
----@return System.Single
-function CS.Barotrauma.Networking.GameServer.get_EndRoundTimeRemaining() end
-
----@private
----@return System.Int32
-function CS.Barotrauma.Networking.GameServer.get_Team1Count() end
-
----@private
----@return System.Int32
-function CS.Barotrauma.Networking.GameServer.get_Team2Count() end
-
----@return Barotrauma.TraitorManager
-function CS.Barotrauma.Networking.GameServer.get_TraitorManager() end
-
----@return userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
-function CS.Barotrauma.Networking.GameServer.get_ConnectedClients() end
-
----@return Barotrauma.Networking.ServerEntityEventManager
-function CS.Barotrauma.Networking.GameServer.get_EntityEventManager() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.GameServer.get_Port() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.GameServer.get_QueryPort() end
 
 function CS.Barotrauma.Networking.GameServer.ClearRecentlyDisconnectedClients() end
 
+---@nodiscard
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.FindAndRemoveRecentlyDisconnectedConnection(conn) end
@@ -645,11 +553,14 @@ function CS.Barotrauma.Networking.GameServer.HandleClientError(inc, c) end
 ---@param errorStr System.String
 function CS.Barotrauma.Networking.GameServer.WriteEventErrorData(client, errorStr) end
 
+---@package
 ---@param entity Barotrauma.Networking.INetSerializable
 ---@param extraData? Barotrauma.Networking.NetEntityEvent.IData
-function CS.Barotrauma.Networking.GameServer.CreateEntityEvent(entity, extraData) end
+---@param pluginContentPackageHash? Barotrauma.Option<System.UInt32>
+function CS.Barotrauma.Networking.GameServer.CreateEntityEvent(entity, extraData, pluginContentPackageHash) end
 
 ---@private
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.GameServer.GetNewClientSessionId() end
 
@@ -736,58 +647,64 @@ function CS.Barotrauma.Networking.GameServer.ClientWriteInitial(c, outmsg) end
 function CS.Barotrauma.Networking.GameServer.ClientWriteIngame(c) end
 
 ---@private
----@param segmentTable userdata
+---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param c Barotrauma.Networking.Client
 ---@param outmsg Barotrauma.Networking.IWriteMessage
 function CS.Barotrauma.Networking.GameServer.WriteClientList(segmentTable, c, outmsg) end
 
+---@private
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.GameServer.ClientWriteLobby(c) end
 
 ---@private
----@param segmentTable userdata
+---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param outmsg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.GameServer.WriteChatMessages(segmentTable, outmsg, c) end
 
+---@nodiscard
 ---@return Barotrauma.Networking.GameServer.TryStartGameResult
 function CS.Barotrauma.Networking.GameServer.TryStartGame() end
 
 ---@private
+---@nodiscard
 ---@param team1Sub Barotrauma.SubmarineInfo
 ---@param team2Sub Barotrauma.SubmarineInfo
 ---@param preset Barotrauma.GameModePreset
----@param incompatiblePerks Barotrauma.PerkCollection
 ---@return System.Boolean
-function CS.Barotrauma.Networking.GameServer.CheckIfAnyPerksAreIncompatible(team1Sub, team2Sub, preset, incompatiblePerks) end
+---@return Barotrauma.PerkCollection # incompatiblePerks
+function CS.Barotrauma.Networking.GameServer.CheckIfAnyPerksAreIncompatible(team1Sub, team2Sub, preset) end
 
 ---@private
 function CS.Barotrauma.Networking.GameServer.AbortStartGameIfWarningActive() end
 
 ---@private
+---@nodiscard
 ---@param incompatiblePerks Barotrauma.PerkCollection
 ---@param selectedSub Barotrauma.SubmarineInfo
----@param selectedEnemySub userdata
+---@param selectedEnemySub Barotrauma.Option<Barotrauma.SubmarineInfo>
 ---@param selectedShuttle Barotrauma.SubmarineInfo
 ---@param selectedMode Barotrauma.GameModePreset
----@return userdata | (fun(): Barotrauma.CoroutineStatus)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.CoroutineStatus>
 function CS.Barotrauma.Networking.GameServer.WarnAndDelayStartGame(incompatiblePerks, selectedSub, selectedEnemySub, selectedShuttle, selectedMode) end
 
 ---@private
+---@nodiscard
 ---@param selectedSub Barotrauma.SubmarineInfo
----@param selectedEnemySub userdata
+---@param selectedEnemySub Barotrauma.Option<Barotrauma.SubmarineInfo>
 ---@param selectedShuttle Barotrauma.SubmarineInfo
 ---@param selectedMode Barotrauma.GameModePreset
----@return userdata | (fun(): Barotrauma.CoroutineStatus)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.CoroutineStatus>
 function CS.Barotrauma.Networking.GameServer.InitiateStartGame(selectedSub, selectedEnemySub, selectedShuttle, selectedMode) end
 
 ---@private
+---@nodiscard
 ---@param selectedSub Barotrauma.SubmarineInfo
 ---@param selectedShuttle Barotrauma.SubmarineInfo
----@param selectedEnemySub userdata
+---@param selectedEnemySub Barotrauma.Option<Barotrauma.SubmarineInfo>
 ---@param selectedMode Barotrauma.GameModePreset
 ---@param settings Barotrauma.CampaignSettings
----@return userdata | (fun(): Barotrauma.CoroutineStatus)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.CoroutineStatus>
 function CS.Barotrauma.Networking.GameServer.StartGame(selectedSub, selectedShuttle, selectedEnemySub, selectedMode, settings) end
 
 ---@private
@@ -795,16 +712,18 @@ function CS.Barotrauma.Networking.GameServer.StartGame(selectedSub, selectedShut
 ---@param seed System.Int32
 ---@param levelSeed System.String
 ---@param gameSession Barotrauma.GameSession
----@param clients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@param clients System.Collections.Generic.List<Barotrauma.Networking.Client>
 ---@param includesFinalize System.Boolean
 function CS.Barotrauma.Networking.GameServer.SendStartMessage(seed, levelSeed, gameSession, clients, includesFinalize) end
 
 ---@private
+---@nodiscard
 ---@param client Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.TrySendCampaignSetupInfo(client) end
 
 ---@private
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.IsUsingRespawnShuttle() end
 
@@ -817,26 +736,32 @@ function CS.Barotrauma.Networking.GameServer.SendRoundStartFinalize(client) end
 ---@param client Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.GameServer.WriteRoundStartFinalize(msg, client) end
 
+function CS.Barotrauma.Networking.GameServer.SaveAndQuitRound() end
+
 ---@param transitionType? Barotrauma.CampaignMode.TransitionType
 ---@param wasSaved? System.Boolean
----@param missions? userdata | (fun(): Barotrauma.Mission)
-function CS.Barotrauma.Networking.GameServer.EndGame(transitionType, wasSaved, missions) end
+---@param missions? System.Collections.Generic.IEnumerable<Barotrauma.Mission>
+---@param forceWorldStepCount? System.Int32 | nil
+function CS.Barotrauma.Networking.GameServer.EndGame(transitionType, wasSaved, missions, forceWorldStepCount) end
 
 ---@param message Barotrauma.Networking.ChatMessage
 function CS.Barotrauma.Networking.GameServer.AddChatMessage(message) end
 
 ---@private
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@param inc Barotrauma.Networking.IReadMessage
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.ReadClientNameChange(c, inc) end
 
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@param newName System.String
 ---@param clientRenamingSelf? System.Boolean
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.TryChangeClientName(c, newName, clientRenamingSelf) end
 
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@param newName System.String
 ---@param clientRenamingSelf? System.Boolean
@@ -854,17 +779,17 @@ function CS.Barotrauma.Networking.GameServer.KickClient(conn, reason) end
 
 ---@param playerName System.String
 ---@param reason System.String
----@param duration? System.TimeSpan|nil
+---@param duration? System.TimeSpan | nil
 function CS.Barotrauma.Networking.GameServer.BanPlayer(playerName, reason, duration) end
 
 ---@param client Barotrauma.Networking.Client
 ---@param reason System.String
----@param duration? System.TimeSpan|nil
+---@param duration? System.TimeSpan | nil
 function CS.Barotrauma.Networking.GameServer.BanClient(client, reason, duration) end
 
 ---@param previousPlayer Barotrauma.Networking.PreviousPlayer
 ---@param reason System.String
----@param duration? System.TimeSpan|nil
+---@param duration? System.TimeSpan | nil
 function CS.Barotrauma.Networking.GameServer.BanPreviousPlayer(previousPlayer, reason, duration) end
 
 ---@overload fun(endpoint: Barotrauma.Networking.Endpoint)
@@ -879,24 +804,27 @@ function CS.Barotrauma.Networking.GameServer.DisconnectClient(senderConnection, 
 ---@private
 function CS.Barotrauma.Networking.GameServer.UpdateCrewFrame() end
 
----@overload fun(msg: Barotrauma.Networking.ChatMessage, recipient: Barotrauma.Networking.Client)
----@param txt System.String
+---@overload fun(txt: System.String, recipient: Barotrauma.Networking.Client, messageType?: Barotrauma.Networking.ChatMessageType)
+---@param msg Barotrauma.Networking.ChatMessage
 ---@param recipient Barotrauma.Networking.Client
----@param messageType? Barotrauma.Networking.ChatMessageType
-function CS.Barotrauma.Networking.GameServer.SendDirectChatMessage(txt, recipient, messageType) end
+function CS.Barotrauma.Networking.GameServer.SendDirectChatMessage(msg, recipient) end
 
 ---@param txt System.String
 ---@param recipient Barotrauma.Networking.Client
----@param color? Microsoft.Xna.Framework.Color|nil
+---@param color? Microsoft.Xna.Framework.Color | nil
 function CS.Barotrauma.Networking.GameServer.SendConsoleMessage(txt, recipient, color) end
 
+---@param message Barotrauma.LocalizedString
+function CS.Barotrauma.Networking.GameServer.LogAndSendToChat(message) end
+
 ---@param message System.String
----@param type? Barotrauma.Networking.ChatMessageType|nil
+---@param type? Barotrauma.Networking.ChatMessageType | nil
 ---@param senderClient? Barotrauma.Networking.Client
 ---@param senderCharacter? Barotrauma.Character
 ---@param changeType? Barotrauma.Networking.PlayerConnectionChangeType
 ---@param chatMode? Barotrauma.ChatMode
-function CS.Barotrauma.Networking.GameServer.SendChatMessage(message, type, senderClient, senderCharacter, changeType, chatMode) end
+---@param ignoreClient? Barotrauma.Networking.Client
+function CS.Barotrauma.Networking.GameServer.SendChatMessage(message, type, senderClient, senderCharacter, changeType, chatMode, ignoreClient) end
 
 ---@param message Barotrauma.Networking.OrderChatMessage
 function CS.Barotrauma.Networking.GameServer.SendOrderChatMessage(message) end
@@ -905,15 +833,17 @@ function CS.Barotrauma.Networking.GameServer.SendOrderChatMessage(message) end
 ---@param transfer Barotrauma.Networking.FileSender.FileTransferOut
 function CS.Barotrauma.Networking.GameServer.FileTransferChanged(transfer) end
 
+---@package
 ---@param transfer Barotrauma.Networking.FileSender.FileTransferOut
 function CS.Barotrauma.Networking.GameServer.SendCancelTransferMsg(transfer) end
 
 ---@param checkActiveVote? System.Boolean
 function CS.Barotrauma.Networking.GameServer.UpdateVoteStatus(checkActiveVote) end
 
----@param recipients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@param recipients System.Collections.Generic.List<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.GameServer.SendVoteStatus(recipients) end
 
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.GameServer.TrySwitchSubmarine() end
 
@@ -921,9 +851,10 @@ function CS.Barotrauma.Networking.GameServer.TrySwitchSubmarine() end
 function CS.Barotrauma.Networking.GameServer.UpdateClientPermissions(client) end
 
 ---@private
+---@nodiscard
 ---@param recipient Barotrauma.Networking.Client
 ---@param client Barotrauma.Networking.Client
----@return userdata | (fun(): Barotrauma.CoroutineStatus)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.CoroutineStatus>
 function CS.Barotrauma.Networking.GameServer.SendClientPermissionsAfterClientListSynced(recipient, client) end
 
 ---@private
@@ -950,7 +881,8 @@ function CS.Barotrauma.Networking.GameServer.UnlockRecipe(team, identifier) end
 ---@param client Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.GameServer.SendTraitorMessage(msg, client) end
 
-function CS.Barotrauma.Networking.GameServer.UpdateCheatsEnabled() end
+---@param client? Barotrauma.Networking.Client
+function CS.Barotrauma.Networking.GameServer.SyncDebugValues(client) end
 
 ---@param client Barotrauma.Networking.Client
 ---@param newCharacter Barotrauma.Character
@@ -961,16 +893,17 @@ function CS.Barotrauma.Networking.GameServer.SetClientCharacter(client, newChara
 ---@param sender Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.GameServer.UpdateCharacterInfo(message, sender) end
 
----@param unassigned userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@param unassigned System.Collections.Generic.List<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.GameServer.AssignJobs(unassigned) end
 
----@param bots userdata | { [System.Int32]: Barotrauma.CharacterInfo } | (fun(): Barotrauma.CharacterInfo)
+---@param bots System.Collections.Generic.List<Barotrauma.CharacterInfo>
 ---@param teamID Barotrauma.CharacterTeamType
 ---@param isPvP System.Boolean
 function CS.Barotrauma.Networking.GameServer.AssignBotJobs(bots, teamID, isPvP) end
 
 ---@private
----@param clients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@nodiscard
+---@param clients System.Collections.Generic.List<Barotrauma.Networking.Client>
 ---@param job Barotrauma.JobPrefab
 ---@param forceAssign? System.Boolean
 ---@return Barotrauma.Networking.Client
@@ -979,6 +912,7 @@ function CS.Barotrauma.Networking.GameServer.FindClientWithJobPreference(clients
 ---@param mission Barotrauma.Mission
 function CS.Barotrauma.Networking.GameServer.UpdateMissionState(mission) end
 
+---@nodiscard
 ---@param character Barotrauma.Character
 ---@return System.String
 function CS.Barotrauma.Networking.GameServer.CharacterLogName(character) end
@@ -992,8 +926,8 @@ function CS.Barotrauma.Networking.GameServer.Quit() end
 ---@private
 function CS.Barotrauma.Networking.GameServer.UpdateClientLobbies() end
 
----@private
----@return userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@nodiscard
+---@return System.Collections.Generic.List<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.GameServer.GetPlayingClients() end
 
 ---@param assignUnassignedNow? System.Boolean
@@ -1006,32 +940,43 @@ function CS.Barotrauma.Networking.GameServer.AssignClientToPvpTeamMidgame(client
 ---@private
 function CS.Barotrauma.Networking.GameServer.StopAutoBalanceCountdown() end
 
-do
----@overload fun(): Barotrauma.Networking.GameServer
 ---@param name System.String
----@param listenIp System.Net.IPAddress
 ---@param port System.Int32
 ---@param queryPort System.Int32
 ---@param isPublic System.Boolean
 ---@param password System.String
 ---@param attemptUPnP System.Boolean
 ---@param maxPlayers System.Int32
----@param ownerKey userdata
----@param ownerEndpoint userdata
+---@param ownerKey Barotrauma.Option<System.Int32>
+---@param ownerEndpoint Barotrauma.Option<Barotrauma.Networking.P2PEndpoint>
 ---@return Barotrauma.Networking.GameServer
-local __ctor = function(name, listenIp, port, queryPort, isPublic, password, attemptUPnP, maxPlayers, ownerKey, ownerEndpoint) end
-CS.Barotrauma.Networking.GameServer = __ctor
-CS.Barotrauma.Networking.GameServer.__new = __ctor
-end
+function CS.Barotrauma.Networking.GameServer.__new(name, port, queryPort, isPublic, password, attemptUPnP, maxPlayers, ownerKey, ownerEndpoint) end
+
+---@class Barotrauma.Networking.PreviousPlayer: System.Object
+---@field Name System.String
+---@field Address Barotrauma.Networking.Address
+---@field AccountInfo Barotrauma.Networking.AccountInfo
+---@field Karma System.Single
+---@field KarmaKickCount System.Int32
+---@field KickVoters System.Collections.Generic.List<Barotrauma.Networking.Client>
+---@overload fun(c: Barotrauma.Networking.Client): Barotrauma.Networking.PreviousPlayer
+CS.Barotrauma.Networking.PreviousPlayer = {}
+
+---@nodiscard
+---@param c Barotrauma.Networking.Client
+---@return System.Boolean
+function CS.Barotrauma.Networking.PreviousPlayer.MatchesClient(c) end
+
+---@param c Barotrauma.Networking.Client
+---@return Barotrauma.Networking.PreviousPlayer
+function CS.Barotrauma.Networking.PreviousPlayer.__new(c) end
 
 ---@class Barotrauma.Networking.ServerEntityEvent: Barotrauma.Networking.NetEntityEvent
 ---@field CreateTime System.Double
----@field private serializable Barotrauma.Networking.IServerSerializable
+---@field Serializable Barotrauma.Networking.IServerSerializable
 ---@field private createTime System.Double
+---@overload fun(serializableEntity: Barotrauma.Networking.IServerSerializable, id: System.UInt16, pluginContentPackageHash: Barotrauma.Option<System.UInt32>): Barotrauma.Networking.ServerEntityEvent
 CS.Barotrauma.Networking.ServerEntityEvent = {}
-
----@return System.Double
-function CS.Barotrauma.Networking.ServerEntityEvent.get_CreateTime() end
 
 function CS.Barotrauma.Networking.ServerEntityEvent.ResetCreateTime() end
 
@@ -1039,62 +984,62 @@ function CS.Barotrauma.Networking.ServerEntityEvent.ResetCreateTime() end
 ---@param recipient Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.ServerEntityEvent.Write(msg, recipient) end
 
-do
 ---@param serializableEntity Barotrauma.Networking.IServerSerializable
 ---@param id System.UInt16
+---@param pluginContentPackageHash Barotrauma.Option<System.UInt32>
 ---@return Barotrauma.Networking.ServerEntityEvent
-local __ctor = function(serializableEntity, id) end
-CS.Barotrauma.Networking.ServerEntityEvent = __ctor
-CS.Barotrauma.Networking.ServerEntityEvent.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerEntityEvent.__new(serializableEntity, id, pluginContentPackageHash) end
 
 ---@class Barotrauma.Networking.ServerEntityEventManager: Barotrauma.Networking.NetEntityEventManager
----@field Events userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
----@field UniqueEvents userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
----@field private events userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
----@field private uniqueEvents userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
+---@field Events System.Collections.Generic.List<Barotrauma.Networking.ServerEntityEvent>
+---@field UniqueEvents System.Collections.Generic.List<Barotrauma.Networking.ServerEntityEvent>
+---@field private events System.Collections.Generic.List<Barotrauma.Networking.ServerEntityEvent>
+---@field private uniqueEvents System.Collections.Generic.List<Barotrauma.Networking.ServerEntityEvent>
 ---@field private lastSentToAll System.UInt16
 ---@field private lastSentToAnyone System.UInt16
 ---@field private lastSentToAnyoneTime System.Double
 ---@field private lastWarningTime System.Double
----@field private bufferedEvents userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEventManager.BufferedEvent } | (fun(): Barotrauma.Networking.ServerEntityEventManager.BufferedEvent)
+---@field private bufferedEvents System.Collections.Generic.List<Barotrauma.Networking.ServerEntityEventManager.BufferedEvent>
 ---@field private ID System.UInt16
 ---@field private server Barotrauma.Networking.GameServer
 ---@field private lastEventCountHighWarning System.Double
+---@overload fun(server: Barotrauma.Networking.GameServer): Barotrauma.Networking.ServerEntityEventManager
 CS.Barotrauma.Networking.ServerEntityEventManager = {}
-
----@return userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
-function CS.Barotrauma.Networking.ServerEntityEventManager.get_Events() end
-
----@return userdata | { [System.Int32]: Barotrauma.Networking.ServerEntityEvent } | (fun(): Barotrauma.Networking.ServerEntityEvent)
-function CS.Barotrauma.Networking.ServerEntityEventManager.get_UniqueEvents() end
 
 ---@param entity Barotrauma.Networking.IServerSerializable
 ---@param extraData? Barotrauma.Networking.NetEntityEvent.IData
-function CS.Barotrauma.Networking.ServerEntityEventManager.CreateEvent(entity, extraData) end
+---@param pluginContentPackageHash? Barotrauma.Option<System.UInt32>
+function CS.Barotrauma.Networking.ServerEntityEventManager.CreateEvent(entity, extraData, pluginContentPackageHash) end
 
----@param clients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@nodiscard
+---@param client Barotrauma.Networking.Client
+---@return System.Single
+function CS.Barotrauma.Networking.ServerEntityEventManager.HowManySecondsClientIsBehind(client) end
+
+---@param clients System.Collections.Generic.List<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.ServerEntityEventManager.Update(clients) end
 
 ---@private
 ---@param bufferedEvent Barotrauma.Networking.ServerEntityEventManager.BufferedEvent
 function CS.Barotrauma.Networking.ServerEntityEventManager.BufferEvent(bufferedEvent) end
 
----@overload fun(segmentTable: userdata, client: Barotrauma.Networking.Client, msg: Barotrauma.Networking.IWriteMessage, sentEvents: userdata | { [System.Int32]: Barotrauma.Networking.NetEntityEvent } | (fun(): Barotrauma.Networking.NetEntityEvent))
----@param segmentTable userdata
+---@overload fun(segmentTable: Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>, client: Barotrauma.Networking.Client, msg: Barotrauma.Networking.IWriteMessage): nil, System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent>
+---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param client Barotrauma.Networking.Client
 ---@param msg Barotrauma.Networking.IWriteMessage
 function CS.Barotrauma.Networking.ServerEntityEventManager.Write(segmentTable, client, msg) end
 
 ---@private
----@param events userdata | (fun(): Barotrauma.Networking.NetEntityEvent)
+---@nodiscard
+---@param events System.Collections.Generic.IEnumerable<Barotrauma.Networking.NetEntityEvent>
 ---@param maxEventsToList System.Int32
 ---@return System.String
 function CS.Barotrauma.Networking.ServerEntityEventManager.GetHighEventCountsWarning(events, maxEventsToList) end
 
 ---@private
+---@nodiscard
 ---@param client Barotrauma.Networking.Client
----@return userdata | { [System.Int32]: Barotrauma.Networking.NetEntityEvent } | (fun(): Barotrauma.Networking.NetEntityEvent)
+---@return System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent>
 function CS.Barotrauma.Networking.ServerEntityEventManager.GetEventsToSync(client) end
 
 ---@param client Barotrauma.Networking.Client
@@ -1118,13 +1063,9 @@ function CS.Barotrauma.Networking.ServerEntityEventManager.ReadEvent(buffer, ent
 
 function CS.Barotrauma.Networking.ServerEntityEventManager.Clear() end
 
-do
 ---@param server Barotrauma.Networking.GameServer
 ---@return Barotrauma.Networking.ServerEntityEventManager
-local __ctor = function(server) end
-CS.Barotrauma.Networking.ServerEntityEventManager = __ctor
-CS.Barotrauma.Networking.ServerEntityEventManager.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerEntityEventManager.__new(server) end
 
 ---@class Barotrauma.Networking.NetworkMember: System.Object
 ---@field Character Barotrauma.Character
@@ -1134,7 +1075,7 @@ end
 ---@field Voting Barotrauma.Voting
 ---@field KarmaManager Barotrauma.KarmaManager
 ---@field GameStarted System.Boolean
----@field ConnectedClients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@field ConnectedClients System.Collections.Generic.IReadOnlyList<Barotrauma.Networking.Client>
 ---@field RespawnManager Barotrauma.Networking.RespawnManager
 ---@field ServerSettings Barotrauma.Networking.ServerSettings
 ---@field UpdateInterval System.TimeSpan
@@ -1147,38 +1088,17 @@ end
 ---@field protected MaxSubNameLengthInErrorMessages System.Int32
 CS.Barotrauma.Networking.NetworkMember = {}
 
----@return Barotrauma.Character
-function CS.Barotrauma.Networking.NetworkMember.get_Character() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.NetworkMember.get_IsServer() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.NetworkMember.get_IsClient() end
-
+---@package
 ---@param entity Barotrauma.Networking.INetSerializable
 ---@param extraData? Barotrauma.Networking.NetEntityEvent.IData
-function CS.Barotrauma.Networking.NetworkMember.CreateEntityEvent(entity, extraData) end
+---@param pluginContentPackageHash? Barotrauma.Option<System.UInt32>
+function CS.Barotrauma.Networking.NetworkMember.CreateEntityEvent(entity, extraData, pluginContentPackageHash) end
 
----@return Barotrauma.Voting
-function CS.Barotrauma.Networking.NetworkMember.get_Voting() end
+---@overload fun(message: System.String, type: Barotrauma.Networking.ChatMessageType, senderName?: System.String, senderClient?: Barotrauma.Networking.Client, senderEntity?: Barotrauma.Entity, changeType?: Barotrauma.Networking.PlayerConnectionChangeType, textColor?: Microsoft.Xna.Framework.Color | nil)
+---@param message Barotrauma.Networking.ChatMessage
+function CS.Barotrauma.Networking.NetworkMember.AddChatMessage(message) end
 
----@return userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
-function CS.Barotrauma.Networking.NetworkMember.get_ConnectedClients() end
-
----@return System.TimeSpan
-function CS.Barotrauma.Networking.NetworkMember.get_UpdateInterval() end
-
----@overload fun(message: Barotrauma.Networking.ChatMessage)
----@param message System.String
----@param type Barotrauma.Networking.ChatMessageType
----@param senderName? System.String
----@param senderClient? Barotrauma.Networking.Client
----@param senderEntity? Barotrauma.Entity
----@param changeType? Barotrauma.Networking.PlayerConnectionChangeType
----@param textColor? Microsoft.Xna.Framework.Color|nil
-function CS.Barotrauma.Networking.NetworkMember.AddChatMessage(message, type, senderName, senderClient, senderEntity, changeType, textColor) end
-
+---@nodiscard
 ---@param client Barotrauma.Networking.Client
 ---@param name? System.String
 ---@return System.String
@@ -1190,53 +1110,37 @@ function CS.Barotrauma.Networking.NetworkMember.KickPlayer(kickedName, reason) e
 
 ---@param kickedName System.String
 ---@param reason System.String
----@param duration? System.TimeSpan|nil
+---@param duration? System.TimeSpan | nil
 function CS.Barotrauma.Networking.NetworkMember.BanPlayer(kickedName, reason, duration) end
 
 ---@overload fun(endpoint: Barotrauma.Networking.Endpoint)
 ---@param playerName System.String
 function CS.Barotrauma.Networking.NetworkMember.UnbanPlayer(playerName) end
 
+---@nodiscard
 ---@param myVersion System.Version
 ---@param remoteVersion System.Version
 ---@return System.Boolean
 function CS.Barotrauma.Networking.NetworkMember.IsCompatible(myVersion, remoteVersion) end
 
-do
----@protected
----@return Barotrauma.Networking.NetworkMember
-local __ctor = function() end
-CS.Barotrauma.Networking.NetworkMember = __ctor
-CS.Barotrauma.Networking.NetworkMember.__new = __ctor
-end
-
 ---@class Barotrauma.Networking.OrderChatMessage: Barotrauma.Networking.ChatMessage
 ---@field TargetEntity Barotrauma.ISpatialEntity
 ---@field OrderOption Barotrauma.Identifier
 ---@field OrderPriority System.Int32
----@field WallSectionIndex System.Int32|nil
+---@field WallSectionIndex System.Int32 | nil
 ---@field IsNewOrder System.Boolean
 ---@field Order Barotrauma.Order
 ---@field TargetCharacter Barotrauma.Character
+---@overload fun(order: Barotrauma.Order, targetCharacter: Barotrauma.Character, sender: Barotrauma.Character, isNewOrder?: System.Boolean): Barotrauma.Networking.OrderChatMessage
+---@overload fun(order: Barotrauma.Order, text: System.String, targetCharacter: Barotrauma.Character, sender: Barotrauma.Entity, isNewOrder?: System.Boolean): Barotrauma.Networking.OrderChatMessage
 CS.Barotrauma.Networking.OrderChatMessage = {}
 
----@param segmentTable userdata
+---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.OrderChatMessage.ServerWrite(segmentTable, msg, c) end
 
----@return Barotrauma.ISpatialEntity
-function CS.Barotrauma.Networking.OrderChatMessage.get_TargetEntity() end
-
----@return Barotrauma.Identifier
-function CS.Barotrauma.Networking.OrderChatMessage.get_OrderOption() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.OrderChatMessage.get_OrderPriority() end
-
----@return System.Int32|nil
-function CS.Barotrauma.Networking.OrderChatMessage.get_WallSectionIndex() end
-
+---@nodiscard
 ---@param entity Barotrauma.Entity
 ---@return System.String
 function CS.Barotrauma.Networking.OrderChatMessage.NameFromEntityOrNull(entity) end
@@ -1251,43 +1155,32 @@ function CS.Barotrauma.Networking.OrderChatMessage.WriteOrder(msg, order, target
 ---@param msg Barotrauma.Networking.IWriteMessage
 function CS.Barotrauma.Networking.OrderChatMessage.WriteOrder(msg) end
 
+---@nodiscard
 ---@param msg Barotrauma.Networking.IReadMessage
 ---@return Barotrauma.Networking.OrderChatMessage.OrderMessageInfo
 function CS.Barotrauma.Networking.OrderChatMessage.ReadOrder(msg) end
 
-do
 ---@overload fun(order: Barotrauma.Order, text: System.String, targetCharacter: Barotrauma.Character, sender: Barotrauma.Entity, isNewOrder?: System.Boolean): Barotrauma.Networking.OrderChatMessage
 ---@param order Barotrauma.Order
 ---@param targetCharacter Barotrauma.Character
 ---@param sender Barotrauma.Character
 ---@param isNewOrder? System.Boolean
 ---@return Barotrauma.Networking.OrderChatMessage
-local __ctor = function(order, targetCharacter, sender, isNewOrder) end
-CS.Barotrauma.Networking.OrderChatMessage = __ctor
-CS.Barotrauma.Networking.OrderChatMessage.__new = __ctor
-end
+function CS.Barotrauma.Networking.OrderChatMessage.__new(order, targetCharacter, sender, isNewOrder) end
 
----@class Barotrauma.Networking.LidgrenServerPeer: userdata
+---@class Barotrauma.Networking.LidgrenServerPeer: Barotrauma.Networking.ServerPeer<Barotrauma.Networking.LidgrenConnection>
 ---@field private netPeerConfiguration Lidgren.Network.NetPeerConfiguration
----@field private authenticators userdata | { [Barotrauma.Networking.AuthenticationTicketKind]: Barotrauma.Networking.Authenticator } | (fun(): userdata)
+---@field private authenticators System.Collections.Immutable.ImmutableDictionary<Barotrauma.Networking.AuthenticationTicketKind, Barotrauma.Networking.Authenticator>
 ---@field private netServer Lidgren.Network.NetServer
----@field private incomingLidgrenMessages userdata | { [System.Int32]: Lidgren.Network.NetIncomingMessage } | (fun(): Lidgren.Network.NetIncomingMessage)
----@field private contentPackages userdata | { [System.Int32]: Barotrauma.ContentPackage } | (fun(): Barotrauma.ContentPackage)
----@field protected connectedClients userdata | { [System.Int32]: userdata } | (fun(): userdata)
----@field protected pendingClients userdata | { [System.Int32]: userdata } | (fun(): userdata)
----@field protected serverSettings Barotrauma.Networking.ServerSettings
----@field protected OwnerConnection Barotrauma.Networking.LidgrenConnection
----@field protected ownerKey userdata
----@field protected callbacks Barotrauma.Networking.ServerPeer.Callbacks
+---@field private incomingLidgrenMessages System.Collections.Generic.List<Lidgren.Network.NetIncomingMessage>
+---@field private disconnectingConnections System.Collections.Generic.HashSet<Lidgren.Network.NetConnection>
+---@overload fun(ownKey: Barotrauma.Option<System.Int32>, settings: Barotrauma.Networking.ServerSettings, callbacks: Barotrauma.Networking.ServerPeer.Callbacks): Barotrauma.Networking.LidgrenServerPeer
 CS.Barotrauma.Networking.LidgrenServerPeer = {}
 
----@overload fun()
 function CS.Barotrauma.Networking.LidgrenServerPeer.Start() end
 
----@overload fun()
 function CS.Barotrauma.Networking.LidgrenServerPeer.Close() end
 
----@overload fun(deltaTime: System.Single)
 ---@param deltaTime System.Single
 function CS.Barotrauma.Networking.LidgrenServerPeer.Update(deltaTime) end
 
@@ -1295,6 +1188,7 @@ function CS.Barotrauma.Networking.LidgrenServerPeer.Update(deltaTime) end
 function CS.Barotrauma.Networking.LidgrenServerPeer.InitUPnP() end
 
 ---@private
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.LidgrenServerPeer.DiscoveringUPnP() end
 
@@ -1319,150 +1213,64 @@ function CS.Barotrauma.Networking.LidgrenServerPeer.HandleStatusChanged(inc) end
 ---@param status Steamworks.AuthResponse
 function CS.Barotrauma.Networking.LidgrenServerPeer.OnSteamAuthChange(steamId, ownerId, status) end
 
----@overload fun(msg: Barotrauma.Networking.IWriteMessage, conn: Barotrauma.Networking.NetworkConnection, deliveryMethod: Barotrauma.Networking.DeliveryMethod, compressPastThreshold?: System.Boolean)
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@param deliveryMethod Barotrauma.Networking.DeliveryMethod
 ---@param compressPastThreshold? System.Boolean
 function CS.Barotrauma.Networking.LidgrenServerPeer.Send(msg, conn, deliveryMethod, compressPastThreshold) end
 
----@overload fun(conn: Barotrauma.Networking.NetworkConnection, peerDisconnectPacket: Barotrauma.Networking.PeerDisconnectPacket)
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@param peerDisconnectPacket Barotrauma.Networking.PeerDisconnectPacket
 function CS.Barotrauma.Networking.LidgrenServerPeer.Disconnect(conn, peerDisconnectPacket) end
 
 ---@protected
----@overload fun(conn: Barotrauma.Networking.LidgrenConnection, headers: Barotrauma.Networking.PeerPacketHeaders, body: Barotrauma.INetSerializableStruct)
 ---@param conn Barotrauma.Networking.LidgrenConnection
 ---@param headers Barotrauma.Networking.PeerPacketHeaders
 ---@param body Barotrauma.INetSerializableStruct
 function CS.Barotrauma.Networking.LidgrenServerPeer.SendMsgInternal(conn, headers, body) end
 
 ---@protected
----@overload fun(pendingClient: userdata)
----@param pendingClient userdata
+---@param pendingClient Barotrauma.Networking.ServerPeer.PendingClient<Barotrauma.Networking.LidgrenConnection>
 function CS.Barotrauma.Networking.LidgrenServerPeer.CheckOwnership(pendingClient) end
 
 ---@protected
----@overload fun(packet: Barotrauma.Networking.ClientAuthTicketAndVersionPacket, pendingClient: userdata)
 ---@param packet Barotrauma.Networking.ClientAuthTicketAndVersionPacket
----@param pendingClient userdata
+---@param pendingClient Barotrauma.Networking.ServerPeer.PendingClient<Barotrauma.Networking.LidgrenConnection>
 function CS.Barotrauma.Networking.LidgrenServerPeer.ProcessAuthTicket(packet, pendingClient) end
 
 ---@private
+---@nodiscard
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param connection Barotrauma.Networking.NetworkConnection
 ---@param deliveryMethod Barotrauma.Networking.DeliveryMethod
 ---@return Lidgren.Network.NetSendResult
 function CS.Barotrauma.Networking.LidgrenServerPeer.ForwardToLidgren(msg, connection, deliveryMethod) end
 
----@protected
----@param pendingClient userdata
----@param inc Barotrauma.Networking.IReadMessage
----@param initializationStep Barotrauma.Networking.ConnectionInitialization
-function CS.Barotrauma.Networking.LidgrenServerPeer.ReadConnectionInitializationStep(pendingClient, inc, initializationStep) end
-
----@protected
----@param pendingClient userdata
----@param banReason System.String
----@param duration System.TimeSpan|nil
-function CS.Barotrauma.Networking.LidgrenServerPeer.BanPendingClient(pendingClient, banReason, duration) end
-
----@protected
----@param pendingClient userdata
----@param banReason System.String
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenServerPeer.IsPendingClientBanned(pendingClient, banReason) end
-
----@protected
----@param pendingClient userdata
-function CS.Barotrauma.Networking.LidgrenServerPeer.UpdatePendingClient(pendingClient) end
-
----@param pendingClient userdata
----@param peerDisconnectPacket Barotrauma.Networking.PeerDisconnectPacket
-function CS.Barotrauma.Networking.LidgrenServerPeer.RemovePendingClient(pendingClient, peerDisconnectPacket) end
-
----@private
----@param conn Barotrauma.Networking.NetworkConnection
-function CS.Barotrauma.Networking.LidgrenServerPeer.LogMalformedMessage(conn) end
-
----@protected
-function CS.Barotrauma.Networking.LidgrenServerPeer.LogMalformedMessage() end
-
----@protected
----@param serverSettings Barotrauma.Networking.ServerSettings
----@param connection Barotrauma.Networking.NetworkConnection
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenServerPeer.ShouldAskForPassword(serverSettings, connection) end
-
----@return System.Type
-function CS.Barotrauma.Networking.LidgrenServerPeer.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.LidgrenServerPeer.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.LidgrenServerPeer.Finalize() end
-
----@return System.String
-function CS.Barotrauma.Networking.LidgrenServerPeer.ToString() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenServerPeer.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenServerPeer.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenServerPeer.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.LidgrenServerPeer.GetHashCode() end
-
-do
----@param ownKey userdata
+---@param ownKey Barotrauma.Option<System.Int32>
 ---@param settings Barotrauma.Networking.ServerSettings
 ---@param callbacks Barotrauma.Networking.ServerPeer.Callbacks
 ---@return Barotrauma.Networking.LidgrenServerPeer
-local __ctor = function(ownKey, settings, callbacks) end
-CS.Barotrauma.Networking.LidgrenServerPeer = __ctor
-CS.Barotrauma.Networking.LidgrenServerPeer.__new = __ctor
-end
+function CS.Barotrauma.Networking.LidgrenServerPeer.__new(ownKey, settings, callbacks) end
 
----@class Barotrauma.Networking.P2PServerPeer: userdata
+---@class Barotrauma.Networking.P2PServerPeer: Barotrauma.Networking.ServerPeer<Barotrauma.Networking.P2PConnection>
 ---@field private started System.Boolean
 ---@field private ownerEndpoint Barotrauma.Networking.P2PEndpoint
----@field private contentPackages userdata | { [System.Int32]: Barotrauma.ContentPackage } | (fun(): Barotrauma.ContentPackage)
----@field protected connectedClients userdata | { [System.Int32]: userdata } | (fun(): userdata)
----@field protected pendingClients userdata | { [System.Int32]: userdata } | (fun(): userdata)
----@field protected serverSettings Barotrauma.Networking.ServerSettings
----@field protected OwnerConnection Barotrauma.Networking.P2PConnection
----@field protected ownerKey userdata
----@field protected callbacks Barotrauma.Networking.ServerPeer.Callbacks
+---@overload fun(ownerEp: Barotrauma.Networking.P2PEndpoint, ownerKey: System.Int32, settings: Barotrauma.Networking.ServerSettings, callbacks: Barotrauma.Networking.ServerPeer.Callbacks): Barotrauma.Networking.P2PServerPeer
 CS.Barotrauma.Networking.P2PServerPeer = {}
 
----@overload fun()
 function CS.Barotrauma.Networking.P2PServerPeer.Start() end
 
----@overload fun()
 function CS.Barotrauma.Networking.P2PServerPeer.Close() end
 
----@overload fun(deltaTime: System.Single)
 ---@param deltaTime System.Single
 function CS.Barotrauma.Networking.P2PServerPeer.Update(deltaTime) end
 
 ---@private
 ---@param inc Barotrauma.Networking.IReadMessage
----@param senderEndPoint Barotrauma.Networking.P2PEndpoint
-function CS.Barotrauma.Networking.P2PServerPeer.HandleDataMessage(inc, senderEndPoint) end
+---@return nil
+---@return Barotrauma.Networking.P2PEndpoint # senderEndpoint
+function CS.Barotrauma.Networking.P2PServerPeer.HandleDataMessage(inc) end
 
----@overload fun(msg: Barotrauma.Networking.IWriteMessage, conn: Barotrauma.Networking.NetworkConnection, deliveryMethod: Barotrauma.Networking.DeliveryMethod, compressPastThreshold?: System.Boolean)
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@param deliveryMethod Barotrauma.Networking.DeliveryMethod
@@ -1474,13 +1282,11 @@ function CS.Barotrauma.Networking.P2PServerPeer.Send(msg, conn, deliveryMethod, 
 ---@param peerDisconnectPacket Barotrauma.Networking.PeerDisconnectPacket
 function CS.Barotrauma.Networking.P2PServerPeer.SendDisconnectMessage(endpoint, peerDisconnectPacket) end
 
----@overload fun(conn: Barotrauma.Networking.NetworkConnection, peerDisconnectPacket: Barotrauma.Networking.PeerDisconnectPacket)
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@param peerDisconnectPacket Barotrauma.Networking.PeerDisconnectPacket
 function CS.Barotrauma.Networking.P2PServerPeer.Disconnect(conn, peerDisconnectPacket) end
 
 ---@protected
----@overload fun(conn: Barotrauma.Networking.P2PConnection, headers: Barotrauma.Networking.PeerPacketHeaders, body: Barotrauma.INetSerializableStruct)
 ---@param conn Barotrauma.Networking.P2PConnection
 ---@param headers Barotrauma.Networking.PeerPacketHeaders
 ---@param body Barotrauma.INetSerializableStruct
@@ -1497,94 +1303,16 @@ function CS.Barotrauma.Networking.P2PServerPeer.SendMsgInternal(connEndpoint, he
 function CS.Barotrauma.Networking.P2PServerPeer.ForwardToOwnerProcess(msg) end
 
 ---@protected
----@overload fun(packet: Barotrauma.Networking.ClientAuthTicketAndVersionPacket, pendingClient: userdata)
 ---@param packet Barotrauma.Networking.ClientAuthTicketAndVersionPacket
----@param pendingClient userdata
+---@param pendingClient Barotrauma.Networking.ServerPeer.PendingClient<Barotrauma.Networking.P2PConnection>
 function CS.Barotrauma.Networking.P2PServerPeer.ProcessAuthTicket(packet, pendingClient) end
 
----@protected
----@param pendingClient userdata
----@param inc Barotrauma.Networking.IReadMessage
----@param initializationStep Barotrauma.Networking.ConnectionInitialization
-function CS.Barotrauma.Networking.P2PServerPeer.ReadConnectionInitializationStep(pendingClient, inc, initializationStep) end
-
----@protected
----@param pendingClient userdata
----@param banReason System.String
----@param duration System.TimeSpan|nil
-function CS.Barotrauma.Networking.P2PServerPeer.BanPendingClient(pendingClient, banReason, duration) end
-
----@protected
----@param pendingClient userdata
----@param banReason System.String
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PServerPeer.IsPendingClientBanned(pendingClient, banReason) end
-
----@protected
----@param pendingClient userdata
-function CS.Barotrauma.Networking.P2PServerPeer.UpdatePendingClient(pendingClient) end
-
----@protected
----@param pendingClient userdata
-function CS.Barotrauma.Networking.P2PServerPeer.CheckOwnership(pendingClient) end
-
----@param pendingClient userdata
----@param peerDisconnectPacket Barotrauma.Networking.PeerDisconnectPacket
-function CS.Barotrauma.Networking.P2PServerPeer.RemovePendingClient(pendingClient, peerDisconnectPacket) end
-
----@private
----@param conn Barotrauma.Networking.NetworkConnection
-function CS.Barotrauma.Networking.P2PServerPeer.LogMalformedMessage(conn) end
-
----@protected
-function CS.Barotrauma.Networking.P2PServerPeer.LogMalformedMessage() end
-
----@protected
----@param serverSettings Barotrauma.Networking.ServerSettings
----@param connection Barotrauma.Networking.NetworkConnection
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PServerPeer.ShouldAskForPassword(serverSettings, connection) end
-
----@return System.Type
-function CS.Barotrauma.Networking.P2PServerPeer.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.P2PServerPeer.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.P2PServerPeer.Finalize() end
-
----@return System.String
-function CS.Barotrauma.Networking.P2PServerPeer.ToString() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PServerPeer.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PServerPeer.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PServerPeer.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.P2PServerPeer.GetHashCode() end
-
-do
 ---@param ownerEp Barotrauma.Networking.P2PEndpoint
 ---@param ownerKey System.Int32
 ---@param settings Barotrauma.Networking.ServerSettings
 ---@param callbacks Barotrauma.Networking.ServerPeer.Callbacks
 ---@return Barotrauma.Networking.P2PServerPeer
-local __ctor = function(ownerEp, ownerKey, settings, callbacks) end
-CS.Barotrauma.Networking.P2PServerPeer = __ctor
-CS.Barotrauma.Networking.P2PServerPeer.__new = __ctor
-end
+function CS.Barotrauma.Networking.P2PServerPeer.__new(ownerEp, ownerKey, settings, callbacks) end
 
 ---@class Barotrauma.Networking.ServerPeer: System.Object
 ---@field protected callbacks Barotrauma.Networking.ServerPeer.Callbacks
@@ -1615,19 +1343,11 @@ function CS.Barotrauma.Networking.ServerPeer.LogMalformedMessage(conn) end
 function CS.Barotrauma.Networking.ServerPeer.LogMalformedMessage() end
 
 ---@protected
+---@nodiscard
 ---@param serverSettings Barotrauma.Networking.ServerSettings
 ---@param connection Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ServerPeer.ShouldAskForPassword(serverSettings, connection) end
-
-do
----@protected
----@param callbacks Barotrauma.Networking.ServerPeer.Callbacks
----@return Barotrauma.Networking.ServerPeer
-local __ctor = function(callbacks) end
-CS.Barotrauma.Networking.ServerPeer = __ctor
-CS.Barotrauma.Networking.ServerPeer.__new = __ctor
-end
 
 ---@class Barotrauma.Networking.RespawnManager: Barotrauma.Entity, Barotrauma.ISpatialEntity, Barotrauma.Networking.IServerSerializable, Barotrauma.Networking.INetSerializable
 ---@field IsShuttleInsideLevel System.Boolean
@@ -1635,65 +1355,73 @@ end
 ---@field SkillLossPercentageOnImmediateRespawn System.Single
 ---@field UseDeathPrompt System.Boolean
 ---@field UsingShuttle System.Boolean
----@field RespawnShuttles userdata | (fun(): Barotrauma.Submarine)
+---@field RespawnShuttles System.Collections.Generic.IEnumerable<Barotrauma.Submarine>
 ---@field private shuttleEmptyTimer System.Single
 ---@field private networkMember Barotrauma.Networking.NetworkMember
----@field private shuttleSteering userdata | { [Barotrauma.CharacterTeamType]: userdata | { [System.Int32]: Barotrauma.Items.Components.Steering } | (fun(): Barotrauma.Items.Components.Steering) } | (fun(): userdata)
----@field private shuttleDoors userdata | { [Barotrauma.CharacterTeamType]: userdata | { [System.Int32]: Barotrauma.Items.Components.Door } | (fun(): Barotrauma.Items.Components.Door) } | (fun(): userdata)
----@field private respawnContainers userdata | { [Barotrauma.CharacterTeamType]: userdata | { [System.Int32]: Barotrauma.Items.Components.ItemContainer } | (fun(): Barotrauma.Items.Components.ItemContainer) } | (fun(): userdata)
----@field private teamSpecificStates userdata | { [Barotrauma.CharacterTeamType]: Barotrauma.Networking.RespawnManager.TeamSpecificState } | (fun(): userdata)
+---@field private shuttleSteering System.Collections.Generic.Dictionary<Barotrauma.CharacterTeamType, System.Collections.Generic.List<Barotrauma.Items.Components.Steering>>
+---@field private shuttleDoors System.Collections.Generic.Dictionary<Barotrauma.CharacterTeamType, System.Collections.Generic.List<Barotrauma.Items.Components.Door>>
+---@field private respawnContainers System.Collections.Generic.Dictionary<Barotrauma.CharacterTeamType, System.Collections.Generic.List<Barotrauma.Items.Components.ItemContainer>>
+---@field private teamSpecificStates System.Collections.Generic.Dictionary<Barotrauma.CharacterTeamType, Barotrauma.Networking.RespawnManager.TeamSpecificState>
 ---@field private maxTransportTime System.Single
 ---@field private updateReturnTimer System.Single
----@field private respawnShuttles userdata | { [Barotrauma.CharacterTeamType]: Barotrauma.Submarine } | (fun(): userdata)
+---@field private respawnShuttles System.Collections.Generic.Dictionary<Barotrauma.CharacterTeamType, Barotrauma.Submarine>
+---@overload fun(networkMember: Barotrauma.Networking.NetworkMember, shuttleInfo: Barotrauma.SubmarineInfo): Barotrauma.Networking.RespawnManager
 CS.Barotrauma.Networking.RespawnManager = {}
 
----@return System.Boolean
-function CS.Barotrauma.Networking.RespawnManager.get_IsShuttleInsideLevel() end
-
 ---@private
+---@nodiscard
 ---@param teamId Barotrauma.CharacterTeamType
----@return userdata | (fun(): Barotrauma.Networking.Client)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.RespawnManager.GetClientsToRespawn(teamId) end
 
 ---@private
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.RespawnManager.IsRespawnDecisionPendingForClient(c) end
 
 ---@private
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@return System.Boolean
 function CS.Barotrauma.Networking.RespawnManager.ClientHasChosenNewBotViaShuttle(c) end
 
 ---@private
+---@nodiscard
 ---@param teamId Barotrauma.CharacterTeamType
----@return userdata | { [System.Int32]: Barotrauma.CharacterInfo } | (fun(): Barotrauma.CharacterInfo)
+---@return System.Collections.Generic.List<Barotrauma.CharacterInfo>
 function CS.Barotrauma.Networking.RespawnManager.GetBotsToRespawn(teamId) end
 
 ---@private
+---@nodiscard
 ---@param team Barotrauma.CharacterTeamType
 ---@return System.String
 function CS.Barotrauma.Networking.RespawnManager.GetRespawnShuttleText(team) end
 
 ---@private
+---@nodiscard
 ---@param team Barotrauma.CharacterTeamType
 ---@return System.String
 function CS.Barotrauma.Networking.RespawnManager.GetTeamNameText(team) end
 
 ---@private
+---@nodiscard
 ---@overload fun(characterToRespawnCount: System.Int32): System.Boolean
 ---@param teamSpecificState Barotrauma.Networking.RespawnManager.TeamSpecificState
 ---@return System.Boolean
 function CS.Barotrauma.Networking.RespawnManager.ShouldStartRespawnCountdown(teamSpecificState) end
 
 ---@private
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.RespawnManager.GetMinCharactersToRespawn() end
 
+---@private
 ---@param teamSpecificState Barotrauma.Networking.RespawnManager.TeamSpecificState
 function CS.Barotrauma.Networking.RespawnManager.DispatchShuttle(teamSpecificState) end
 
 ---@private
+---@nodiscard
 ---@param deltaTime System.Single
 ---@return System.Boolean
 function CS.Barotrauma.Networking.RespawnManager.CheckShuttleEmpty(deltaTime) end
@@ -1711,26 +1439,13 @@ function CS.Barotrauma.Networking.RespawnManager.ReduceCharacterSkillsOnDeath(ch
 ---@param extraData? Barotrauma.Networking.NetEntityEvent.IData
 function CS.Barotrauma.Networking.RespawnManager.ServerEventWrite(msg, c, extraData) end
 
----@return System.Single
-function CS.Barotrauma.Networking.RespawnManager.get_SkillLossPercentageOnDeath() end
-
----@return System.Single
-function CS.Barotrauma.Networking.RespawnManager.get_SkillLossPercentageOnImmediateRespawn() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.RespawnManager.get_UseDeathPrompt() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.RespawnManager.get_UsingShuttle() end
-
+---@nodiscard
 ---@param team Barotrauma.CharacterTeamType
 ---@return System.Boolean
 function CS.Barotrauma.Networking.RespawnManager.CanRespawnAgain(team) end
 
----@return userdata | (fun(): Barotrauma.Submarine)
-function CS.Barotrauma.Networking.RespawnManager.get_RespawnShuttles() end
-
 ---@private
+---@nodiscard
 ---@param sender FarseerPhysics.Dynamics.Fixture
 ---@param other FarseerPhysics.Dynamics.Fixture
 ---@param contact FarseerPhysics.Dynamics.Contacts.Contact
@@ -1766,13 +1481,11 @@ function CS.Barotrauma.Networking.RespawnManager.UpdateReturning(teamSpecificSta
 ---@param deltaTime System.Single
 function CS.Barotrauma.Networking.RespawnManager.UpdateReturningProjSpecific(teamSpecificState, deltaTime) end
 
+---@private
+---@nodiscard
 ---@param team Barotrauma.CharacterTeamType
 ---@return Barotrauma.Submarine
 function CS.Barotrauma.Networking.RespawnManager.GetShuttle(team) end
-
----@param team Barotrauma.CharacterTeamType
----@return Barotrauma.Networking.RespawnManager.TeamSpecificState
-function CS.Barotrauma.Networking.RespawnManager.GetTeamSpecificState(team) end
 
 ---@private
 ---@param team Barotrauma.CharacterTeamType
@@ -1783,57 +1496,58 @@ function CS.Barotrauma.Networking.RespawnManager.SetShuttleBodyType(team, bodyTy
 ---@param teamSpecificState Barotrauma.Networking.RespawnManager.TeamSpecificState
 function CS.Barotrauma.Networking.RespawnManager.ResetShuttle(teamSpecificState) end
 
+---@nodiscard
 ---@param characterInfo Barotrauma.CharacterInfo
 ---@param skill Barotrauma.Skill
 ---@param skillLossPercentage System.Single
----@param currentSkillLevel? System.Single|nil
+---@param currentSkillLevel? System.Single | nil
 ---@return System.Single
 function CS.Barotrauma.Networking.RespawnManager.GetReducedSkill(characterInfo, skill, skillLossPercentage, currentSkillLevel) end
 
----@param shuttlePos Microsoft.Xna.Framework.Vector2|nil
+---@param shuttlePos Microsoft.Xna.Framework.Vector2 | nil
 function CS.Barotrauma.Networking.RespawnManager.RespawnCharacters(shuttlePos) end
 
+---@nodiscard
 ---@return Barotrauma.AfflictionPrefab
 function CS.Barotrauma.Networking.RespawnManager.GetRespawnPenaltyAfflictionPrefab() end
 
+---@nodiscard
 ---@return Barotrauma.Affliction
 function CS.Barotrauma.Networking.RespawnManager.GetRespawnPenaltyAffliction() end
 
 ---@param character Barotrauma.Character
 function CS.Barotrauma.Networking.RespawnManager.GiveRespawnPenaltyAffliction(character) end
 
+---@nodiscard
 ---@param respawnShuttle Barotrauma.Submarine
 ---@param mainSub Barotrauma.Submarine
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Networking.RespawnManager.FindSpawnPos(respawnShuttle, mainSub) end
 
 ---@private
+---@nodiscard
 ---@param respawnShuttle Barotrauma.Submarine
 ---@param minWidth System.Single
 ---@param minHeight System.Single
 ---@param minDistFromSubs System.Single
 ---@param minDistFromCharacters System.Single
----@return userdata | { [System.Int32]: Barotrauma.Level.InterestingPosition } | (fun(): Barotrauma.Level.InterestingPosition)
+---@return System.Collections.Generic.List<Barotrauma.Level.InterestingPosition>
 function CS.Barotrauma.Networking.RespawnManager.FindValidSpawnPoints(respawnShuttle, minWidth, minHeight, minDistFromSubs, minDistFromCharacters) end
 
-do
 ---@param networkMember Barotrauma.Networking.NetworkMember
 ---@param shuttleInfo Barotrauma.SubmarineInfo
 ---@return Barotrauma.Networking.RespawnManager
-local __ctor = function(networkMember, shuttleInfo) end
-CS.Barotrauma.Networking.RespawnManager = __ctor
-CS.Barotrauma.Networking.RespawnManager.__new = __ctor
-end
+function CS.Barotrauma.Networking.RespawnManager.__new(networkMember, shuttleInfo) end
 
 ---@class Barotrauma.Networking.ServerSettings: System.Object, Barotrauma.ISerializableEntity
 ---@field Name System.String
----@field SerializableProperties userdata | { [Barotrauma.Identifier]: Barotrauma.SerializableProperty } | (fun(): userdata)
+---@field SerializableProperties System.Collections.Generic.Dictionary<Barotrauma.Identifier, Barotrauma.SerializableProperty>
 ---@field ServerName System.String
 ---@field ServerMessageText System.String
----@field MonsterEnabled userdata | { [Barotrauma.Identifier]: System.Boolean } | (fun(): userdata)
----@field ExtraCargo userdata | { [Barotrauma.ItemPrefab]: System.Int32 } | (fun(): userdata)
----@field HiddenSubs userdata | (fun(): System.String)
----@field ClientPermissions userdata | { [System.Int32]: Barotrauma.Networking.ServerSettings.SavedClientPermission } | (fun(): Barotrauma.Networking.ServerSettings.SavedClientPermission)
+---@field MonsterEnabled System.Collections.Generic.Dictionary<Barotrauma.Identifier, System.Boolean>
+---@field ExtraCargo System.Collections.Generic.Dictionary<Barotrauma.ItemPrefab, System.Int32>
+---@field HiddenSubs System.Collections.Generic.HashSet<System.String>
+---@field ClientPermissions System.Collections.Generic.List<Barotrauma.Networking.ServerSettings.SavedClientPermission>
 ---@field IsPublic System.Boolean
 ---@field TickRate System.Int32
 ---@field MaxLagCompensation System.Int32
@@ -1924,7 +1638,7 @@ end
 ---@field GameModeIdentifier Barotrauma.Identifier
 ---@field MissionTypes System.String
 ---@field MaxPlayers System.Int32
----@field AllowedRandomMissionTypes userdata | { [System.Int32]: Barotrauma.Identifier } | (fun(): Barotrauma.Identifier)
+---@field AllowedRandomMissionTypes System.Collections.Generic.List<Barotrauma.Identifier>
 ---@field AutoBanTime System.Single
 ---@field MaxAutoBanTime System.Single
 ---@field LootedMoneyDestination Barotrauma.Networking.LootedMoneyDestination
@@ -1938,15 +1652,14 @@ end
 ---@field CampaignSettings Barotrauma.CampaignSettings
 ---@field AllowSubVoting System.Boolean
 ---@field AllowModeVoting System.Boolean
----@field AllowedClientNameChars userdata | { [System.Int32]: userdata } | (fun(): userdata)
----@field LastUpdateIdForFlag userdata | { [Barotrauma.Networking.ServerSettings.NetFlags]: System.UInt16 } | (fun(): userdata)
+---@field AllowedClientNameChars System.Collections.Generic.List<Barotrauma.Range<System.Int32>>
+---@field LastUpdateIdForFlag System.Collections.Generic.Dictionary<Barotrauma.Networking.ServerSettings.NetFlags, System.UInt16>
 ---@field ServerDetailsChanged System.Boolean
----@field private netProperties userdata | { [System.UInt32]: Barotrauma.Networking.ServerSettings.NetPropertyData } | (fun(): userdata)
+---@field private netProperties System.Collections.Generic.Dictionary<System.UInt32, Barotrauma.Networking.ServerSettings.NetPropertyData>
 ---@field private serverName System.String
 ---@field private serverMessageText System.String
 ---@field Port System.Int32
 ---@field QueryPort System.Int32
----@field ListenIPAddress System.Net.IPAddress
 ---@field EnableUPnP System.Boolean
 ---@field ServerLog Barotrauma.Networking.ServerLog
 ---@field private selectedLevelDifficulty System.Single
@@ -1972,30 +1685,34 @@ end
 ---@field private allowModeVoting System.Boolean
 ---@field ClientPermissionsFile System.String
 ---@field SubmarineSeparatorChar System.Char
----@field PermissionPresetFile System.String
----@field PermissionPresetFileCustom System.String
 ---@field PacketLimitMin System.Int32
 ---@field PacketLimitWarning System.Int32
 ---@field PacketLimitDefault System.Int32
 ---@field PacketLimitMax System.Int32
 ---@field SettingsFile System.String
+---@field PermissionPresetFile System.String
+---@field PermissionPresetFileCustom System.String
 ---@field MaxExtraCargoItemsOfType System.Int32
 ---@field MaxExtraCargoItemTypes System.Int32
 ---@field DefaultTickRate System.Int32
+---@overload fun(networkMember: Barotrauma.Networking.NetworkMember, serverName: System.String, port: System.Int32, queryPort: System.Int32, maxPlayers: System.Int32, isPublic: System.Boolean, enableUPnP: System.Boolean): Barotrauma.Networking.ServerSettings
 CS.Barotrauma.Networking.ServerSettings = {}
 
 ---@param flag Barotrauma.Networking.ServerSettings.NetFlags
 function CS.Barotrauma.Networking.ServerSettings.UpdateFlag(flag) end
 
+---@nodiscard
 ---@return Barotrauma.Networking.ServerSettings.NetFlags
 function CS.Barotrauma.Networking.ServerSettings.UnsentFlags() end
 
 ---@private
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@param flag Barotrauma.Networking.ServerSettings.NetFlags
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ServerSettings.IsFlagRequired(c, flag) end
 
+---@nodiscard
 ---@param c Barotrauma.Networking.Client
 ---@return Barotrauma.Networking.ServerSettings.NetFlags
 function CS.Barotrauma.Networking.ServerSettings.GetRequiredFlags(c) end
@@ -2015,10 +1732,11 @@ function CS.Barotrauma.Networking.ServerSettings.ServerAdminWrite(outMsg, c) end
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.ServerSettings.ServerWrite(outMsg, c) end
 
----@overload fun(msg: Barotrauma.Networking.IReadMessage): System.Boolean
----@param incMsg Barotrauma.Networking.IReadMessage
----@param c Barotrauma.Networking.Client
-function CS.Barotrauma.Networking.ServerSettings.ReadPerks(incMsg, c) end
+---@nodiscard
+---@overload fun(incMsg: Barotrauma.Networking.IReadMessage, c: Barotrauma.Networking.Client)
+---@param msg Barotrauma.Networking.IReadMessage
+---@return System.Boolean
+function CS.Barotrauma.Networking.ServerSettings.ReadPerks(msg) end
 
 ---@param incMsg Barotrauma.Networking.IReadMessage
 ---@param c Barotrauma.Networking.Client
@@ -2029,6 +1747,7 @@ function CS.Barotrauma.Networking.ServerSettings.SaveSettings() end
 ---@private
 function CS.Barotrauma.Networking.ServerSettings.LoadSettings() end
 
+---@nodiscard
 ---@param current? System.String
 ---@return System.String
 function CS.Barotrauma.Networking.ServerSettings.SelectNonHiddenSubmarine(current) end
@@ -2037,169 +1756,19 @@ function CS.Barotrauma.Networking.ServerSettings.LoadClientPermissions() end
 
 function CS.Barotrauma.Networking.ServerSettings.SaveClientPermissions() end
 
----@return System.String
-function CS.Barotrauma.Networking.ServerSettings.get_Name() end
-
 ---@private
 function CS.Barotrauma.Networking.ServerSettings.InitProjSpecific() end
-
----@return System.String
-function CS.Barotrauma.Networking.ServerSettings.get_ServerName() end
-
----@param value System.String
-function CS.Barotrauma.Networking.ServerSettings.set_ServerName(value) end
-
----@return System.String
-function CS.Barotrauma.Networking.ServerSettings.get_ServerMessageText() end
-
----@param value System.String
-function CS.Barotrauma.Networking.ServerSettings.set_ServerMessageText(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_TickRate() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_TickRate(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_MaxLagCompensation() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_MaxLagCompensation(value) end
-
----@return System.Single
-function CS.Barotrauma.Networking.ServerSettings.get_MaxLagCompensationSeconds() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_IronmanModeActive() end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_AllowSpectating() end
-
----@private
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_AllowSpectating(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_AllowAFK() end
-
----@private
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_AllowAFK(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_VoiceChatEnabled() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_VoiceChatEnabled(value) end
-
----@return Barotrauma.Networking.PlayStyle
-function CS.Barotrauma.Networking.ServerSettings.get_PlayStyle() end
-
----@param value Barotrauma.Networking.PlayStyle
-function CS.Barotrauma.Networking.ServerSettings.set_PlayStyle(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_LinesPerLogFile() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_LinesPerLogFile(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_AutoRestart() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_AutoRestart(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_HasPassword() end
-
----@return Barotrauma.Networking.RespawnMode
-function CS.Barotrauma.Networking.ServerSettings.get_RespawnMode() end
-
----@param value Barotrauma.Networking.RespawnMode
-function CS.Barotrauma.Networking.ServerSettings.set_RespawnMode(value) end
-
----@return System.Single
-function CS.Barotrauma.Networking.ServerSettings.get_SelectedLevelDifficulty() end
-
----@param value System.Single
-function CS.Barotrauma.Networking.ServerSettings.set_SelectedLevelDifficulty(value) end
-
----@return System.Single
-function CS.Barotrauma.Networking.ServerSettings.get_TraitorProbability() end
-
----@param value System.Single
-function CS.Barotrauma.Networking.ServerSettings.set_TraitorProbability(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_TraitorDangerLevel() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_TraitorDangerLevel(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_TraitorsMinPlayerCount() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_TraitorsMinPlayerCount(value) end
-
----@return Barotrauma.Networking.SelectionMode
-function CS.Barotrauma.Networking.ServerSettings.get_SubSelectionMode() end
-
----@param value Barotrauma.Networking.SelectionMode
-function CS.Barotrauma.Networking.ServerSettings.set_SubSelectionMode(value) end
-
----@return Barotrauma.Networking.SelectionMode
-function CS.Barotrauma.Networking.ServerSettings.get_ModeSelectionMode() end
-
----@param value Barotrauma.Networking.SelectionMode
-function CS.Barotrauma.Networking.ServerSettings.set_ModeSelectionMode(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_KarmaEnabled() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_KarmaEnabled(value) end
-
----@return System.String
-function CS.Barotrauma.Networking.ServerSettings.get_KarmaPreset() end
-
----@param value System.String
-function CS.Barotrauma.Networking.ServerSettings.set_KarmaPreset(value) end
-
----@return System.String
-function CS.Barotrauma.Networking.ServerSettings.get_MissionTypes() end
-
----@param value System.String
-function CS.Barotrauma.Networking.ServerSettings.set_MissionTypes(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerSettings.get_MaxPlayers() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerSettings.set_MaxPlayers(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_AllowSubVoting() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_AllowSubVoting(value) end
-
----@return System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.get_AllowModeVoting() end
-
----@param value System.Boolean
-function CS.Barotrauma.Networking.ServerSettings.set_AllowModeVoting(value) end
 
 ---@param password System.String
 function CS.Barotrauma.Networking.ServerSettings.SetPassword(password) end
 
+---@nodiscard
 ---@param password System.Byte[]
 ---@param salt System.Int32
 ---@return System.Byte[]
 function CS.Barotrauma.Networking.ServerSettings.SaltPassword(password, salt) end
 
+---@nodiscard
 ---@param input System.Byte[]
 ---@param salt System.Int32
 ---@return System.Boolean
@@ -2209,18 +1778,21 @@ function CS.Barotrauma.Networking.ServerSettings.IsPasswordCorrect(input, salt) 
 function CS.Barotrauma.Networking.ServerSettings.InitMonstersEnabled() end
 
 ---@private
----@param monsterEnabled userdata | { [Barotrauma.Identifier]: System.Boolean } | (fun(): userdata)
----@return userdata | { [System.Int32]: Barotrauma.Identifier } | (fun(): Barotrauma.Identifier)
+---@nodiscard
+---@param monsterEnabled System.Collections.Generic.IReadOnlyDictionary<Barotrauma.Identifier, System.Boolean>
+---@return System.Collections.Generic.IReadOnlyList<Barotrauma.Identifier>
 function CS.Barotrauma.Networking.ServerSettings.ExtractAndSortKeys(monsterEnabled) end
 
+---@nodiscard
 ---@param inc Barotrauma.Networking.IReadMessage
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ServerSettings.ReadMonsterEnabled(inc) end
 
 ---@param msg Barotrauma.Networking.IWriteMessage
----@param monsterEnabled? userdata | { [Barotrauma.Identifier]: System.Boolean } | (fun(): userdata)
+---@param monsterEnabled? System.Collections.Generic.Dictionary<Barotrauma.Identifier, System.Boolean>
 function CS.Barotrauma.Networking.ServerSettings.WriteMonsterEnabled(msg, monsterEnabled) end
 
+---@nodiscard
 ---@param msg Barotrauma.Networking.IReadMessage
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ServerSettings.ReadExtraCargo(msg) end
@@ -2241,11 +1813,9 @@ function CS.Barotrauma.Networking.ServerSettings.WriteHiddenSubs(msg) end
 function CS.Barotrauma.Networking.ServerSettings.UpdateServerListInfo(setter) end
 
 ---@private
----@overload fun(availableMissionClasses: (userdata | (fun(): System.Type)))
+---@overload fun(availableMissionClasses: System.Collections.Generic.IEnumerable<System.Type>)
 function CS.Barotrauma.Networking.ServerSettings.ValidateMissionTypes() end
 
-do
----@overload fun(): Barotrauma.Networking.ServerSettings
 ---@param networkMember Barotrauma.Networking.NetworkMember
 ---@param serverName System.String
 ---@param port System.Int32
@@ -2253,17 +1823,14 @@ do
 ---@param maxPlayers System.Int32
 ---@param isPublic System.Boolean
 ---@param enableUPnP System.Boolean
----@param listenIp System.Net.IPAddress
 ---@return Barotrauma.Networking.ServerSettings
-local __ctor = function(networkMember, serverName, port, queryPort, maxPlayers, isPublic, enableUPnP, listenIp) end
-CS.Barotrauma.Networking.ServerSettings = __ctor
-CS.Barotrauma.Networking.ServerSettings.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerSettings.__new(networkMember, serverName, port, queryPort, maxPlayers, isPublic, enableUPnP) end
 
 ---@class Barotrauma.Networking.VoipServer: System.Object
 ---@field private netServer Barotrauma.Networking.ServerPeer
----@field private queues userdata | { [System.Int32]: Barotrauma.Networking.VoipQueue } | (fun(): Barotrauma.Networking.VoipQueue)
----@field private lastSendTime userdata | { [Barotrauma.Networking.VoipQueue]: System.DateTime } | (fun(): userdata)
+---@field private queues System.Collections.Generic.List<Barotrauma.Networking.VoipQueue>
+---@field private lastSendTime System.Collections.Generic.Dictionary<Barotrauma.Networking.VoipQueue, System.DateTime>
+---@overload fun(server: Barotrauma.Networking.ServerPeer): Barotrauma.Networking.VoipServer
 CS.Barotrauma.Networking.VoipServer = {}
 
 ---@param queue Barotrauma.Networking.VoipQueue
@@ -2272,27 +1839,25 @@ function CS.Barotrauma.Networking.VoipServer.RegisterQueue(queue) end
 ---@param queue Barotrauma.Networking.VoipQueue
 function CS.Barotrauma.Networking.VoipServer.UnregisterQueue(queue) end
 
----@param clients userdata | { [System.Int32]: Barotrauma.Networking.Client } | (fun(): Barotrauma.Networking.Client)
+---@param clients System.Collections.Generic.List<Barotrauma.Networking.Client>
 function CS.Barotrauma.Networking.VoipServer.SendToClients(clients) end
 
 ---@private
+---@nodiscard
 ---@param sender Barotrauma.Networking.Client
 ---@param recipient Barotrauma.Networking.Client
----@param distanceFactor System.Single
 ---@return System.Boolean
-function CS.Barotrauma.Networking.VoipServer.CanReceive(sender, recipient, distanceFactor) end
+---@return System.Single # distanceFactor
+---@return System.Boolean # isRadio
+function CS.Barotrauma.Networking.VoipServer.CanReceive(sender, recipient) end
 
 ---@param inc Barotrauma.Networking.IReadMessage
 ---@param connectedClient Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.VoipServer.Read(inc, connectedClient) end
 
-do
 ---@param server Barotrauma.Networking.ServerPeer
 ---@return Barotrauma.Networking.VoipServer
-local __ctor = function(server) end
-CS.Barotrauma.Networking.VoipServer = __ctor
-CS.Barotrauma.Networking.VoipServer.__new = __ctor
-end
+function CS.Barotrauma.Networking.VoipServer.__new(server) end
 
 ---@enum Barotrauma.Networking.ChatMessageType
 CS.Barotrauma.Networking.ChatMessageType = {
@@ -2309,7 +1874,16 @@ CS.Barotrauma.Networking.ChatMessageType = {
     ServerMessageBox = 10,
     ServerMessageBoxInGame = 11,
     Team = 12,
-    BlockedBySpamFilter = 13
+    BlockedBySpamFilter = 13,
+}
+
+---@enum Barotrauma.Networking.PlayerConnectionChangeType
+CS.Barotrauma.Networking.PlayerConnectionChangeType = {
+    None = 0,
+    Joined = 1,
+    Kicked = 2,
+    Disconnected = 3,
+    Banned = 4,
 }
 
 ---@class Barotrauma.Networking.TempClient: System.ValueType, Barotrauma.INetSerializableStruct
@@ -2328,7 +1902,6 @@ CS.Barotrauma.Networking.ChatMessageType = {
 ---@field IsOwner System.Boolean
 ---@field IsDownloading System.Boolean
 CS.Barotrauma.Networking.TempClient = {}
-
 
 ---@enum Barotrauma.Networking.ClientPermissions
 CS.Barotrauma.Networking.ClientPermissions = {
@@ -2352,8 +1925,28 @@ CS.Barotrauma.Networking.ClientPermissions = {
     ManageHires = 65536,
     ManageBotTalents = 131072,
     SpamImmunity = 262144,
-    All = 524287
+    All = 524287,
 }
+
+---@enum Barotrauma.Networking.FileTransferStatus
+CS.Barotrauma.Networking.FileTransferStatus = {
+    NotStarted = 0,
+    Sending = 1,
+    Receiving = 2,
+    Finished = 3,
+    Canceled = 4,
+    Error = 5,
+}
+
+---@enum Barotrauma.Networking.FileTransferType
+CS.Barotrauma.Networking.FileTransferType = {
+    Submarine = 0,
+    CampaignSave = 1,
+    Mod = 2,
+}
+
+---@class Barotrauma.Networking.INetSerializable
+CS.Barotrauma.Networking.INetSerializable = {}
 
 ---@class Barotrauma.Networking.IClientSerializable: Barotrauma.Networking.INetSerializable
 CS.Barotrauma.Networking.IClientSerializable = {}
@@ -2362,11 +1955,29 @@ CS.Barotrauma.Networking.IClientSerializable = {}
 ---@param c Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.IClientSerializable.ServerEventRead(msg, c) end
 
+---@class Barotrauma.Networking.IServerSerializable: Barotrauma.Networking.INetSerializable
+CS.Barotrauma.Networking.IServerSerializable = {}
+
+---@param msg Barotrauma.Networking.IWriteMessage
+---@param c Barotrauma.Networking.Client
+---@param extraData? Barotrauma.Networking.NetEntityEvent.IData
+function CS.Barotrauma.Networking.IServerSerializable.ServerEventWrite(msg, c, extraData) end
+
+---@class Barotrauma.Networking.IServerPositionSync: Barotrauma.Networking.IServerSerializable, Barotrauma.Networking.INetSerializable
+CS.Barotrauma.Networking.IServerPositionSync = {}
+
+---@param tempBuffer Barotrauma.Networking.ReadWriteMessage
+---@param c Barotrauma.Networking.Client
+function CS.Barotrauma.Networking.IServerPositionSync.ServerWritePosition(tempBuffer, c) end
 
 ---@class Barotrauma.Networking.NetConfig: System.Object
+---@field DefaultPort System.Int32
+---@field DefaultQueryPort System.Int32
 ---@field MaxPlayers System.Int32
 ---@field ServerNameMaxLength System.Int32
 ---@field ServerMessageMaxLength System.Int32
+---@field MaxPhysicsBodyVelocity System.Single
+---@field MaxPhysicsBodyAngularVelocity System.Single
 ---@field MaxHealthUpdateInterval System.Single
 ---@field MaxHealthUpdateIntervalDead System.Single
 ---@field HighPrioCharacterPositionUpdateDistance System.Single
@@ -2383,25 +1994,25 @@ function CS.Barotrauma.Networking.IClientSerializable.ServerEventRead(msg, c) en
 ---@field HullUpdateDistance System.Single
 ---@field MaxEventPacketsPerUpdate System.Int32
 ---@field UseLenientHandshake System.Boolean
----@field DefaultPort System.Int32
----@field DefaultQueryPort System.Int32
----@field MaxPhysicsBodyVelocity System.Single
----@field MaxPhysicsBodyAngularVelocity System.Single
 CS.Barotrauma.Networking.NetConfig = {}
 
+---@nodiscard
 ---@param simPositionError Microsoft.Xna.Framework.Vector2
----@param smoothingFactor? System.Single|nil
+---@param smoothingFactor? System.Single | nil
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Networking.NetConfig.InterpolateSimPositionError(simPositionError, smoothingFactor) end
 
+---@nodiscard
 ---@param rotationError System.Single
 ---@return System.Single
 function CS.Barotrauma.Networking.NetConfig.InterpolateRotationError(rotationError) end
 
+---@nodiscard
 ---@param cursorPositionError Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Networking.NetConfig.InterpolateCursorPositionError(cursorPositionError) end
 
+---@nodiscard
 ---@overload fun(value: System.Single, min: System.Single, max: System.Single, numberOfBits: System.Int32): System.Single
 ---@param value Microsoft.Xna.Framework.Vector2
 ---@param min System.Single
@@ -2410,68 +2021,49 @@ function CS.Barotrauma.Networking.NetConfig.InterpolateCursorPositionError(curso
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.Networking.NetConfig.Quantize(value, min, max, numberOfBits) end
 
-do
----@private
----@return Barotrauma.Networking.NetConfig
-local __ctor = function() end
-CS.Barotrauma.Networking.NetConfig = __ctor
-CS.Barotrauma.Networking.NetConfig.__new = __ctor
-end
-
 ---@class Barotrauma.Networking.NetEntityEvent: System.Object
 ---@field EntityID System.UInt16
 ---@field Data Barotrauma.Networking.NetEntityEvent.IData
 ---@field Entity Barotrauma.Entity
 ---@field ID System.UInt16
+---@field PluginContentPackageHash Barotrauma.Option<System.UInt32>
 ---@field Sent System.Boolean
 CS.Barotrauma.Networking.NetEntityEvent = {}
-
----@return System.UInt16
-function CS.Barotrauma.Networking.NetEntityEvent.get_EntityID() end
 
 ---@param data Barotrauma.Networking.NetEntityEvent.IData
 function CS.Barotrauma.Networking.NetEntityEvent.SetData(data) end
 
+---@nodiscard
 ---@param other Barotrauma.Networking.NetEntityEvent
 ---@return System.Boolean
 function CS.Barotrauma.Networking.NetEntityEvent.IsDuplicate(other) end
 
-do
----@protected
----@param serializableEntity Barotrauma.Networking.INetSerializable
----@param id System.UInt16
----@return Barotrauma.Networking.NetEntityEvent
-local __ctor = function(serializableEntity, id) end
-CS.Barotrauma.Networking.NetEntityEvent = __ctor
-CS.Barotrauma.Networking.NetEntityEvent.__new = __ctor
-end
-
----@class Barotrauma.Networking.EntityEventException: System.Exception, System.Runtime.Serialization.ISerializable
+---@class Barotrauma.Networking.EntityEventException: System.Exception
 ---@field Entity Barotrauma.Entity
+---@overload fun(errorMessage: System.String, causingEntity: Barotrauma.Entity, innerException?: System.Exception): Barotrauma.Networking.EntityEventException
 CS.Barotrauma.Networking.EntityEventException = {}
 
-do
 ---@param errorMessage System.String
 ---@param causingEntity Barotrauma.Entity
 ---@param innerException? System.Exception
 ---@return Barotrauma.Networking.EntityEventException
-local __ctor = function(errorMessage, causingEntity, innerException) end
-CS.Barotrauma.Networking.EntityEventException = __ctor
-CS.Barotrauma.Networking.EntityEventException.__new = __ctor
-end
+function CS.Barotrauma.Networking.EntityEventException.__new(errorMessage, causingEntity, innerException) end
 
 ---@class Barotrauma.Networking.NetEntityEventManager: System.Object
 ---@field MaxEventBufferLength System.Int32
+---@field VanillaEventHash System.Int32
 CS.Barotrauma.Networking.NetEntityEventManager = {}
 
 ---@protected
 ---@param msg Barotrauma.Networking.IWriteMessage
----@param eventsToSync userdata | { [System.Int32]: Barotrauma.Networking.NetEntityEvent } | (fun(): Barotrauma.Networking.NetEntityEvent)
----@param sentEvents userdata | { [System.Int32]: Barotrauma.Networking.NetEntityEvent } | (fun(): Barotrauma.Networking.NetEntityEvent)
+---@param eventsToSync System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent>
 ---@param recipient? Barotrauma.Networking.Client
-function CS.Barotrauma.Networking.NetEntityEventManager.Write(msg, eventsToSync, sentEvents, recipient) end
+---@return nil
+---@return System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent> # sentEvents
+function CS.Barotrauma.Networking.NetEntityEventManager.Write(msg, eventsToSync, recipient) end
 
 ---@protected
+---@nodiscard
 ---@param entity Barotrauma.Networking.INetSerializable
 ---@return System.Boolean
 function CS.Barotrauma.Networking.NetEntityEventManager.ValidateEntity(entity) end
@@ -2481,14 +2073,6 @@ function CS.Barotrauma.Networking.NetEntityEventManager.ValidateEntity(entity) e
 ---@param entityEvent Barotrauma.Networking.NetEntityEvent
 ---@param recipient? Barotrauma.Networking.Client
 function CS.Barotrauma.Networking.NetEntityEventManager.WriteEvent(buffer, entityEvent, recipient) end
-
-do
----@protected
----@return Barotrauma.Networking.NetEntityEventManager
-local __ctor = function() end
-CS.Barotrauma.Networking.NetEntityEventManager = __ctor
-CS.Barotrauma.Networking.NetEntityEventManager.__new = __ctor
-end
 
 ---@enum Barotrauma.Networking.ClientPacketHeader
 CS.Barotrauma.Networking.ClientPacketHeader = {
@@ -2518,7 +2102,9 @@ CS.Barotrauma.Networking.ClientPacketHeader = {
     READY_TO_SPAWN = 23,
     TAKEOVERBOT = 24,
     TOGGLE_RESERVE_BENCH = 25,
-    REQUEST_BACKUP_INDICES = 26
+    REQUEST_BACKUP_INDICES = 26,
+    PLUGIN_SETTINGS = 27,
+    PLUGIN_CUSTOM = 28,
 }
 
 ---@enum Barotrauma.Networking.ClientNetSegment
@@ -2528,13 +2114,13 @@ CS.Barotrauma.Networking.ClientNetSegment = {
     Vote = 2,
     CharacterInput = 3,
     EntityState = 4,
-    SpectatingPos = 5
+    SpectatingPos = 5,
 }
 
 ---@enum Barotrauma.Networking.ClientNetError
 CS.Barotrauma.Networking.ClientNetError = {
     MISSING_EVENT = 0,
-    MISSING_ENTITY = 1
+    MISSING_ENTITY = 1,
 }
 
 ---@enum Barotrauma.Networking.ServerPacketHeader
@@ -2546,7 +2132,7 @@ CS.Barotrauma.Networking.ServerPacketHeader = {
     PERMISSIONS = 4,
     ACHIEVEMENT = 5,
     ACHIEVEMENT_STAT = 6,
-    CHEATS_ENABLED = 7,
+    DEBUG_VALUES = 7,
     CAMPAIGN_SETUP_INFO = 8,
     FILE_TRANSFER = 9,
     VOICE = 10,
@@ -2568,7 +2154,22 @@ CS.Barotrauma.Networking.ServerPacketHeader = {
     MONEY = 26,
     READY_CHECK = 27,
     UNLOCKRECIPE = 28,
-    SEND_BACKUP_INDICES = 29
+    STORES = 29,
+    STORE_CHANGES_REJECTED = 30,
+    SEND_BACKUP_INDICES = 31,
+    PLUGIN_SETTINGS = 32,
+    PLUGIN_CUSTOM = 33,
+}
+
+---@enum Barotrauma.Networking.ServerNetSegment
+CS.Barotrauma.Networking.ServerNetSegment = {
+    SyncIds = 0,
+    ChatMessage = 1,
+    Vote = 2,
+    ClientList = 3,
+    EntityPosition = 4,
+    EntityEvent = 5,
+    EntityEventInitial = 6,
 }
 
 ---@enum Barotrauma.Networking.VoteType
@@ -2583,232 +2184,249 @@ CS.Barotrauma.Networking.VoteType = {
     PurchaseSub = 7,
     SwitchSub = 8,
     TransferMoney = 9,
-    Traitor = 10
+    Traitor = 10,
+}
+
+---@enum Barotrauma.Networking.DisconnectReason
+CS.Barotrauma.Networking.DisconnectReason = {
+    Unknown = 0,
+    Disconnected = 1,
+    Banned = 2,
+    Kicked = 3,
+    ServerShutdown = 4,
+    ServerCrashed = 5,
+    ServerFull = 6,
+    AuthenticationRequired = 7,
+    AuthenticationFailed = 8,
+    DLCAuthenticationFailed = 9,
+    SessionTaken = 10,
+    TooManyFailedLogins = 11,
+    InvalidName = 12,
+    NameTaken = 13,
+    InvalidVersion = 14,
+    SteamP2PError = 15,
+    MalformedData = 16,
+    Timeout = 17,
+    ExcessiveDesyncOldEvent = 18,
+    ExcessiveDesyncRemovedEvent = 19,
+    SyncTimeout = 20,
+    SteamP2PTimeOut = 21,
 }
 
 ---@class Barotrauma.Networking.AccountInfo: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field IsNone System.Boolean
----@field AccountId userdata
----@field OtherMatchingIds userdata | { [System.Int32]: Barotrauma.Networking.AccountId } | (fun(): Barotrauma.Networking.AccountId)
+---@field AccountId Barotrauma.Option<Barotrauma.Networking.AccountId>
+---@field OtherMatchingIds System.Collections.Immutable.ImmutableArray<Barotrauma.Networking.AccountId>
 ---@field None Barotrauma.Networking.AccountInfo
+---@overload fun(accountId: Barotrauma.Networking.AccountId, ...: Barotrauma.Networking.AccountId): Barotrauma.Networking.AccountInfo
+---@overload fun(accountId: Barotrauma.Option<Barotrauma.Networking.AccountId>, ...: Barotrauma.Networking.AccountId): Barotrauma.Networking.AccountInfo
 CS.Barotrauma.Networking.AccountInfo = {}
 
----@return System.Boolean
-function CS.Barotrauma.Networking.AccountInfo.get_IsNone() end
-
+---@nodiscard
 ---@param accountId Barotrauma.Networking.AccountId
 ---@return System.Boolean
 function CS.Barotrauma.Networking.AccountInfo.Matches(accountId) end
 
+---@nodiscard
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.Barotrauma.Networking.AccountInfo.Equals(obj) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.AccountInfo.GetHashCode() end
 
----@param a Barotrauma.Networking.AccountInfo
----@param b Barotrauma.Networking.AccountInfo
----@return System.Boolean
-function CS.Barotrauma.Networking.AccountInfo.op_Equality(a, b) end
-
----@param a Barotrauma.Networking.AccountInfo
----@param b Barotrauma.Networking.AccountInfo
----@return System.Boolean
-function CS.Barotrauma.Networking.AccountInfo.op_Inequality(a, b) end
-
-do
----@overload fun(accountId: userdata, ...: Barotrauma.Networking.AccountId): Barotrauma.Networking.AccountInfo
----@overload fun(): Barotrauma.Networking.AccountInfo
+---@overload fun(accountId: Barotrauma.Option<Barotrauma.Networking.AccountId>, ...: Barotrauma.Networking.AccountId): Barotrauma.Networking.AccountInfo
 ---@param accountId Barotrauma.Networking.AccountId
 ---@param ... Barotrauma.Networking.AccountId
 ---@return Barotrauma.Networking.AccountInfo
-local __ctor = function(accountId, ...) end
-CS.Barotrauma.Networking.AccountInfo = __ctor
-CS.Barotrauma.Networking.AccountInfo.__new = __ctor
-end
+function CS.Barotrauma.Networking.AccountInfo.__new(accountId, ...) end
+
+---@enum Barotrauma.Networking.AuthenticationTicketKind
+CS.Barotrauma.Networking.AuthenticationTicketKind = {
+    SteamAuthTicketForSteamHost = 0,
+}
+
+---@class Barotrauma.Networking.AuthenticationTicket: System.ValueType, Barotrauma.INetSerializableStruct
+---@field Kind Barotrauma.Networking.AuthenticationTicketKind
+---@field Data System.Collections.Immutable.ImmutableArray<System.Byte>
+---@overload fun(Kind: Barotrauma.Networking.AuthenticationTicketKind, Data: System.Collections.Immutable.ImmutableArray<System.Byte>): Barotrauma.Networking.AuthenticationTicket
+CS.Barotrauma.Networking.AuthenticationTicket = {}
+
+---@nodiscard
+---@param serverEndpoint Barotrauma.Networking.Endpoint
+---@return Barotrauma.Option<Barotrauma.Networking.AuthenticationTicket>
+function CS.Barotrauma.Networking.AuthenticationTicket.Create(serverEndpoint) end
+
+---@param Kind Barotrauma.Networking.AuthenticationTicketKind
+---@param Data System.Collections.Immutable.ImmutableArray<System.Byte>
+---@return Barotrauma.Networking.AuthenticationTicket
+function CS.Barotrauma.Networking.AuthenticationTicket.__new(Kind, Data) end
+
+---@class Barotrauma.Networking.Authenticator: System.Object
+CS.Barotrauma.Networking.Authenticator = {}
+
+---@nodiscard
+---@async
+---@param ticket Barotrauma.Networking.AuthenticationTicket
+---@return System.Threading.Tasks.Task<Barotrauma.Networking.AccountInfo>
+function CS.Barotrauma.Networking.Authenticator.VerifyTicket(ticket) end
+
+---@param accountId Barotrauma.Networking.AccountId
+function CS.Barotrauma.Networking.Authenticator.EndAuthSession(accountId) end
+
+---@nodiscard
+---@param accountInfo Barotrauma.Networking.AccountInfo
+---@return System.Boolean
+function CS.Barotrauma.Networking.Authenticator.CheckContentPackageAppLicenseOwnership(accountInfo) end
+
+---@nodiscard
+---@param ownerEndpointOption Barotrauma.Option<Barotrauma.Networking.Endpoint>
+---@return System.Collections.Immutable.ImmutableDictionary<Barotrauma.Networking.AuthenticationTicketKind, Barotrauma.Networking.Authenticator>
+function CS.Barotrauma.Networking.Authenticator.GetAuthenticatorsForHost(ownerEndpointOption) end
 
 ---@class Barotrauma.Networking.Endpoint: System.Object
 ---@field StringRepresentation System.String
 ---@field ServerTypeString Barotrauma.LocalizedString
 ---@field Address Barotrauma.Networking.Address
+---@overload fun(address: Barotrauma.Networking.Address): Barotrauma.Networking.Endpoint
 CS.Barotrauma.Networking.Endpoint = {}
 
----@return System.String
-function CS.Barotrauma.Networking.Endpoint.get_StringRepresentation() end
-
----@return Barotrauma.LocalizedString
-function CS.Barotrauma.Networking.Endpoint.get_ServerTypeString() end
-
+---@nodiscard
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.Barotrauma.Networking.Endpoint.Equals(obj) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.Endpoint.GetHashCode() end
 
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.Endpoint.ToString() end
 
+---@nodiscard
 ---@param str System.String
----@return userdata
+---@return Barotrauma.Option<Barotrauma.Networking.Endpoint>
 function CS.Barotrauma.Networking.Endpoint.Parse(str) end
 
----@param a Barotrauma.Networking.Endpoint
----@param b Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.Endpoint.op_Equality(a, b) end
-
----@param a Barotrauma.Networking.Endpoint
----@param b Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.Endpoint.op_Inequality(a, b) end
-
-do
 ---@param address Barotrauma.Networking.Address
 ---@return Barotrauma.Networking.Endpoint
-local __ctor = function(address) end
-CS.Barotrauma.Networking.Endpoint = __ctor
-CS.Barotrauma.Networking.Endpoint.__new = __ctor
-end
-
----@class Barotrauma.Networking.EosP2PEndpoint: Barotrauma.Networking.P2PEndpoint
----@field ProductUserId Barotrauma.EosInterface.ProductUserId
----@field StringRepresentation System.String
----@field ServerTypeString Barotrauma.LocalizedString
----@field SocketName System.String
-CS.Barotrauma.Networking.EosP2PEndpoint = {}
-
----@return Barotrauma.EosInterface.ProductUserId
-function CS.Barotrauma.Networking.EosP2PEndpoint.get_ProductUserId() end
-
----@return System.String
-function CS.Barotrauma.Networking.EosP2PEndpoint.get_StringRepresentation() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.EosP2PEndpoint.GetHashCode() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PEndpoint.Equals(obj) end
-
----@param endpointStr System.String
----@return userdata
-function CS.Barotrauma.Networking.EosP2PEndpoint.Parse(endpointStr) end
-
----@return Barotrauma.Networking.P2PConnection
-function CS.Barotrauma.Networking.EosP2PEndpoint.MakeConnectionFromEndpoint() end
-
-do
----@overload fun(address: Barotrauma.Networking.EosP2PAddress): Barotrauma.Networking.EosP2PEndpoint
----@param puid Barotrauma.EosInterface.ProductUserId
----@return Barotrauma.Networking.EosP2PEndpoint
-local __ctor = function(puid) end
-CS.Barotrauma.Networking.EosP2PEndpoint = __ctor
-CS.Barotrauma.Networking.EosP2PEndpoint.__new = __ctor
-end
+function CS.Barotrauma.Networking.Endpoint.__new(address) end
 
 ---@class Barotrauma.Networking.LidgrenEndpoint: Barotrauma.Networking.Endpoint
 ---@field Port System.Int32
 ---@field StringRepresentation System.String
 ---@field ServerTypeString Barotrauma.LocalizedString
 ---@field NetEndpoint System.Net.IPEndPoint
+---@overload fun(netEndpoint: System.Net.IPEndPoint): Barotrauma.Networking.LidgrenEndpoint
+---@overload fun(address: System.Net.IPAddress, port: System.Int32): Barotrauma.Networking.LidgrenEndpoint
 CS.Barotrauma.Networking.LidgrenEndpoint = {}
 
----@return System.Int32
-function CS.Barotrauma.Networking.LidgrenEndpoint.get_Port() end
-
----@return System.String
-function CS.Barotrauma.Networking.LidgrenEndpoint.get_StringRepresentation() end
-
+---@nodiscard
 ---@param endpointStr System.String
----@return userdata
+---@return Barotrauma.Option<Barotrauma.Networking.LidgrenEndpoint>
 function CS.Barotrauma.Networking.LidgrenEndpoint.Parse(endpointStr) end
 
+---@nodiscard
 ---@param endpointStr System.String
 ---@param tryParseHostName System.Boolean
----@return userdata
+---@return Barotrauma.Option<Barotrauma.Networking.LidgrenEndpoint>
 function CS.Barotrauma.Networking.LidgrenEndpoint.ParseFromWithHostNameCheck(endpointStr, tryParseHostName) end
 
+---@nodiscard
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.Barotrauma.Networking.LidgrenEndpoint.Equals(obj) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.LidgrenEndpoint.GetHashCode() end
 
----@param a Barotrauma.Networking.LidgrenEndpoint
----@param b Barotrauma.Networking.LidgrenEndpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenEndpoint.op_Equality(a, b) end
-
----@param a Barotrauma.Networking.LidgrenEndpoint
----@param b Barotrauma.Networking.LidgrenEndpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenEndpoint.op_Inequality(a, b) end
-
-do
----@overload fun(netEndpoint: System.Net.IPEndPoint): Barotrauma.Networking.LidgrenEndpoint
----@param address System.Net.IPAddress
----@param port System.Int32
+---@overload fun(address: System.Net.IPAddress, port: System.Int32): Barotrauma.Networking.LidgrenEndpoint
+---@param netEndpoint System.Net.IPEndPoint
 ---@return Barotrauma.Networking.LidgrenEndpoint
-local __ctor = function(address, port) end
-CS.Barotrauma.Networking.LidgrenEndpoint = __ctor
-CS.Barotrauma.Networking.LidgrenEndpoint.__new = __ctor
-end
+function CS.Barotrauma.Networking.LidgrenEndpoint.__new(netEndpoint) end
 
 ---@class Barotrauma.Networking.P2PEndpoint: Barotrauma.Networking.Endpoint
 CS.Barotrauma.Networking.P2PEndpoint = {}
 
+---@nodiscard
 ---@return Barotrauma.Networking.P2PConnection
 function CS.Barotrauma.Networking.P2PEndpoint.MakeConnectionFromEndpoint() end
 
+---@nodiscard
 ---@param str System.String
----@return userdata
+---@return Barotrauma.Option<Barotrauma.Networking.P2PEndpoint>
 function CS.Barotrauma.Networking.P2PEndpoint.Parse(str) end
-
-do
----@protected
----@param address Barotrauma.Networking.P2PAddress
----@return Barotrauma.Networking.P2PEndpoint
-local __ctor = function(address) end
-CS.Barotrauma.Networking.P2PEndpoint = __ctor
-CS.Barotrauma.Networking.P2PEndpoint.__new = __ctor
-end
 
 ---@class Barotrauma.Networking.SteamP2PEndpoint: Barotrauma.Networking.P2PEndpoint
 ---@field SteamId Barotrauma.Networking.SteamId
 ---@field StringRepresentation System.String
 ---@field ServerTypeString Barotrauma.LocalizedString
+---@overload fun(steamId: Barotrauma.Networking.SteamId): Barotrauma.Networking.SteamP2PEndpoint
 CS.Barotrauma.Networking.SteamP2PEndpoint = {}
 
----@return Barotrauma.Networking.SteamId
-function CS.Barotrauma.Networking.SteamP2PEndpoint.get_SteamId() end
-
----@return System.String
-function CS.Barotrauma.Networking.SteamP2PEndpoint.get_StringRepresentation() end
-
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.SteamP2PEndpoint.GetHashCode() end
 
+---@nodiscard
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.Barotrauma.Networking.SteamP2PEndpoint.Equals(obj) end
 
+---@nodiscard
 ---@param endpointStr System.String
----@return userdata
+---@return Barotrauma.Option<Barotrauma.Networking.SteamP2PEndpoint>
 function CS.Barotrauma.Networking.SteamP2PEndpoint.Parse(endpointStr) end
 
+---@nodiscard
 ---@return Barotrauma.Networking.P2PConnection
 function CS.Barotrauma.Networking.SteamP2PEndpoint.MakeConnectionFromEndpoint() end
 
-do
 ---@param steamId Barotrauma.Networking.SteamId
 ---@return Barotrauma.Networking.SteamP2PEndpoint
-local __ctor = function(steamId) end
-CS.Barotrauma.Networking.SteamP2PEndpoint = __ctor
-CS.Barotrauma.Networking.SteamP2PEndpoint.__new = __ctor
-end
+function CS.Barotrauma.Networking.SteamP2PEndpoint.__new(steamId) end
+
+---@class Barotrauma.Networking.MessageDefragmenter: System.Object
+---@field private partialMessages System.Collections.Generic.Dictionary<System.UInt16, Barotrauma.Networking.MessageFragment[]>
+---@overload fun(): Barotrauma.Networking.MessageDefragmenter
+CS.Barotrauma.Networking.MessageDefragmenter = {}
+
+---@nodiscard
+---@param fragment Barotrauma.Networking.MessageFragment
+---@return Barotrauma.Option<System.Collections.Immutable.ImmutableArray<System.Byte>>
+function CS.Barotrauma.Networking.MessageDefragmenter.ProcessIncomingFragment(fragment) end
+
+---@return Barotrauma.Networking.MessageDefragmenter
+function CS.Barotrauma.Networking.MessageDefragmenter.__new() end
+
+---@class Barotrauma.Networking.MessageFragment: System.ValueType, Barotrauma.INetSerializableStruct
+---@field FragmentId Barotrauma.Networking.MessageFragment.Id
+---@field Data System.Collections.Immutable.ImmutableArray<System.Byte>
+---@field MaxSize System.Int32
+---@overload fun(FragmentId: Barotrauma.Networking.MessageFragment.Id, Data: System.Collections.Immutable.ImmutableArray<System.Byte>): Barotrauma.Networking.MessageFragment
+CS.Barotrauma.Networking.MessageFragment = {}
+
+---@param FragmentId Barotrauma.Networking.MessageFragment.Id
+---@param Data System.Collections.Immutable.ImmutableArray<System.Byte>
+---@return Barotrauma.Networking.MessageFragment
+function CS.Barotrauma.Networking.MessageFragment.__new(FragmentId, Data) end
+
+---@class Barotrauma.Networking.MessageFragmenter: System.Object
+---@field private nextFragmentedMessageId System.UInt16
+---@field private fragments System.Collections.Generic.List<Barotrauma.Networking.MessageFragment>
+---@overload fun(): Barotrauma.Networking.MessageFragmenter
+CS.Barotrauma.Networking.MessageFragmenter = {}
+
+---@nodiscard
+---@param bytes System.ReadOnlySpan<System.Byte>
+---@return System.Collections.Immutable.ImmutableArray<Barotrauma.Networking.MessageFragment>
+function CS.Barotrauma.Networking.MessageFragmenter.FragmentMessage(bytes) end
+
+---@return Barotrauma.Networking.MessageFragmenter
+function CS.Barotrauma.Networking.MessageFragmenter.__new() end
 
 ---@class Barotrauma.Networking.IReadMessage
 ---@field BitPosition System.Int32
@@ -2819,95 +2437,89 @@ end
 ---@field Sender Barotrauma.Networking.NetworkConnection
 CS.Barotrauma.Networking.IReadMessage = {}
 
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.IReadMessage.ReadBoolean() end
 
 function CS.Barotrauma.Networking.IReadMessage.ReadPadBits() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.IReadMessage.ReadByte() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.IReadMessage.PeekByte() end
 
+---@nodiscard
 ---@return System.UInt16
 function CS.Barotrauma.Networking.IReadMessage.ReadUInt16() end
 
+---@nodiscard
 ---@return System.Int16
 function CS.Barotrauma.Networking.IReadMessage.ReadInt16() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.IReadMessage.ReadUInt32() end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.IReadMessage.ReadInt32() end
 
+---@nodiscard
 ---@return System.UInt64
 function CS.Barotrauma.Networking.IReadMessage.ReadUInt64() end
 
+---@nodiscard
 ---@return System.Int64
 function CS.Barotrauma.Networking.IReadMessage.ReadInt64() end
 
+---@nodiscard
 ---@return System.Single
 function CS.Barotrauma.Networking.IReadMessage.ReadSingle() end
 
+---@nodiscard
 ---@return System.Double
 function CS.Barotrauma.Networking.IReadMessage.ReadDouble() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.IReadMessage.ReadVariableUInt32() end
 
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.IReadMessage.ReadString() end
 
+---@nodiscard
 ---@return Barotrauma.Identifier
 function CS.Barotrauma.Networking.IReadMessage.ReadIdentifier() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.IReadMessage.ReadColorR8G8B8() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.IReadMessage.ReadColorR8G8B8A8() end
 
+---@nodiscard
 ---@param min System.Int32
 ---@param max System.Int32
 ---@return System.Int32
 function CS.Barotrauma.Networking.IReadMessage.ReadRangedInteger(min, max) end
 
+---@nodiscard
 ---@param min System.Single
 ---@param max System.Single
 ---@param bitCount System.Int32
 ---@return System.Single
 function CS.Barotrauma.Networking.IReadMessage.ReadRangedSingle(min, max, bitCount) end
 
+---@nodiscard
 ---@param numberOfBytes System.Int32
 ---@return System.Byte[]
 function CS.Barotrauma.Networking.IReadMessage.ReadBytes(numberOfBytes) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IReadMessage.get_BitPosition() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.IReadMessage.set_BitPosition(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IReadMessage.get_BytePosition() end
-
----@return System.Byte[]
-function CS.Barotrauma.Networking.IReadMessage.get_Buffer() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IReadMessage.get_LengthBits() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.IReadMessage.set_LengthBits(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IReadMessage.get_LengthBytes() end
-
----@return Barotrauma.Networking.NetworkConnection
-function CS.Barotrauma.Networking.IReadMessage.get_Sender() end
-
 
 ---@class Barotrauma.Networking.IWriteMessage
 ---@field BitPosition System.Int32
@@ -2980,33 +2592,12 @@ function CS.Barotrauma.Networking.IWriteMessage.WriteRangedSingle(val, min, max,
 ---@param length System.Int32
 function CS.Barotrauma.Networking.IWriteMessage.WriteBytes(val, startIndex, length) end
 
+---@nodiscard
 ---@param compressPastThreshold System.Boolean
----@param isCompressed System.Boolean
----@param outLength System.Int32
 ---@return System.Byte[]
-function CS.Barotrauma.Networking.IWriteMessage.PrepareForSending(compressPastThreshold, isCompressed, outLength) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.get_BitPosition() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.set_BitPosition(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.get_BytePosition() end
-
----@return System.Byte[]
-function CS.Barotrauma.Networking.IWriteMessage.get_Buffer() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.get_LengthBits() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.set_LengthBits(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.IWriteMessage.get_LengthBytes() end
-
+---@return System.Boolean # isCompressed
+---@return System.Int32 # outLength
+function CS.Barotrauma.Networking.IWriteMessage.PrepareForSending(compressPastThreshold) end
 
 ---@class Barotrauma.Networking.WriteOnlyMessage: System.Object, Barotrauma.Networking.IWriteMessage
 ---@field BitPosition System.Int32
@@ -3017,28 +2608,8 @@ function CS.Barotrauma.Networking.IWriteMessage.get_LengthBytes() end
 ---@field private buf System.Byte[]
 ---@field private seekPos System.Int32
 ---@field private lengthBits System.Int32
+---@overload fun(): Barotrauma.Networking.WriteOnlyMessage
 CS.Barotrauma.Networking.WriteOnlyMessage = {}
-
----@return System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.get_BitPosition() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.set_BitPosition(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.get_BytePosition() end
-
----@return System.Byte[]
-function CS.Barotrauma.Networking.WriteOnlyMessage.get_Buffer() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.get_LengthBits() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.set_LengthBits(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.WriteOnlyMessage.get_LengthBytes() end
 
 ---@param val System.Boolean
 function CS.Barotrauma.Networking.WriteOnlyMessage.WriteBoolean(val) end
@@ -3103,18 +2674,15 @@ function CS.Barotrauma.Networking.WriteOnlyMessage.WriteRangedSingle(val, min, m
 ---@param length System.Int32
 function CS.Barotrauma.Networking.WriteOnlyMessage.WriteBytes(val, startPos, length) end
 
+---@nodiscard
 ---@param compressPastThreshold System.Boolean
----@param isCompressed System.Boolean
----@param length System.Int32
 ---@return System.Byte[]
-function CS.Barotrauma.Networking.WriteOnlyMessage.PrepareForSending(compressPastThreshold, isCompressed, length) end
+---@return System.Boolean # isCompressed
+---@return System.Int32 # length
+function CS.Barotrauma.Networking.WriteOnlyMessage.PrepareForSending(compressPastThreshold) end
 
-do
 ---@return Barotrauma.Networking.WriteOnlyMessage
-local __ctor = function() end
-CS.Barotrauma.Networking.WriteOnlyMessage = __ctor
-CS.Barotrauma.Networking.WriteOnlyMessage.__new = __ctor
-end
+function CS.Barotrauma.Networking.WriteOnlyMessage.__new() end
 
 ---@class Barotrauma.Networking.ReadOnlyMessage: System.Object, Barotrauma.Networking.IReadMessage
 ---@field BitPosition System.Int32
@@ -3123,104 +2691,103 @@ end
 ---@field LengthBits System.Int32
 ---@field LengthBytes System.Int32
 ---@field Sender Barotrauma.Networking.NetworkConnection
+---@field DecompressionTime System.TimeSpan
 ---@field private seekPos System.Int32
 ---@field private lengthBits System.Int32
+---@overload fun(inBuf: System.Byte[], isCompressed: System.Boolean, startPos: System.Int32, byteLength: System.Int32, sender: Barotrauma.Networking.NetworkConnection): Barotrauma.Networking.ReadOnlyMessage
 CS.Barotrauma.Networking.ReadOnlyMessage = {}
 
----@return System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.get_BitPosition() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.set_BitPosition(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.get_BytePosition() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.get_LengthBits() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.set_LengthBits(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadOnlyMessage.get_LengthBytes() end
-
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadBoolean() end
 
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadPadBits() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadByte() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.ReadOnlyMessage.PeekByte() end
 
+---@nodiscard
 ---@return System.UInt16
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadUInt16() end
 
+---@nodiscard
 ---@return System.Int16
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadInt16() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadUInt32() end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadInt32() end
 
+---@nodiscard
 ---@return System.UInt64
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadUInt64() end
 
+---@nodiscard
 ---@return System.Int64
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadInt64() end
 
+---@nodiscard
 ---@return System.Single
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadSingle() end
 
+---@nodiscard
 ---@return System.Double
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadDouble() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadVariableUInt32() end
 
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadString() end
 
+---@nodiscard
 ---@return Barotrauma.Identifier
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadIdentifier() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadColorR8G8B8() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadColorR8G8B8A8() end
 
+---@nodiscard
 ---@param min System.Int32
 ---@param max System.Int32
 ---@return System.Int32
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadRangedInteger(min, max) end
 
+---@nodiscard
 ---@param min System.Single
 ---@param max System.Single
 ---@param bitCount System.Int32
 ---@return System.Single
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadRangedSingle(min, max, bitCount) end
 
+---@nodiscard
 ---@param numberOfBytes System.Int32
 ---@return System.Byte[]
 function CS.Barotrauma.Networking.ReadOnlyMessage.ReadBytes(numberOfBytes) end
 
-do
 ---@param inBuf System.Byte[]
 ---@param isCompressed System.Boolean
 ---@param startPos System.Int32
 ---@param byteLength System.Int32
 ---@param sender Barotrauma.Networking.NetworkConnection
 ---@return Barotrauma.Networking.ReadOnlyMessage
-local __ctor = function(inBuf, isCompressed, startPos, byteLength, sender) end
-CS.Barotrauma.Networking.ReadOnlyMessage = __ctor
-CS.Barotrauma.Networking.ReadOnlyMessage.__new = __ctor
-end
+function CS.Barotrauma.Networking.ReadOnlyMessage.__new(inBuf, isCompressed, startPos, byteLength, sender) end
 
 ---@class Barotrauma.Networking.ReadWriteMessage: System.Object, Barotrauma.Networking.IWriteMessage, Barotrauma.Networking.IReadMessage
 ---@field BitPosition System.Int32
@@ -3232,31 +2799,9 @@ end
 ---@field private buf System.Byte[]
 ---@field private seekPos System.Int32
 ---@field private lengthBits System.Int32
+---@overload fun(): Barotrauma.Networking.ReadWriteMessage
+---@overload fun(b: System.Byte[], bitPos: System.Int32, lBits: System.Int32, copyBuf: System.Boolean): Barotrauma.Networking.ReadWriteMessage
 CS.Barotrauma.Networking.ReadWriteMessage = {}
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.get_BitPosition() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.set_BitPosition(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.get_BytePosition() end
-
----@return System.Byte[]
-function CS.Barotrauma.Networking.ReadWriteMessage.get_Buffer() end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.get_LengthBits() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.set_LengthBits(value) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.ReadWriteMessage.get_LengthBytes() end
-
----@return Barotrauma.Networking.NetworkConnection
-function CS.Barotrauma.Networking.ReadWriteMessage.get_Sender() end
 
 ---@param val System.Boolean
 function CS.Barotrauma.Networking.ReadWriteMessage.WriteBoolean(val) end
@@ -3321,235 +2866,119 @@ function CS.Barotrauma.Networking.ReadWriteMessage.WriteRangedSingle(val, min, m
 ---@param length System.Int32
 function CS.Barotrauma.Networking.ReadWriteMessage.WriteBytes(val, startPos, length) end
 
+---@nodiscard
 ---@return System.Boolean
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadBoolean() end
 
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadPadBits() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadByte() end
 
+---@nodiscard
 ---@return System.Byte
 function CS.Barotrauma.Networking.ReadWriteMessage.PeekByte() end
 
+---@nodiscard
 ---@return System.UInt16
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadUInt16() end
 
+---@nodiscard
 ---@return System.Int16
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadInt16() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadUInt32() end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadInt32() end
 
+---@nodiscard
 ---@return System.UInt64
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadUInt64() end
 
+---@nodiscard
 ---@return System.Int64
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadInt64() end
 
+---@nodiscard
 ---@return System.Single
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadSingle() end
 
+---@nodiscard
 ---@return System.Double
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadDouble() end
 
+---@nodiscard
 ---@return System.UInt32
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadVariableUInt32() end
 
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadString() end
 
+---@nodiscard
 ---@return Barotrauma.Identifier
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadIdentifier() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadColorR8G8B8() end
 
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Color
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadColorR8G8B8A8() end
 
+---@nodiscard
 ---@param min System.Int32
 ---@param max System.Int32
 ---@return System.Int32
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadRangedInteger(min, max) end
 
+---@nodiscard
 ---@param min System.Single
 ---@param max System.Single
 ---@param bitCount System.Int32
 ---@return System.Single
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadRangedSingle(min, max, bitCount) end
 
+---@nodiscard
 ---@param numberOfBytes System.Int32
 ---@return System.Byte[]
 function CS.Barotrauma.Networking.ReadWriteMessage.ReadBytes(numberOfBytes) end
 
+---@nodiscard
 ---@param compressPastThreshold System.Boolean
----@param isCompressed System.Boolean
----@param outLength System.Int32
 ---@return System.Byte[]
-function CS.Barotrauma.Networking.ReadWriteMessage.PrepareForSending(compressPastThreshold, isCompressed, outLength) end
+---@return System.Boolean # isCompressed
+---@return System.Int32 # outLength
+function CS.Barotrauma.Networking.ReadWriteMessage.PrepareForSending(compressPastThreshold) end
 
-do
 ---@overload fun(b: System.Byte[], bitPos: System.Int32, lBits: System.Int32, copyBuf: System.Boolean): Barotrauma.Networking.ReadWriteMessage
 ---@return Barotrauma.Networking.ReadWriteMessage
-local __ctor = function() end
-CS.Barotrauma.Networking.ReadWriteMessage = __ctor
-CS.Barotrauma.Networking.ReadWriteMessage.__new = __ctor
-end
+function CS.Barotrauma.Networking.ReadWriteMessage.__new() end
 
----@class Barotrauma.Networking.EosP2PConnection: userdata
----@field Endpoint Barotrauma.Networking.EosP2PEndpoint
----@field TimeoutThresholdNotInGame System.Double
----@field TimeoutThresholdInGame System.Double
----@field AccountInfo Barotrauma.Networking.AccountInfo
----@field Language Barotrauma.LanguageIdentifier
----@field Timeout System.Double
----@field Status Barotrauma.Networking.NetworkConnectionStatus
-CS.Barotrauma.Networking.EosP2PConnection = {}
-
----@overload fun(other: Barotrauma.Networking.NetworkConnection): System.Boolean
----@param other Barotrauma.Networking.NetworkConnection
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PConnection.AddressMatches(other) end
-
----@overload fun(): Barotrauma.Networking.P2PEndpoint
----@return Barotrauma.Networking.EosP2PEndpoint
-function CS.Barotrauma.Networking.EosP2PConnection.get_Endpoint() end
-
----@param deltaTime System.Single
-function CS.Barotrauma.Networking.EosP2PConnection.Decay(deltaTime) end
-
-function CS.Barotrauma.Networking.EosP2PConnection.Heartbeat() end
-
----@return System.Double
-function CS.Barotrauma.Networking.EosP2PConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.EosP2PConnection.get_TimeoutThresholdInGame() end
-
----@param endPoint Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PConnection.EndpointMatches(endPoint) end
-
----@param newInfo Barotrauma.Networking.AccountInfo
-function CS.Barotrauma.Networking.EosP2PConnection.SetAccountInfo(newInfo) end
-
----@overload fun(): System.String
----@return System.String
-function CS.Barotrauma.Networking.EosP2PConnection.ToString() end
-
----@return System.Type
-function CS.Barotrauma.Networking.EosP2PConnection.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.EosP2PConnection.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.EosP2PConnection.Finalize() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PConnection.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PConnection.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.EosP2PConnection.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.EosP2PConnection.GetHashCode() end
-
-do
----@param endpoint Barotrauma.Networking.EosP2PEndpoint
----@return Barotrauma.Networking.EosP2PConnection
-local __ctor = function(endpoint) end
-CS.Barotrauma.Networking.EosP2PConnection = __ctor
-CS.Barotrauma.Networking.EosP2PConnection.__new = __ctor
-end
-
----@class Barotrauma.Networking.LidgrenConnection: userdata
----@field Endpoint Barotrauma.Networking.LidgrenEndpoint
----@field TimeoutThresholdNotInGame System.Double
----@field TimeoutThresholdInGame System.Double
----@field AccountInfo Barotrauma.Networking.AccountInfo
----@field Language Barotrauma.LanguageIdentifier
+---@class Barotrauma.Networking.LidgrenConnection: Barotrauma.Networking.NetworkConnection<Barotrauma.Networking.LidgrenEndpoint>
 ---@field NetConnection Lidgren.Network.NetConnection
----@field Status Barotrauma.Networking.NetworkConnectionStatus
+---@overload fun(netConnection: Lidgren.Network.NetConnection): Barotrauma.Networking.LidgrenConnection
 CS.Barotrauma.Networking.LidgrenConnection = {}
 
----@overload fun(other: Barotrauma.Networking.NetworkConnection): System.Boolean
+---@nodiscard
 ---@param other Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.LidgrenConnection.AddressMatches(other) end
 
----@return Barotrauma.Networking.LidgrenEndpoint
-function CS.Barotrauma.Networking.LidgrenConnection.get_Endpoint() end
-
----@return System.Double
-function CS.Barotrauma.Networking.LidgrenConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.LidgrenConnection.get_TimeoutThresholdInGame() end
-
----@param endPoint Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenConnection.EndpointMatches(endPoint) end
-
----@param newInfo Barotrauma.Networking.AccountInfo
-function CS.Barotrauma.Networking.LidgrenConnection.SetAccountInfo(newInfo) end
-
----@overload fun(): System.String
----@return System.String
-function CS.Barotrauma.Networking.LidgrenConnection.ToString() end
-
----@return System.Type
-function CS.Barotrauma.Networking.LidgrenConnection.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.LidgrenConnection.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.LidgrenConnection.Finalize() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenConnection.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenConnection.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.LidgrenConnection.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.LidgrenConnection.GetHashCode() end
-
-do
 ---@param netConnection Lidgren.Network.NetConnection
 ---@return Barotrauma.Networking.LidgrenConnection
-local __ctor = function(netConnection) end
-CS.Barotrauma.Networking.LidgrenConnection = __ctor
-CS.Barotrauma.Networking.LidgrenConnection.__new = __ctor
-end
+function CS.Barotrauma.Networking.LidgrenConnection.__new(netConnection) end
 
 ---@enum Barotrauma.Networking.NetworkConnectionStatus
 CS.Barotrauma.Networking.NetworkConnectionStatus = {
     Connected = 1,
-    Disconnected = 2
+    Disconnected = 2,
 }
 
 ---@class Barotrauma.Networking.NetworkConnection: System.Object
@@ -3561,16 +2990,12 @@ CS.Barotrauma.Networking.NetworkConnectionStatus = {
 ---@field Status Barotrauma.Networking.NetworkConnectionStatus
 CS.Barotrauma.Networking.NetworkConnection = {}
 
----@return System.Double
-function CS.Barotrauma.Networking.NetworkConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.NetworkConnection.get_TimeoutThresholdInGame() end
-
+---@nodiscard
 ---@param endPoint Barotrauma.Networking.Endpoint
 ---@return System.Boolean
 function CS.Barotrauma.Networking.NetworkConnection.EndpointMatches(endPoint) end
 
+---@nodiscard
 ---@param other Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.NetworkConnection.AddressMatches(other) end
@@ -3578,26 +3003,12 @@ function CS.Barotrauma.Networking.NetworkConnection.AddressMatches(other) end
 ---@param newInfo Barotrauma.Networking.AccountInfo
 function CS.Barotrauma.Networking.NetworkConnection.SetAccountInfo(newInfo) end
 
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.NetworkConnection.ToString() end
 
-do
----@protected
----@param endpoint Barotrauma.Networking.Endpoint
----@return Barotrauma.Networking.NetworkConnection
-local __ctor = function(endpoint) end
-CS.Barotrauma.Networking.NetworkConnection = __ctor
-CS.Barotrauma.Networking.NetworkConnection.__new = __ctor
-end
-
----@class Barotrauma.Networking.P2PConnection: userdata
----@field Endpoint Barotrauma.Networking.P2PEndpoint
----@field TimeoutThresholdNotInGame System.Double
----@field TimeoutThresholdInGame System.Double
----@field AccountInfo Barotrauma.Networking.AccountInfo
----@field Language Barotrauma.LanguageIdentifier
+---@class Barotrauma.Networking.P2PConnection: Barotrauma.Networking.NetworkConnection<Barotrauma.Networking.P2PEndpoint>
 ---@field Timeout System.Double
----@field Status Barotrauma.Networking.NetworkConnectionStatus
 CS.Barotrauma.Networking.P2PConnection = {}
 
 ---@param deltaTime System.Single
@@ -3605,278 +3016,153 @@ function CS.Barotrauma.Networking.P2PConnection.Decay(deltaTime) end
 
 function CS.Barotrauma.Networking.P2PConnection.Heartbeat() end
 
----@return Barotrauma.Networking.P2PEndpoint
-function CS.Barotrauma.Networking.P2PConnection.get_Endpoint() end
-
----@return System.Double
-function CS.Barotrauma.Networking.P2PConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.P2PConnection.get_TimeoutThresholdInGame() end
-
----@param endPoint Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PConnection.EndpointMatches(endPoint) end
-
----@param other Barotrauma.Networking.NetworkConnection
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PConnection.AddressMatches(other) end
-
----@param newInfo Barotrauma.Networking.AccountInfo
-function CS.Barotrauma.Networking.P2PConnection.SetAccountInfo(newInfo) end
-
----@overload fun(): System.String
----@return System.String
-function CS.Barotrauma.Networking.P2PConnection.ToString() end
-
----@return System.Type
-function CS.Barotrauma.Networking.P2PConnection.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.P2PConnection.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.P2PConnection.Finalize() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PConnection.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PConnection.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.P2PConnection.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.P2PConnection.GetHashCode() end
-
-do
----@protected
----@param endpoint Barotrauma.Networking.P2PEndpoint
----@return Barotrauma.Networking.P2PConnection
-local __ctor = function(endpoint) end
-CS.Barotrauma.Networking.P2PConnection = __ctor
-CS.Barotrauma.Networking.P2PConnection.__new = __ctor
-end
-
 ---@class Barotrauma.Networking.PipeEndpoint: Barotrauma.Networking.Endpoint
 ---@field StringRepresentation System.String
 ---@field ServerTypeString Barotrauma.LocalizedString
+---@overload fun(): Barotrauma.Networking.PipeEndpoint
 CS.Barotrauma.Networking.PipeEndpoint = {}
 
----@return System.String
-function CS.Barotrauma.Networking.PipeEndpoint.get_StringRepresentation() end
-
----@return Barotrauma.LocalizedString
-function CS.Barotrauma.Networking.PipeEndpoint.get_ServerTypeString() end
-
+---@nodiscard
 ---@param obj System.Object
 ---@return System.Boolean
 function CS.Barotrauma.Networking.PipeEndpoint.Equals(obj) end
 
+---@nodiscard
 ---@return System.Int32
 function CS.Barotrauma.Networking.PipeEndpoint.GetHashCode() end
 
----@param a Barotrauma.Networking.PipeEndpoint
----@param b Barotrauma.Networking.PipeEndpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeEndpoint.op_Equality(a, b) end
-
----@param a Barotrauma.Networking.PipeEndpoint
----@param b Barotrauma.Networking.PipeEndpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeEndpoint.op_Inequality(a, b) end
-
-do
 ---@return Barotrauma.Networking.PipeEndpoint
-local __ctor = function() end
-CS.Barotrauma.Networking.PipeEndpoint = __ctor
-CS.Barotrauma.Networking.PipeEndpoint.__new = __ctor
-end
+function CS.Barotrauma.Networking.PipeEndpoint.__new() end
 
----@class Barotrauma.Networking.PipeConnection: userdata
----@field Endpoint Barotrauma.Networking.PipeEndpoint
----@field TimeoutThresholdNotInGame System.Double
----@field TimeoutThresholdInGame System.Double
----@field AccountInfo Barotrauma.Networking.AccountInfo
----@field Language Barotrauma.LanguageIdentifier
----@field Status Barotrauma.Networking.NetworkConnectionStatus
+---@class Barotrauma.Networking.PipeConnection: Barotrauma.Networking.NetworkConnection<Barotrauma.Networking.PipeEndpoint>
+---@overload fun(accountId: Barotrauma.Option<Barotrauma.Networking.AccountId>): Barotrauma.Networking.PipeConnection
 CS.Barotrauma.Networking.PipeConnection = {}
 
----@overload fun(other: Barotrauma.Networking.NetworkConnection): System.Boolean
+---@nodiscard
 ---@param other Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.PipeConnection.AddressMatches(other) end
 
----@return Barotrauma.Networking.PipeEndpoint
-function CS.Barotrauma.Networking.PipeConnection.get_Endpoint() end
-
----@return System.Double
-function CS.Barotrauma.Networking.PipeConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.PipeConnection.get_TimeoutThresholdInGame() end
-
----@param endPoint Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeConnection.EndpointMatches(endPoint) end
-
----@param newInfo Barotrauma.Networking.AccountInfo
-function CS.Barotrauma.Networking.PipeConnection.SetAccountInfo(newInfo) end
-
----@overload fun(): System.String
----@return System.String
-function CS.Barotrauma.Networking.PipeConnection.ToString() end
-
----@return System.Type
-function CS.Barotrauma.Networking.PipeConnection.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.PipeConnection.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.PipeConnection.Finalize() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeConnection.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeConnection.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.PipeConnection.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.PipeConnection.GetHashCode() end
-
-do
----@param accountId userdata
+---@param accountId Barotrauma.Option<Barotrauma.Networking.AccountId>
 ---@return Barotrauma.Networking.PipeConnection
-local __ctor = function(accountId) end
-CS.Barotrauma.Networking.PipeConnection = __ctor
-CS.Barotrauma.Networking.PipeConnection.__new = __ctor
-end
+function CS.Barotrauma.Networking.PipeConnection.__new(accountId) end
 
----@class Barotrauma.Networking.SteamP2PConnection: userdata
----@field Endpoint Barotrauma.Networking.SteamP2PEndpoint
----@field TimeoutThresholdNotInGame System.Double
----@field TimeoutThresholdInGame System.Double
----@field AccountInfo Barotrauma.Networking.AccountInfo
----@field Language Barotrauma.LanguageIdentifier
----@field Timeout System.Double
----@field Status Barotrauma.Networking.NetworkConnectionStatus
+---@class Barotrauma.Networking.SteamP2PConnection: Barotrauma.Networking.P2PConnection<Barotrauma.Networking.SteamP2PEndpoint>
+---@overload fun(steamId: Barotrauma.Networking.SteamId): Barotrauma.Networking.SteamP2PConnection
+---@overload fun(endpoint: Barotrauma.Networking.SteamP2PEndpoint): Barotrauma.Networking.SteamP2PConnection
 CS.Barotrauma.Networking.SteamP2PConnection = {}
 
----@overload fun(other: Barotrauma.Networking.NetworkConnection): System.Boolean
+---@nodiscard
 ---@param other Barotrauma.Networking.NetworkConnection
 ---@return System.Boolean
 function CS.Barotrauma.Networking.SteamP2PConnection.AddressMatches(other) end
 
----@overload fun(): Barotrauma.Networking.P2PEndpoint
----@return Barotrauma.Networking.SteamP2PEndpoint
-function CS.Barotrauma.Networking.SteamP2PConnection.get_Endpoint() end
-
----@param deltaTime System.Single
-function CS.Barotrauma.Networking.SteamP2PConnection.Decay(deltaTime) end
-
-function CS.Barotrauma.Networking.SteamP2PConnection.Heartbeat() end
-
----@return System.Double
-function CS.Barotrauma.Networking.SteamP2PConnection.get_TimeoutThresholdNotInGame() end
-
----@return System.Double
-function CS.Barotrauma.Networking.SteamP2PConnection.get_TimeoutThresholdInGame() end
-
----@param endPoint Barotrauma.Networking.Endpoint
----@return System.Boolean
-function CS.Barotrauma.Networking.SteamP2PConnection.EndpointMatches(endPoint) end
-
----@param newInfo Barotrauma.Networking.AccountInfo
-function CS.Barotrauma.Networking.SteamP2PConnection.SetAccountInfo(newInfo) end
-
----@overload fun(): System.String
----@return System.String
-function CS.Barotrauma.Networking.SteamP2PConnection.ToString() end
-
----@return System.Type
-function CS.Barotrauma.Networking.SteamP2PConnection.GetType() end
-
----@protected
----@return System.Object
-function CS.Barotrauma.Networking.SteamP2PConnection.MemberwiseClone() end
-
----@protected
-function CS.Barotrauma.Networking.SteamP2PConnection.Finalize() end
-
----@param obj System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.SteamP2PConnection.Equals(obj) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.SteamP2PConnection.Equals(objA, objB) end
-
----@param objA System.Object
----@param objB System.Object
----@return System.Boolean
-function CS.Barotrauma.Networking.SteamP2PConnection.ReferenceEquals(objA, objB) end
-
----@return System.Int32
-function CS.Barotrauma.Networking.SteamP2PConnection.GetHashCode() end
-
-do
 ---@overload fun(endpoint: Barotrauma.Networking.SteamP2PEndpoint): Barotrauma.Networking.SteamP2PConnection
 ---@param steamId Barotrauma.Networking.SteamId
 ---@return Barotrauma.Networking.SteamP2PConnection
-local __ctor = function(steamId) end
-CS.Barotrauma.Networking.SteamP2PConnection = __ctor
-CS.Barotrauma.Networking.SteamP2PConnection.__new = __ctor
-end
+function CS.Barotrauma.Networking.SteamP2PConnection.__new(steamId) end
+
+---@class Barotrauma.Networking.PeerPacketHeaders: System.ValueType, Barotrauma.INetSerializableStruct
+---@field DeliveryMethod Barotrauma.Networking.DeliveryMethod
+---@field PacketHeader Barotrauma.Networking.PacketHeader
+---@field Initialization Barotrauma.Networking.ConnectionInitialization | nil
+CS.Barotrauma.Networking.PeerPacketHeaders = {}
+
+---@return nil
+---@return Barotrauma.Networking.DeliveryMethod # deliveryMethod
+---@return Barotrauma.Networking.PacketHeader # packetHeader
+---@return Barotrauma.Networking.ConnectionInitialization | nil # initialization
+function CS.Barotrauma.Networking.PeerPacketHeaders.Deconstruct() end
 
 ---@class Barotrauma.Networking.ClientAuthTicketAndVersionPacket: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field Name System.String
----@field OwnerKey userdata
----@field AccountId userdata
----@field AuthTicket userdata
+---@field OwnerKey Barotrauma.Option<System.Int32>
+---@field AccountId Barotrauma.Option<Barotrauma.Networking.AccountId>
+---@field AuthTicket Barotrauma.Option<Barotrauma.Networking.AuthenticationTicket>
 ---@field GameVersion System.String
 ---@field Language Barotrauma.Identifier
 CS.Barotrauma.Networking.ClientAuthTicketAndVersionPacket = {}
-
 
 ---@class Barotrauma.Networking.PeerPacketMessage: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field Length System.Int32
 ---@field Buffer System.Byte[]
 CS.Barotrauma.Networking.PeerPacketMessage = {}
 
----@return System.Int32
-function CS.Barotrauma.Networking.PeerPacketMessage.get_Length() end
-
+---@nodiscard
 ---@return Barotrauma.Networking.IReadMessage
 function CS.Barotrauma.Networking.PeerPacketMessage.GetReadMessageUncompressed() end
 
+---@nodiscard
 ---@param isCompressed System.Boolean
 ---@param conn Barotrauma.Networking.NetworkConnection
 ---@return Barotrauma.Networking.IReadMessage
 function CS.Barotrauma.Networking.PeerPacketMessage.GetReadMessage(isCompressed, conn) end
 
-
 ---@class Barotrauma.Networking.ClientPeerPasswordPacket: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field Password System.Byte[]
 CS.Barotrauma.Networking.ClientPeerPasswordPacket = {}
 
+---@class Barotrauma.Networking.PeerDisconnectPacket: System.ValueType, Barotrauma.INetSerializableStruct
+---@field private MsgWithReason Barotrauma.LocalizedString
+---@field private ServerMessage Barotrauma.LocalizedString
+---@field PopupMessage Barotrauma.LocalizedString
+---@field ReconnectMessage Barotrauma.LocalizedString
+---@field ConnectionChangeType Barotrauma.Networking.PlayerConnectionChangeType
+---@field ShouldAttemptReconnect System.Boolean
+---@field IsEventSyncError System.Boolean
+---@field ShouldCreateAnalyticsEvent System.Boolean
+---@field DisconnectReason Barotrauma.Networking.DisconnectReason
+---@field AdditionalInformation System.String
+CS.Barotrauma.Networking.PeerDisconnectPacket = {}
+
+---@nodiscard
+---@param name System.String
+---@return Barotrauma.LocalizedString
+function CS.Barotrauma.Networking.PeerDisconnectPacket.ChatMessage(name) end
+
+---@nodiscard
+---@return System.String
+function CS.Barotrauma.Networking.PeerDisconnectPacket.ToLidgrenStringRepresentation() end
+
+---@nodiscard
+---@param str System.String
+---@return Barotrauma.Option<Barotrauma.Networking.PeerDisconnectPacket>
+function CS.Barotrauma.Networking.PeerDisconnectPacket.FromLidgrenStringRepresentation(str) end
+
+---@nodiscard
+---@param customMessage System.String
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.Custom(customMessage) end
+
+---@nodiscard
+---@param disconnectReason Barotrauma.Networking.DisconnectReason
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.WithReason(disconnectReason) end
+
+---@nodiscard
+---@param msg System.String
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.Kicked(msg) end
+
+---@nodiscard
+---@param msg System.String
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.Banned(msg) end
+
+---@nodiscard
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.InvalidVersion() end
+
+---@nodiscard
+---@param error Steamworks.P2PSessionError
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.SteamP2PError(error) end
+
+---@nodiscard
+---@overload fun(error: Steamworks.AuthResponse): Barotrauma.Networking.PeerDisconnectPacket
+---@param error Steamworks.BeginAuthResult
+---@return Barotrauma.Networking.PeerDisconnectPacket
+function CS.Barotrauma.Networking.PeerDisconnectPacket.SteamAuthError(error) end
 
 ---@class Barotrauma.Networking.ServerContentPackage: System.Object, Barotrauma.INetSerializableStruct
 ---@field Hash Barotrauma.Md5Hash
@@ -3885,96 +3171,99 @@ CS.Barotrauma.Networking.ClientPeerPasswordPacket = {}
 ---@field CorePackage Barotrauma.CorePackage
 ---@field ContentPackage Barotrauma.ContentPackage
 ---@field Name System.String
+---@field Version System.String
 ---@field HashBytes System.Byte[]
 ---@field UgcId System.String
 ---@field InstallTimeDiffInSeconds System.UInt32
 ---@field IsMandatory System.Boolean
+---@field CanBeDownloaded System.Boolean
+---@field SteamAppId System.String
 ---@field IsVanilla System.Boolean
 ---@field private cachedHash Barotrauma.Md5Hash
----@field private cachedDateTime System.DateTime|nil
+---@field private cachedDateTime System.DateTime | nil
+---@overload fun(): Barotrauma.Networking.ServerContentPackage
+---@overload fun(contentPackage: Barotrauma.ContentPackage, referenceTime: Barotrauma.SerializableDateTime): Barotrauma.Networking.ServerContentPackage
 CS.Barotrauma.Networking.ServerContentPackage = {}
 
----@return Barotrauma.Md5Hash
-function CS.Barotrauma.Networking.ServerContentPackage.get_Hash() end
-
----@param value Barotrauma.Md5Hash
-function CS.Barotrauma.Networking.ServerContentPackage.set_Hash(value) end
-
----@return System.DateTime
-function CS.Barotrauma.Networking.ServerContentPackage.get_InstallTime() end
-
----@return Barotrauma.RegularPackage
-function CS.Barotrauma.Networking.ServerContentPackage.get_RegularPackage() end
-
----@return Barotrauma.CorePackage
-function CS.Barotrauma.Networking.ServerContentPackage.get_CorePackage() end
-
----@return Barotrauma.ContentPackage
-function CS.Barotrauma.Networking.ServerContentPackage.get_ContentPackage() end
-
+---@nodiscard
 ---@return System.String
 function CS.Barotrauma.Networking.ServerContentPackage.GetPackageStr() end
 
-do
 ---@overload fun(contentPackage: Barotrauma.ContentPackage, referenceTime: Barotrauma.SerializableDateTime): Barotrauma.Networking.ServerContentPackage
 ---@return Barotrauma.Networking.ServerContentPackage
-local __ctor = function() end
-CS.Barotrauma.Networking.ServerContentPackage = __ctor
-CS.Barotrauma.Networking.ServerContentPackage.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerContentPackage.__new() end
 
 ---@class Barotrauma.Networking.ServerLog: System.Object
 ---@field LinesPerFile System.Int32
----@field private messageColor userdata | { [Barotrauma.Networking.ServerLog.MessageType]: Microsoft.Xna.Framework.Color } | (fun(): userdata)
----@field private messageTypeName userdata | { [Barotrauma.Networking.ServerLog.MessageType]: System.String } | (fun(): userdata)
+---@field private messageColor System.Collections.Generic.Dictionary<Barotrauma.Networking.ServerLog.MessageType, Microsoft.Xna.Framework.Color>
+---@field private messageTypeName System.Collections.Generic.Dictionary<Barotrauma.Networking.ServerLog.MessageType, System.String>
 ---@field private linesPerFile System.Int32
----@field private lines userdata | (fun(): Barotrauma.Networking.ServerLog.LogMessage)
----@field private unsavedLines userdata | (fun(): Barotrauma.Networking.ServerLog.LogMessage)
+---@field private lines System.Collections.Generic.Queue<Barotrauma.Networking.ServerLog.LogMessage>
+---@field private unsavedLines System.Collections.Generic.Queue<Barotrauma.Networking.ServerLog.LogMessage>
 ---@field ServerName System.String
 ---@field SavePath System.String
+---@overload fun(serverName: System.String): Barotrauma.Networking.ServerLog
 CS.Barotrauma.Networking.ServerLog = {}
-
----@return System.Int32
-function CS.Barotrauma.Networking.ServerLog.get_LinesPerFile() end
-
----@param value System.Int32
-function CS.Barotrauma.Networking.ServerLog.set_LinesPerFile(value) end
 
 ---@param line System.String
 ---@param messageType Barotrauma.Networking.ServerLog.MessageType
----@param logToConsole? System.Boolean
-function CS.Barotrauma.Networking.ServerLog.WriteLine(line, messageType, logToConsole) end
+function CS.Barotrauma.Networking.ServerLog.WriteLine(line, messageType) end
 
 function CS.Barotrauma.Networking.ServerLog.Save() end
 
-do
 ---@param serverName System.String
 ---@return Barotrauma.Networking.ServerLog
-local __ctor = function(serverName) end
-CS.Barotrauma.Networking.ServerLog = __ctor
-CS.Barotrauma.Networking.ServerLog.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerLog.__new(serverName) end
+
+---@enum Barotrauma.Networking.SelectionMode
+CS.Barotrauma.Networking.SelectionMode = {
+    Manual = 0,
+    Random = 1,
+    Vote = 2,
+}
+
+---@enum Barotrauma.Networking.BotSpawnMode
+CS.Barotrauma.Networking.BotSpawnMode = {
+    Normal = 0,
+    Fill = 1,
+}
+
+---@enum Barotrauma.Networking.PlayStyle
+CS.Barotrauma.Networking.PlayStyle = {
+    Serious = 0,
+    Casual = 1,
+    Roleplay = 2,
+    Rampage = 3,
+    SomethingDifferent = 4,
+}
+
+---@enum Barotrauma.Networking.RespawnMode
+CS.Barotrauma.Networking.RespawnMode = {
+    None = 0,
+    MidRound = 1,
+    BetweenRounds = 2,
+    Permadeath = 3,
+}
+
+---@enum Barotrauma.Networking.LootedMoneyDestination
+CS.Barotrauma.Networking.LootedMoneyDestination = {
+    Bank = 0,
+    Wallet = 1,
+}
 
 ---@class Barotrauma.Networking.VoipConfig: System.Object
----@field SEND_INTERVAL System.TimeSpan
 ---@field MAX_COMPRESSED_SIZE System.Int32
+---@field SEND_INTERVAL System.TimeSpan
 ---@field FREQUENCY System.Int32
 ---@field BITRATE System.Int32
 ---@field BUFFER_SIZE System.Int32
 CS.Barotrauma.Networking.VoipConfig = {}
 
+---@nodiscard
 ---@return Concentus.Structs.OpusDecoder
 function CS.Barotrauma.Networking.VoipConfig.CreateDecoder() end
 
-do
----@private
----@return Barotrauma.Networking.VoipConfig
-local __ctor = function() end
-CS.Barotrauma.Networking.VoipConfig = __ctor
-CS.Barotrauma.Networking.VoipConfig.__new = __ctor
-end
-
----@class Barotrauma.Networking.VoipQueue: System.Object, System.IDisposable
+---@class Barotrauma.Networking.VoipQueue: System.Object
 ---@field EnqueuedTotalLength System.Int32
 ---@field BufferToQueue System.Byte[]
 ---@field QueueID System.Byte
@@ -3988,22 +3277,22 @@ end
 ---@field protected newestBufferInd System.Int32
 ---@field protected firstRead System.Boolean
 ---@field BUFFER_COUNT System.Int32
+---@overload fun(id: System.Byte, canSend: System.Boolean, canReceive: System.Boolean): Barotrauma.Networking.VoipQueue
 CS.Barotrauma.Networking.VoipQueue = {}
-
----@return System.Int32
-function CS.Barotrauma.Networking.VoipQueue.get_EnqueuedTotalLength() end
 
 ---@param length System.Int32
 function CS.Barotrauma.Networking.VoipQueue.EnqueueBuffer(length) end
 
 ---@param id System.Int32
----@param outSize System.Int32
----@param outBuf System.Byte[]
-function CS.Barotrauma.Networking.VoipQueue.RetrieveBuffer(id, outSize, outBuf) end
+---@return nil
+---@return System.Int32 # outSize
+---@return System.Byte[] # outBuf
+function CS.Barotrauma.Networking.VoipQueue.RetrieveBuffer(id) end
 
 ---@param msg Barotrauma.Networking.IWriteMessage
 function CS.Barotrauma.Networking.VoipQueue.Write(msg) end
 
+---@nodiscard
 ---@param msg Barotrauma.Networking.IReadMessage
 ---@param discardData? System.Boolean
 ---@return System.Boolean
@@ -4011,49 +3300,210 @@ function CS.Barotrauma.Networking.VoipQueue.Read(msg, discardData) end
 
 function CS.Barotrauma.Networking.VoipQueue.Dispose() end
 
-do
 ---@param id System.Byte
 ---@param canSend System.Boolean
 ---@param canReceive System.Boolean
 ---@return Barotrauma.Networking.VoipQueue
-local __ctor = function(id, canSend, canReceive) end
-CS.Barotrauma.Networking.VoipQueue = __ctor
-CS.Barotrauma.Networking.VoipQueue.__new = __ctor
-end
+function CS.Barotrauma.Networking.VoipQueue.__new(id, canSend, canReceive) end
+
+---@class Barotrauma.Networking.Segment<T>: System.ValueType, Barotrauma.INetSerializableStruct
+---@field Identifier T
+---@field Pointer System.Int32
+---@overload fun(generic0: userdata, Identifier: T, Pointer: System.Int32): Barotrauma.Networking.Segment<T>
+CS.Barotrauma.Networking.Segment = {}
+
+---@generic T : System.ValueType
+---@param generic0 userdata
+---@param Identifier T
+---@param Pointer System.Int32
+---@return Barotrauma.Networking.Segment<T>
+function CS.Barotrauma.Networking.Segment.__new(generic0, Identifier, Pointer) end
+
+---@deprecated
+---@class Barotrauma.Networking.SegmentTableWriter<T>: System.ValueType
+---@field private message Barotrauma.Networking.IWriteMessage
+---@field private segments System.Collections.Generic.List<Barotrauma.Networking.Segment<T>>
+---@field PointerLocation System.Int32
+CS.Barotrauma.Networking.SegmentTableWriter = {}
+
+---@nodiscard
+---@generic T : System.ValueType
+---@param generic0 userdata
+---@param msg Barotrauma.Networking.IWriteMessage
+---@return Barotrauma.Networking.SegmentTableWriter<T>
+function CS.Barotrauma.Networking.SegmentTableWriter.StartWriting(generic0, msg) end
+
+---@private
+---@generic T : System.ValueType
+function CS.Barotrauma.Networking.SegmentTableWriter.ThrowOnInvalidState() end
+
+---@generic T : System.ValueType
+---@param value T
+function CS.Barotrauma.Networking.SegmentTableWriter.StartNewSegment(value) end
+
+---@generic T : System.ValueType
+function CS.Barotrauma.Networking.SegmentTableWriter.Dispose() end
+
+---@class Barotrauma.Networking.FileSender.FileTransferOut: System.Object
+---@field FileName System.String
+---@field FilePath System.String
+---@field FileType Barotrauma.Networking.FileTransferType
+---@field Progress System.Single
+---@field WaitTimer System.Single
+---@field PacketsPerUpdate System.Single
+---@field Data System.Byte[]
+---@field SentOffset System.Int32
+---@field Connection Barotrauma.Networking.NetworkConnection
+---@field StartingTime System.DateTime
+---@field Status Barotrauma.Networking.FileTransferStatus
+---@field private waitTimer System.Single
+---@field Acknowledged System.Boolean
+---@field KnownReceivedOffset System.Int32
+---@field ID System.Int32
+---@field MaxPacketsPerUpdate System.Int32
+---@overload fun(recipient: Barotrauma.Networking.NetworkConnection, fileType: Barotrauma.Networking.FileTransferType, filePath: System.String): Barotrauma.Networking.FileSender.FileTransferOut
+CS.Barotrauma.Networking.FileSender.FileTransferOut = {}
+
+---@param recipient Barotrauma.Networking.NetworkConnection
+---@param fileType Barotrauma.Networking.FileTransferType
+---@param filePath System.String
+---@return Barotrauma.Networking.FileSender.FileTransferOut
+function CS.Barotrauma.Networking.FileSender.FileTransferOut.__new(recipient, fileType, filePath) end
+
+---@enum Barotrauma.Networking.GameServer.TryStartGameResult
+CS.Barotrauma.Networking.GameServer.TryStartGameResult = {
+    Success = 0,
+    GameAlreadyStarted = 1,
+    PerksExceedAllowance = 2,
+    SubmarineNotFound = 3,
+    GameModeNotSelected = 4,
+    CannotStartMultiplayerCampaign = 5,
+}
 
 ---@class Barotrauma.Networking.ServerEntityEventManager.BufferedEvent: System.Object
 ---@field Sender Barotrauma.Networking.Client
+---@field PluginContentPackageHash System.UInt32
 ---@field CharacterStateID System.UInt16
 ---@field Data Barotrauma.Networking.ReadWriteMessage
 ---@field Character Barotrauma.Character
 ---@field TargetEntity Barotrauma.Networking.IClientSerializable
 ---@field IsProcessed System.Boolean
 ---@field RequireCharacter System.Boolean
+---@overload fun(pluginContentPackageHash: System.UInt32, sender: Barotrauma.Networking.Client, senderCharacter: Barotrauma.Character, characterStateID: System.UInt16, targetEntity: Barotrauma.Networking.IClientSerializable, data: Barotrauma.Networking.ReadWriteMessage): Barotrauma.Networking.ServerEntityEventManager.BufferedEvent
 CS.Barotrauma.Networking.ServerEntityEventManager.BufferedEvent = {}
 
-do
+---@param pluginContentPackageHash System.UInt32
 ---@param sender Barotrauma.Networking.Client
 ---@param senderCharacter Barotrauma.Character
 ---@param characterStateID System.UInt16
 ---@param targetEntity Barotrauma.Networking.IClientSerializable
 ---@param data Barotrauma.Networking.ReadWriteMessage
 ---@return Barotrauma.Networking.ServerEntityEventManager.BufferedEvent
-local __ctor = function(sender, senderCharacter, characterStateID, targetEntity, data) end
-CS.Barotrauma.Networking.ServerEntityEventManager.BufferedEvent = __ctor
-CS.Barotrauma.Networking.ServerEntityEventManager.BufferedEvent.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerEntityEventManager.BufferedEvent.__new(pluginContentPackageHash, sender, senderCharacter, characterStateID, targetEntity, data) end
+
+---@class Barotrauma.Networking.OrderChatMessage.OrderMessageInfo: System.ValueType
+---@field OrderIdentifier Barotrauma.Identifier
+---@field OrderPrefab Barotrauma.OrderPrefab
+---@field OrderOption Barotrauma.Identifier
+---@field OrderOptionIndex System.Int32 | nil
+---@field TargetCharacter Barotrauma.Character
+---@field TargetType Barotrauma.Order.OrderTargetType
+---@field TargetEntity Barotrauma.Entity
+---@field TargetPosition Barotrauma.OrderTarget
+---@field WallSectionIndex System.Int32 | nil
+---@field Priority System.Int32
+---@field IsNewOrder System.Boolean
+---@overload fun(orderIdentifier: Barotrauma.Identifier, orderOption: Barotrauma.Identifier, orderOptionIndex: System.Int32 | nil, targetCharacter: Barotrauma.Character, targetType: Barotrauma.Order.OrderTargetType, targetEntity: Barotrauma.Entity, targetPosition: Barotrauma.OrderTarget, wallSectionIndex: System.Int32 | nil, orderPriority: System.Int32, isNewOrder: System.Boolean): Barotrauma.Networking.OrderChatMessage.OrderMessageInfo
+CS.Barotrauma.Networking.OrderChatMessage.OrderMessageInfo = {}
+
+---@param orderIdentifier Barotrauma.Identifier
+---@param orderOption Barotrauma.Identifier
+---@param orderOptionIndex System.Int32 | nil
+---@param targetCharacter Barotrauma.Character
+---@param targetType Barotrauma.Order.OrderTargetType
+---@param targetEntity Barotrauma.Entity
+---@param targetPosition Barotrauma.OrderTarget
+---@param wallSectionIndex System.Int32 | nil
+---@param orderPriority System.Int32
+---@param isNewOrder System.Boolean
+---@return Barotrauma.Networking.OrderChatMessage.OrderMessageInfo
+function CS.Barotrauma.Networking.OrderChatMessage.OrderMessageInfo.__new(orderIdentifier, orderOption, orderOptionIndex, targetCharacter, targetType, targetEntity, targetPosition, wallSectionIndex, orderPriority, isNewOrder) end
+
+---@class Barotrauma.Networking.ServerPeer.PendingClient<TConnection>: System.Object
+---@field AccountInfo Barotrauma.Networking.AccountInfo
+---@field Name System.String
+---@field OwnerKey Barotrauma.Option<System.Int32>
+---@field Connection TConnection
+---@field InitializationStep Barotrauma.Networking.ConnectionInitialization
+---@field UpdateTime System.Double
+---@field TimeOut System.Double
+---@field PasswordRetries System.Int32
+---@field PasswordSalt System.Int32 | nil
+---@field AuthSessionStarted System.Boolean
+---@overload fun(generic0: userdata, conn: TConnection): Barotrauma.Networking.ServerPeer.PendingClient<TConnection>
+CS.Barotrauma.Networking.ServerPeer.PendingClient = {}
+
+---@generic TConnection : Barotrauma.Networking.NetworkConnection
+function CS.Barotrauma.Networking.ServerPeer.PendingClient.Heartbeat() end
+
+---@generic TConnection : Barotrauma.Networking.NetworkConnection
+---@param generic0 userdata
+---@param conn TConnection
+---@return Barotrauma.Networking.ServerPeer.PendingClient<TConnection>
+function CS.Barotrauma.Networking.ServerPeer.PendingClient.__new(generic0, conn) end
+
+---@class Barotrauma.Networking.ServerPeer.ClientConnectionData<TConnection>: System.Object
+---@field Connection TConnection
+---@field Fragmenter Barotrauma.Networking.MessageFragmenter
+---@field Defragmenter Barotrauma.Networking.MessageDefragmenter
+---@overload fun(generic0: userdata, connection: TConnection): Barotrauma.Networking.ServerPeer.ClientConnectionData<TConnection>
+CS.Barotrauma.Networking.ServerPeer.ClientConnectionData = {}
+
+---@nodiscard
+---@generic TConnection : Barotrauma.Networking.NetworkConnection
+---@return System.String
+function CS.Barotrauma.Networking.ServerPeer.ClientConnectionData.TryGetClientName() end
+
+---@generic TConnection : Barotrauma.Networking.NetworkConnection
+---@param settings Barotrauma.Networking.ServerSettings
+---@param banReason System.String
+---@param duration System.TimeSpan | nil
+function CS.Barotrauma.Networking.ServerPeer.ClientConnectionData.BanClient(settings, banReason, duration) end
+
+---@generic TConnection : Barotrauma.Networking.NetworkConnection
+---@param generic0 userdata
+---@param connection TConnection
+---@return Barotrauma.Networking.ServerPeer.ClientConnectionData<TConnection>
+function CS.Barotrauma.Networking.ServerPeer.ClientConnectionData.__new(generic0, connection) end
+
+---@class Barotrauma.Networking.ServerPeer.Callbacks: System.ValueType
+---@field OnMessageReceived fun(connection: Barotrauma.Networking.NetworkConnection, message: Barotrauma.Networking.IReadMessage)
+---@field OnDisconnect fun(connection: Barotrauma.Networking.NetworkConnection, peerDisconnectPacket: Barotrauma.Networking.PeerDisconnectPacket)
+---@field OnInitializationComplete fun(connection: Barotrauma.Networking.NetworkConnection, clientName: System.String)
+---@field OnShutdown fun()
+---@field OnOwnerDetermined fun(connection: Barotrauma.Networking.NetworkConnection)
+---@overload fun(OnMessageReceived: (fun(connection: Barotrauma.Networking.NetworkConnection, message: Barotrauma.Networking.IReadMessage)), OnDisconnect: (fun(connection: Barotrauma.Networking.NetworkConnection, peerDisconnectPacket: Barotrauma.Networking.PeerDisconnectPacket)), OnInitializationComplete: (fun(connection: Barotrauma.Networking.NetworkConnection, clientName: System.String)), OnShutdown: (fun()), OnOwnerDetermined: (fun(connection: Barotrauma.Networking.NetworkConnection))): Barotrauma.Networking.ServerPeer.Callbacks
+CS.Barotrauma.Networking.ServerPeer.Callbacks = {}
+
+---@param OnMessageReceived fun(connection: Barotrauma.Networking.NetworkConnection, message: Barotrauma.Networking.IReadMessage)
+---@param OnDisconnect fun(connection: Barotrauma.Networking.NetworkConnection, peerDisconnectPacket: Barotrauma.Networking.PeerDisconnectPacket)
+---@param OnInitializationComplete fun(connection: Barotrauma.Networking.NetworkConnection, clientName: System.String)
+---@param OnShutdown fun()
+---@param OnOwnerDetermined fun(connection: Barotrauma.Networking.NetworkConnection)
+---@return Barotrauma.Networking.ServerPeer.Callbacks
+function CS.Barotrauma.Networking.ServerPeer.Callbacks.__new(OnMessageReceived, OnDisconnect, OnInitializationComplete, OnShutdown, OnOwnerDetermined) end
 
 ---@enum Barotrauma.Networking.RespawnManager.State
 CS.Barotrauma.Networking.RespawnManager.State = {
     Waiting = 0,
     Transporting = 1,
-    Returning = 2
+    Returning = 2,
 }
 
 ---@class Barotrauma.Networking.RespawnManager.TeamSpecificState: System.Object
 ---@field TeamID Barotrauma.CharacterTeamType
 ---@field State Barotrauma.Networking.RespawnManager.State
----@field RespawnedCharacters userdata | { [System.Int32]: Barotrauma.Character } | (fun(): Barotrauma.Character)
+---@field RespawnedCharacters System.Collections.Generic.List<Barotrauma.Character>
 ---@field RespawnTime System.DateTime
 ---@field ReturnTime System.DateTime
 ---@field DespawnTime System.DateTime
@@ -4064,68 +3514,90 @@ CS.Barotrauma.Networking.RespawnManager.State = {
 ---@field PrevPendingRespawnCount System.Int32
 ---@field PrevRequiredRespawnCount System.Int32
 ---@field CurrentState Barotrauma.Networking.RespawnManager.State
----@field RespawnItems userdata | { [System.Int32]: Barotrauma.Item } | (fun(): Barotrauma.Item)
+---@field RespawnItems System.Collections.Generic.List<Barotrauma.Item>
+---@overload fun(teamID: Barotrauma.CharacterTeamType): Barotrauma.Networking.RespawnManager.TeamSpecificState
 CS.Barotrauma.Networking.RespawnManager.TeamSpecificState = {}
 
-do
 ---@param teamID Barotrauma.CharacterTeamType
 ---@return Barotrauma.Networking.RespawnManager.TeamSpecificState
-local __ctor = function(teamID) end
-CS.Barotrauma.Networking.RespawnManager.TeamSpecificState = __ctor
-CS.Barotrauma.Networking.RespawnManager.TeamSpecificState.__new = __ctor
-end
+function CS.Barotrauma.Networking.RespawnManager.TeamSpecificState.__new(teamID) end
+
+---@class Barotrauma.Networking.ServerSettings.NetPropertyData: System.Object
+---@field LastUpdateID System.UInt16
+---@field Name Barotrauma.Identifier
+---@field Value System.Object
+---@field private lastSyncedValue System.Object
+---@field private property Barotrauma.SerializableProperty
+---@field private typeString System.String
+---@field private parentObject System.Object
+---@overload fun(parentObject: System.Object, property: Barotrauma.SerializableProperty, typeString: System.String): Barotrauma.Networking.ServerSettings.NetPropertyData
+CS.Barotrauma.Networking.ServerSettings.NetPropertyData = {}
+
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.SyncValue() end
+
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.ForceUpdate() end
+
+---@nodiscard
+---@param a System.Object
+---@param b System.Object
+---@return System.Boolean
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.PropEquals(a, b) end
+
+---@param msg Barotrauma.Networking.IReadMessage
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.Read(msg) end
+
+---@param msg Barotrauma.Networking.IWriteMessage
+---@param overrideValue? System.Object
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.Write(msg, overrideValue) end
+
+---@param parentObject System.Object
+---@param property Barotrauma.SerializableProperty
+---@param typeString System.String
+---@return Barotrauma.Networking.ServerSettings.NetPropertyData
+function CS.Barotrauma.Networking.ServerSettings.NetPropertyData.__new(parentObject, property, typeString) end
+
+---@enum Barotrauma.Networking.ServerSettings.NetFlags
+CS.Barotrauma.Networking.ServerSettings.NetFlags = {
+    None = 0,
+    Properties = 4,
+    Misc = 8,
+    LevelSeed = 16,
+    HiddenSubs = 32,
+}
 
 ---@class Barotrauma.Networking.ServerSettings.SavedClientPermission: System.Object
----@field AddressOrAccountId userdata
+---@field AddressOrAccountId Barotrauma.Either<Barotrauma.Networking.Address, Barotrauma.Networking.AccountId>
 ---@field Name System.String
----@field PermittedCommands userdata | (fun(): Barotrauma.DebugConsole.Command)
+---@field package PermittedCommands System.Collections.Immutable.ImmutableHashSet<Barotrauma.DebugConsole.Command>
 ---@field Permissions Barotrauma.Networking.ClientPermissions
 CS.Barotrauma.Networking.ServerSettings.SavedClientPermission = {}
 
-do
----@param name System.String
----@param addressOrAccountId userdata
----@param permissions Barotrauma.Networking.ClientPermissions
----@param permittedCommands userdata | (fun(): Barotrauma.DebugConsole.Command)
----@return Barotrauma.Networking.ServerSettings.SavedClientPermission
-local __ctor = function(name, addressOrAccountId, permissions, permittedCommands) end
-CS.Barotrauma.Networking.ServerSettings.SavedClientPermission = __ctor
-CS.Barotrauma.Networking.ServerSettings.SavedClientPermission.__new = __ctor
-end
-
 ---@class Barotrauma.Networking.NetEntityEvent.IData
 CS.Barotrauma.Networking.NetEntityEvent.IData = {}
-
 
 ---@class Barotrauma.Networking.MessageFragment.Id: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field FragmentIndex System.UInt16
 ---@field FragmentCount System.UInt16
 ---@field MessageId System.UInt16
+---@overload fun(FragmentIndex: System.UInt16, FragmentCount: System.UInt16, MessageId: System.UInt16): Barotrauma.Networking.MessageFragment.Id
 CS.Barotrauma.Networking.MessageFragment.Id = {}
 
-do
 ---@param FragmentIndex System.UInt16
 ---@param FragmentCount System.UInt16
 ---@param MessageId System.UInt16
 ---@return Barotrauma.Networking.MessageFragment.Id
-local __ctor = function(FragmentIndex, FragmentCount, MessageId) end
-CS.Barotrauma.Networking.MessageFragment.Id = __ctor
-CS.Barotrauma.Networking.MessageFragment.Id.__new = __ctor
-end
+function CS.Barotrauma.Networking.MessageFragment.Id.__new(FragmentIndex, FragmentCount, MessageId) end
 
 ---@class Barotrauma.Networking.ServerLog.LogMessage: System.ValueType
 ---@field Text Barotrauma.RichString
 ---@field Type Barotrauma.Networking.ServerLog.MessageType
+---@overload fun(text: System.String, type: Barotrauma.Networking.ServerLog.MessageType): Barotrauma.Networking.ServerLog.LogMessage
 CS.Barotrauma.Networking.ServerLog.LogMessage = {}
 
-do
 ---@param text System.String
 ---@param type Barotrauma.Networking.ServerLog.MessageType
 ---@return Barotrauma.Networking.ServerLog.LogMessage
-local __ctor = function(text, type) end
-CS.Barotrauma.Networking.ServerLog.LogMessage = __ctor
-CS.Barotrauma.Networking.ServerLog.LogMessage.__new = __ctor
-end
+function CS.Barotrauma.Networking.ServerLog.LogMessage.__new(text, type) end
 
 ---@enum Barotrauma.Networking.ServerLog.MessageType
 CS.Barotrauma.Networking.ServerLog.MessageType = {
@@ -4142,6 +3614,11 @@ CS.Barotrauma.Networking.ServerLog.MessageType = {
     Karma = 10,
     Talent = 11,
     Traitors = 12,
-    Error = 13
+    Error = 13,
 }
 
+---@enum Barotrauma.Networking.SegmentTableReader.BreakSegmentReading
+CS.Barotrauma.Networking.SegmentTableReader.BreakSegmentReading = {
+    No = 0,
+    Yes = 1,
+}

@@ -1,6 +1,6 @@
 ---@meta
----Auto-generated from MonoGame.Framework.Windows.NetStandard
----Namespace: Microsoft.Xna.Framework.Input
+--- Auto-generated from MonoGame.Framework.Windows.NetStandard
+--- Namespace: Microsoft.Xna.Framework.Input
 
 ---@enum Microsoft.Xna.Framework.Input.Keys
 CS.Microsoft.Xna.Framework.Input.Keys = {
@@ -163,6 +163,5 @@ CS.Microsoft.Xna.Framework.Input.Keys = {
     Play = 250,
     Zoom = 251,
     Pa1 = 253,
-    OemClear = 254
+    OemClear = 254,
 }
-

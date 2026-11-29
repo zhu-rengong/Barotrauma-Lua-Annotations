@@ -1,6 +1,6 @@
 ---@meta
----Auto-generated from Barotrauma
----Namespace: Barotrauma.CharacterEditor
+--- Auto-generated from Barotrauma
+--- Namespace: Barotrauma.CharacterEditor
 
 ---@class Barotrauma.CharacterEditor.CharacterEditorScreen: Barotrauma.EditorScreen
 ---@field Instance Barotrauma.CharacterEditor.CharacterEditorScreen
@@ -8,14 +8,14 @@
 ---@field private ShowExtraRagdollControls System.Boolean
 ---@field SpawnedCharacter Barotrauma.Character
 ---@field private MiddleWall Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup
----@field private AllStructures userdata | (fun(): Barotrauma.MapEntity)
----@field private VisibleSpecies userdata | { [System.Int32]: Barotrauma.Identifier } | (fun(): Barotrauma.Identifier)
----@field private VanillaCharacters userdata | (fun(): Barotrauma.CharacterFile)
+---@field private AllStructures System.Collections.Generic.IEnumerable<Barotrauma.MapEntity>
+---@field private VisibleSpecies System.Collections.Generic.List<Barotrauma.Identifier>
+---@field private VanillaCharacters System.Collections.Generic.IEnumerable<Barotrauma.CharacterFile>
 ---@field private CharacterParams Barotrauma.CharacterParams
----@field private AnimParams userdata | { [System.Int32]: Barotrauma.AnimationParams } | (fun(): Barotrauma.AnimationParams)
+---@field private AnimParams System.Collections.Generic.List<Barotrauma.AnimationParams>
 ---@field private CurrentAnimation Barotrauma.AnimationParams
 ---@field private RagdollParams Barotrauma.RagdollParams
----@field private Textures userdata | { [System.Int32]: Microsoft.Xna.Framework.Graphics.Texture2D } | (fun(): Microsoft.Xna.Framework.Graphics.Texture2D)
+---@field private Textures System.Collections.Generic.List<Microsoft.Xna.Framework.Graphics.Texture2D>
 ---@field private cam Barotrauma.Camera
 ---@field private character Barotrauma.Character
 ---@field private spawnPosition Microsoft.Xna.Framework.Vector2
@@ -48,7 +48,7 @@
 ---@field private newLimbRect Microsoft.Xna.Framework.Rectangle
 ---@field private jointStartLimb Barotrauma.Limb
 ---@field private jointEndLimb Barotrauma.Limb
----@field private anchor1Pos Microsoft.Xna.Framework.Vector2|nil
+---@field private anchor1Pos Microsoft.Xna.Framework.Vector2 | nil
 ---@field private holdTimer System.Double
 ---@field private spriteSheetZoom System.Single
 ---@field private spriteSheetMinZoom System.Single
@@ -56,9 +56,9 @@
 ---@field private hideBodySheet System.Boolean
 ---@field private backgroundColor Microsoft.Xna.Framework.Color
 ---@field private cameraOffset Microsoft.Xna.Framework.Vector2
----@field private selectedJoints userdata | { [System.Int32]: Barotrauma.LimbJoint } | (fun(): Barotrauma.LimbJoint)
----@field private selectedLimbs userdata | { [System.Int32]: Barotrauma.Limb } | (fun(): Barotrauma.Limb)
----@field private editedCharacters userdata | (fun(): Barotrauma.Character)
+---@field private selectedJoints System.Collections.Generic.List<Barotrauma.LimbJoint>
+---@field private selectedLimbs System.Collections.Generic.List<Barotrauma.Limb>
+---@field private editedCharacters System.Collections.Generic.HashSet<Barotrauma.Character>
 ---@field private isEndlessRunner System.Boolean
 ---@field private spriteSheetRect Microsoft.Xna.Framework.Rectangle
 ---@field private scaledMouseSpeed Microsoft.Xna.Framework.Vector2
@@ -69,8 +69,8 @@
 ---@field private characterIndex System.Int32
 ---@field private currentCharacterIdentifier Barotrauma.Identifier
 ---@field private selectedJob Barotrauma.Identifier
----@field private visibleSpecies userdata | { [System.Int32]: Barotrauma.Identifier } | (fun(): Barotrauma.Identifier)
----@field private vanillaCharacters userdata | (fun(): Barotrauma.CharacterFile)
+---@field private visibleSpecies System.Collections.Generic.List<Barotrauma.Identifier>
+---@field private vanillaCharacters System.Collections.Generic.IEnumerable<Barotrauma.CharacterFile>
 ---@field private rightArea Barotrauma.GUILayoutGroup
 ---@field private leftArea Barotrauma.GUILayoutGroup
 ---@field private centerArea Barotrauma.GUIFrame
@@ -121,29 +121,21 @@
 ---@field private characterPanelToggle Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton
 ---@field private fileEditToggle Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton
 ---@field private corners Microsoft.Xna.Framework.Vector2[]
----@field private textures userdata | { [System.Int32]: Microsoft.Xna.Framework.Graphics.Texture2D } | (fun(): Microsoft.Xna.Framework.Graphics.Texture2D)
----@field private texturePaths userdata | { [System.Int32]: System.String } | (fun(): System.String)
----@field private animationWidgets userdata | { [System.String]: Barotrauma.Widget } | (fun(): userdata)
----@field private jointSelectionWidgets userdata | { [System.String]: Barotrauma.Widget } | (fun(): userdata)
----@field private limbEditWidgets userdata | { [System.String]: Barotrauma.Widget } | (fun(): userdata)
----@field private innerScale Microsoft.Xna.Framework.Vector2
+---@field private textures System.Collections.Generic.List<Microsoft.Xna.Framework.Graphics.Texture2D>
+---@field private texturePaths System.Collections.Generic.List<System.String>
+---@field private animationWidgets System.Collections.Generic.Dictionary<System.String, Barotrauma.Widget>
+---@field private jointSelectionWidgets System.Collections.Generic.Dictionary<System.String, Barotrauma.Widget>
+---@field private limbEditWidgets System.Collections.Generic.Dictionary<System.String, Barotrauma.Widget>
 ---@field private holdTime System.Single
 ---@field private spriteSheetOffsetY System.Int32
 ---@field private spriteSheetOffsetX System.Int32
 ---@field private screenTextTag System.String
+---@field private innerScale Microsoft.Xna.Framework.Vector2
+---@overload fun(): Barotrauma.CharacterEditor.CharacterEditorScreen
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen = {}
 
----@return Barotrauma.Camera
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_Cam() end
-
 ---@private
----@return System.Boolean
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_ShowExtraRagdollControls() end
-
----@return Barotrauma.Character
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_SpawnedCharacter() end
-
----@private
+---@nodiscard
 ---@return Microsoft.Xna.Framework.Rectangle
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CalculateSpritesheetRectangle() end
 
@@ -153,7 +145,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.Select() end
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ResetVariables() end
 
 ---@private
----@param characters? userdata | (fun(): Barotrauma.Character)
+---@param characters? System.Collections.Generic.IEnumerable<Barotrauma.Character>
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.Reset(characters) end
 
 ---@private
@@ -166,6 +158,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DeselectEditorSpeci
 ---@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.OnResolutionChanged() end
 
+---@nodiscard
 ---@param tag System.String
 ---@return Barotrauma.LocalizedString
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetCharacterEditorTranslation(tag) end
@@ -176,9 +169,11 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.AddToGUIUpdateList(
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.Update(deltaTime) end
 
 ---@private
+---@nodiscard
 ---@return Barotrauma.LocalizedString
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetTotalMassText() end
 
+---@nodiscard
 ---@return Barotrauma.CursorState
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetMouseCursorState() end
 
@@ -208,8 +203,8 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateLimb(newEleme
 ---@private
 ---@param fromLimb System.Int32
 ---@param toLimb System.Int32
----@param anchor1? Microsoft.Xna.Framework.Vector2|nil
----@param anchor2? Microsoft.Xna.Framework.Vector2|nil
+---@param anchor1? Microsoft.Xna.Framework.Vector2 | nil
+---@param anchor2? Microsoft.Xna.Framework.Vector2 | nil
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateJoint(fromLimb, toLimb, anchor1, anchor2) end
 
 ---@private
@@ -217,14 +212,6 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DeleteSelected() en
 
 ---@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CalculateMovementLimits() end
-
----@private
----@return Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_MiddleWall() end
-
----@private
----@return userdata | (fun(): Barotrauma.MapEntity)
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_AllStructures() end
 
 ---@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CloneWalls() end
@@ -238,23 +225,18 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.UpdateWalls(right) 
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.SetWallCollisions(enabled) end
 
 ---@private
----@return userdata | { [System.Int32]: Barotrauma.Identifier } | (fun(): Barotrauma.Identifier)
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_VisibleSpecies() end
-
----@private
+---@nodiscard
 ---@param prefab Barotrauma.CharacterPrefab
 ---@return System.Boolean
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ShowCreature(prefab) end
 
 ---@private
----@return userdata | (fun(): Barotrauma.CharacterFile)
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_VanillaCharacters() end
-
----@private
+---@nodiscard
 ---@return Barotrauma.Identifier
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetNextCharacterIdentifier() end
 
 ---@private
+---@nodiscard
 ---@return Barotrauma.Identifier
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetPreviousCharacterIdentifier() end
 
@@ -267,6 +249,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.IncreaseIndex() end
 ---@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ReduceIndex() end
 
+---@nodiscard
 ---@param speciesName Barotrauma.Identifier
 ---@param ragdoll? Barotrauma.RagdollParams
 ---@return Barotrauma.Character
@@ -292,13 +275,14 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.RecreateRagdoll(rag
 ---@param position Microsoft.Xna.Framework.Vector2
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.TeleportTo(position) end
 
+---@nodiscard
 ---@param name Barotrauma.Identifier
 ---@param mainFolder System.String
 ---@param isHumanoid System.Boolean
 ---@param contentPackage Barotrauma.ContentPackage
 ---@param ragdoll System.Xml.Linq.XElement
 ---@param config? System.Xml.Linq.XElement
----@param animations? userdata | (fun(): Barotrauma.AnimationParams)
+---@param animations? System.Collections.Generic.IEnumerable<Barotrauma.AnimationParams>
 ---@return System.Boolean
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateCharacter(name, mainFolder, isHumanoid, contentPackage, ragdoll, config, animations) end
 
@@ -343,22 +327,6 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateFileEditPanel
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.PrepareCharacterCopy() end
 
 ---@private
----@return Barotrauma.CharacterParams
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_CharacterParams() end
-
----@private
----@return userdata | { [System.Int32]: Barotrauma.AnimationParams } | (fun(): Barotrauma.AnimationParams)
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_AnimParams() end
-
----@private
----@return Barotrauma.AnimationParams
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_CurrentAnimation() end
-
----@private
----@return Barotrauma.RagdollParams
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_RagdollParams() end
-
----@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ResetParamsEditor() end
 
 ---@private
@@ -400,20 +368,21 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.TryUpdateLimbParam(
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.TryUpdateSubParam(ragdollSubParams, name, value) end
 
 ---@private
----@overload fun(p: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
----@param x System.Single
----@param y System.Single
+---@nodiscard
+---@overload fun(x: System.Single, y: System.Single): Microsoft.Xna.Framework.Vector2
+---@param p Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ScreenToSim(x, y) end
+function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ScreenToSim(p) end
 
 ---@private
----@overload fun(p: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
----@param x System.Single
----@param y System.Single
+---@nodiscard
+---@overload fun(x: System.Single, y: System.Single): Microsoft.Xna.Framework.Vector2
+---@param p Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.SimToScreen(x, y) end
+function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.SimToScreen(p) end
 
 ---@private
+---@nodiscard
 ---@param limb1 Barotrauma.Limb
 ---@param limb2 Barotrauma.Limb
 ---@param joint1 Barotrauma.LimbJoint
@@ -426,18 +395,21 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.IsMatchingLimb(limb
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ValidateJoint(limbJoint) end
 
 ---@private
+---@nodiscard
 ---@param targetPos Microsoft.Xna.Framework.Vector2
 ---@param filter? fun(arg: Barotrauma.Limb): System.Boolean
 ---@return Barotrauma.Limb
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetClosestLimbOnRagdoll(targetPos, filter) end
 
 ---@private
+---@nodiscard
 ---@param targetPos Microsoft.Xna.Framework.Vector2
 ---@param filter? fun(arg: Barotrauma.Limb): System.Boolean
 ---@return Barotrauma.Limb
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetClosestLimbOnSpritesheet(targetPos, filter) end
 
 ---@private
+---@nodiscard
 ---@param limb Barotrauma.Limb
 ---@return Microsoft.Xna.Framework.Rectangle
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetLimbSpritesheetRect(limb) end
@@ -473,6 +445,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleLimbCreationM
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DrawAnimationControls(spriteBatch, deltaTime) end
 
 ---@private
+---@nodiscard
 ---@param limb Barotrauma.Limb
 ---@return Microsoft.Xna.Framework.Vector2[]
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetLimbPhysicRect(limb) end
@@ -497,19 +470,17 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.UpdateOtherLimbs(li
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.UpdateOtherJoints(limb, updateAction) end
 
 ---@private
+---@nodiscard
 ---@param limbType System.String
 ---@param isLeft System.Boolean
 ---@return Barotrauma.Limb
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetOtherLimb(limbType, isLeft) end
 
 ---@private
+---@nodiscard
 ---@param limb Barotrauma.Limb
----@return userdata | (fun(): Barotrauma.Limb)
+---@return System.Collections.Generic.IEnumerable<Barotrauma.Limb>
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetOtherLimbs(limb) end
-
----@private
----@return userdata | { [System.Int32]: Microsoft.Xna.Framework.Graphics.Texture2D } | (fun(): Microsoft.Xna.Framework.Graphics.Texture2D)
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.get_Textures() end
 
 ---@private
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateTextures() end
@@ -520,11 +491,13 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.CreateTextures() en
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DrawSpritesheetEditor(spriteBatch, deltaTime) end
 
 ---@private
+---@nodiscard
 ---@param sprite Barotrauma.Sprite
 ---@return System.Int32
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetTextureHeight(sprite) end
 
 ---@private
+---@nodiscard
 ---@param sprite Barotrauma.Sprite
 ---@return System.Int32
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetOffsetY(sprite) end
@@ -536,7 +509,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.RecalculateCollider
 
 ---@private
 ---@param l Barotrauma.Limb
----@param newOrigin? Microsoft.Xna.Framework.Vector2|nil
+---@param newOrigin? Microsoft.Xna.Framework.Vector2 | nil
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.RecalculateOrigin(l, newOrigin) end
 
 ---@private
@@ -578,7 +551,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.SetSpritesheetRestr
 ---@param rotationOffset? System.Single
 ---@param clockWise? System.Boolean
 ---@param displayAngle? System.Boolean
----@param autoFreeze? System.Boolean|nil
+---@param autoFreeze? System.Boolean | nil
 ---@param wrapAnglePi? System.Boolean
 ---@param holdPosition? System.Boolean
 ---@param rounding? System.Int32
@@ -592,15 +565,16 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DrawRadialWidget(sp
 ---@param color Microsoft.Xna.Framework.Color
 ---@param toolTip Barotrauma.LocalizedString
 ---@param onPressed fun()
----@param autoFreeze? System.Boolean|nil
+---@param autoFreeze? System.Boolean | nil
 ---@param holdPosition? System.Boolean
 ---@param onHovered? fun()
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DrawWidget(spriteBatch, drawPos, widgetType, size, color, toolTip, onPressed, autoFreeze, holdPosition, onHovered) end
 
 ---@private
+---@nodiscard
 ---@param name System.String
 ---@param innerColor Microsoft.Xna.Framework.Color
----@param outerColor? Microsoft.Xna.Framework.Color|nil
+---@param outerColor? Microsoft.Xna.Framework.Color | nil
 ---@param size? System.Int32
 ---@param sizeMultiplier? System.Single
 ---@param shape? Barotrauma.WidgetShape
@@ -609,6 +583,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.DrawWidget(spriteBa
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetAnimationWidget(name, innerColor, outerColor, size, sizeMultiplier, shape, initMethod) end
 
 ---@private
+---@nodiscard
 ---@param id System.String
 ---@param joint Barotrauma.LimbJoint
 ---@param linkedId? System.String
@@ -616,6 +591,7 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetAnimationWidget(
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetJointSelectionWidget(id, joint, linkedId) end
 
 ---@private
+---@nodiscard
 ---@param ID System.String
 ---@param limb Barotrauma.Limb
 ---@param size? System.Int32
@@ -624,19 +600,14 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetJointSelectionWi
 ---@return Barotrauma.Widget
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.GetLimbEditWidget(ID, limb, size, shape, initMethod) end
 
-do
----@overload fun(): Barotrauma.CharacterEditor.CharacterEditorScreen
 ---@return Barotrauma.CharacterEditor.CharacterEditorScreen
-local __ctor = function() end
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen = __ctor
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.__new() end
 
 ---@class Barotrauma.CharacterEditor.Wizard: System.Object
 ---@field IsCopy System.Boolean
 ---@field SourceCharacter Barotrauma.CharacterParams
 ---@field SourceRagdoll Barotrauma.RagdollParams
----@field SourceAnimations userdata | (fun(): Barotrauma.AnimationParams)
+---@field SourceAnimations System.Collections.Generic.IEnumerable<Barotrauma.AnimationParams>
 ---@field Instance Barotrauma.CharacterEditor.Wizard
 ---@field private name Barotrauma.Identifier
 ---@field private isHumanoid System.Boolean
@@ -645,23 +616,22 @@ end
 ---@field private texturePath System.String
 ---@field private xmlPath System.String
 ---@field private contentPackage Barotrauma.ContentPackage
----@field private limbXElements userdata | { [System.String]: System.Xml.Linq.XElement } | (fun(): userdata)
----@field private limbGUIElements userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
----@field private jointXElements userdata | { [System.Int32]: System.Xml.Linq.XElement } | (fun(): System.Xml.Linq.XElement)
----@field private jointGUIElements userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
+---@field private limbXElements System.Collections.Generic.Dictionary<System.String, System.Xml.Linq.XElement>
+---@field private limbGUIElements System.Collections.Generic.List<Barotrauma.GUIComponent>
+---@field private jointXElements System.Collections.Generic.List<System.Xml.Linq.XElement>
+---@field private jointGUIElements System.Collections.Generic.List<Barotrauma.GUIComponent>
 ---@field private activeView Barotrauma.CharacterEditor.Wizard.View
 ---@field private currentTab Barotrauma.CharacterEditor.Wizard.Tab
 ---@field instance Barotrauma.CharacterEditor.Wizard
+---@overload fun(): Barotrauma.CharacterEditor.Wizard
 CS.Barotrauma.CharacterEditor.Wizard = {}
 
 ---@param character Barotrauma.CharacterParams
 ---@param ragdoll Barotrauma.RagdollParams
----@param animations userdata | (fun(): Barotrauma.AnimationParams)
+---@param animations System.Collections.Generic.IEnumerable<Barotrauma.AnimationParams>
 function CS.Barotrauma.CharacterEditor.Wizard.CopyExisting(character, ragdoll, animations) end
 
----@return Barotrauma.CharacterEditor.Wizard
-function CS.Barotrauma.CharacterEditor.Wizard.get_Instance() end
-
+---@nodiscard
 ---@param text System.String
 ---@return Barotrauma.LocalizedString
 function CS.Barotrauma.CharacterEditor.Wizard.GetCharacterEditorTranslation(text) end
@@ -675,42 +645,36 @@ function CS.Barotrauma.CharacterEditor.Wizard.AddToGUIUpdateList() end
 
 ---@param ragdollElement System.Xml.Linq.XElement
 ---@param characterElement? System.Xml.Linq.XElement
----@param animations? userdata | (fun(): Barotrauma.AnimationParams)
+---@param animations? System.Collections.Generic.IEnumerable<Barotrauma.AnimationParams>
 function CS.Barotrauma.CharacterEditor.Wizard.CreateCharacter(ragdollElement, characterElement, animations) end
 
-do
 ---@return Barotrauma.CharacterEditor.Wizard
-local __ctor = function() end
-CS.Barotrauma.CharacterEditor.Wizard = __ctor
-CS.Barotrauma.CharacterEditor.Wizard.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.Wizard.__new() end
 
 ---@enum Barotrauma.CharacterEditor.CharacterEditorScreen.JointCreationMode
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen.JointCreationMode = {
     None = 0,
     Select = 1,
-    Create = 2
+    Create = 2,
 }
 
 ---@class Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup: System.Object
----@field Entities userdata | { [System.Int32]: Barotrauma.MapEntity } | (fun(): Barotrauma.MapEntity)
+---@field Entities System.Collections.Generic.List<Barotrauma.MapEntity>
+---@overload fun(entities: System.Collections.Generic.List<Barotrauma.MapEntity>): Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup = {}
 
+---@nodiscard
 ---@return Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup.Clone() end
 
-do
----@param entities userdata | { [System.Int32]: Barotrauma.MapEntity } | (fun(): Barotrauma.MapEntity)
+---@param entities System.Collections.Generic.List<Barotrauma.MapEntity>
 ---@return Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup
-local __ctor = function(entities) end
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup = __ctor
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WallGroup.__new(entities) end
 
 ---@enum Barotrauma.CharacterEditor.CharacterEditorScreen.Direction
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen.Direction = {
     Left = 0,
-    Right = 1
+    Right = 1,
 }
 
 ---@class Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton: System.Object
@@ -719,13 +683,8 @@ CS.Barotrauma.CharacterEditor.CharacterEditorScreen.Direction = {
 ---@field dir Barotrauma.CharacterEditor.CharacterEditorScreen.Direction
 ---@field toggleButton Barotrauma.GUIButton
 ---@field private isHidden System.Boolean
+---@overload fun(rectT: Barotrauma.RectTransform, dir: Barotrauma.CharacterEditor.CharacterEditorScreen.Direction): Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton = {}
-
----@return System.Boolean
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.get_IsHidden() end
-
----@param value System.Boolean
-function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.set_IsHidden(value) end
 
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.RefreshToggleButtonState() end
 
@@ -734,58 +693,56 @@ function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.Refres
 ---@param panel Barotrauma.RectTransform
 function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.UpdateOpenState(deltaTime, hiddenPos, panel) end
 
-do
 ---@param rectT Barotrauma.RectTransform
 ---@param dir Barotrauma.CharacterEditor.CharacterEditorScreen.Direction
 ---@return Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton
-local __ctor = function(rectT, dir) end
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton = __ctor
-CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.CharacterEditorScreen.ToggleButton.__new(rectT, dir) end
 
 ---@enum Barotrauma.CharacterEditor.CharacterEditorScreen.WidgetType
 CS.Barotrauma.CharacterEditor.CharacterEditorScreen.WidgetType = {
     Rectangle = 0,
-    Circle = 1
+    Circle = 1,
 }
 
 ---@enum Barotrauma.CharacterEditor.Wizard.Tab
 CS.Barotrauma.CharacterEditor.Wizard.Tab = {
     None = 0,
     Character = 1,
-    Ragdoll = 2
+    Ragdoll = 2,
 }
 
 ---@class Barotrauma.CharacterEditor.Wizard.CharacterView: Barotrauma.CharacterEditor.Wizard.View
 ---@field private instance Barotrauma.CharacterEditor.Wizard.CharacterView
+---@overload fun(): Barotrauma.CharacterEditor.Wizard.CharacterView
 CS.Barotrauma.CharacterEditor.Wizard.CharacterView = {}
 
+---@nodiscard
 ---@return Barotrauma.CharacterEditor.Wizard.CharacterView
 function CS.Barotrauma.CharacterEditor.Wizard.CharacterView.Get() end
 
 function CS.Barotrauma.CharacterEditor.Wizard.CharacterView.Release() end
 
 ---@protected
+---@nodiscard
 ---@return Barotrauma.GUIMessageBox
 function CS.Barotrauma.CharacterEditor.Wizard.CharacterView.Create() end
 
-do
 ---@return Barotrauma.CharacterEditor.Wizard.CharacterView
-local __ctor = function() end
-CS.Barotrauma.CharacterEditor.Wizard.CharacterView = __ctor
-CS.Barotrauma.CharacterEditor.Wizard.CharacterView.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.Wizard.CharacterView.__new() end
 
 ---@class Barotrauma.CharacterEditor.Wizard.RagdollView: Barotrauma.CharacterEditor.Wizard.View
 ---@field private instance Barotrauma.CharacterEditor.Wizard.RagdollView
+---@overload fun(): Barotrauma.CharacterEditor.Wizard.RagdollView
 CS.Barotrauma.CharacterEditor.Wizard.RagdollView = {}
 
+---@nodiscard
 ---@return Barotrauma.CharacterEditor.Wizard.RagdollView
 function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.Get() end
 
 function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.Release() end
 
 ---@protected
+---@nodiscard
 ---@return Barotrauma.GUIMessageBox
 function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.Create() end
 
@@ -795,7 +752,7 @@ function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.Create() end
 ---@param id System.Int32
 ---@param name? System.String
 ---@param limbType? Barotrauma.LimbType
----@param sourceRect? Microsoft.Xna.Framework.Rectangle|nil
+---@param sourceRect? Microsoft.Xna.Framework.Rectangle | nil
 function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.CreateLimbGUIElement(parent, elementSize, id, name, limbType, sourceRect) end
 
 ---@private
@@ -803,21 +760,17 @@ function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.CreateLimbGUIElement(p
 ---@param elementSize System.Int32
 ---@param id1? System.Int32
 ---@param id2? System.Int32
----@param anchor1? Microsoft.Xna.Framework.Vector2|nil
----@param anchor2? Microsoft.Xna.Framework.Vector2|nil
+---@param anchor1? Microsoft.Xna.Framework.Vector2 | nil
+---@param anchor2? Microsoft.Xna.Framework.Vector2 | nil
 ---@param jointName? System.String
 function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.CreateJointGUIElement(parent, elementSize, id1, id2, anchor1, anchor2, jointName) end
 
-do
 ---@return Barotrauma.CharacterEditor.Wizard.RagdollView
-local __ctor = function() end
-CS.Barotrauma.CharacterEditor.Wizard.RagdollView = __ctor
-CS.Barotrauma.CharacterEditor.Wizard.RagdollView.__new = __ctor
-end
+function CS.Barotrauma.CharacterEditor.Wizard.RagdollView.__new() end
 
 ---@class Barotrauma.CharacterEditor.Wizard.View: System.Object
 ---@field IsCopy System.Boolean
----@field SourceAnimations userdata | (fun(): Barotrauma.AnimationParams)
+---@field SourceAnimations System.Collections.Generic.IEnumerable<Barotrauma.AnimationParams>
 ---@field SourceCharacter Barotrauma.CharacterParams
 ---@field SourceRagdoll Barotrauma.RagdollParams
 ---@field Name Barotrauma.Identifier
@@ -827,96 +780,16 @@ end
 ---@field ContentPackage Barotrauma.ContentPackage
 ---@field TexturePath System.String
 ---@field XMLPath System.String
----@field LimbXElements userdata | { [System.String]: System.Xml.Linq.XElement } | (fun(): userdata)
----@field LimbGUIElements userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
----@field JointXElements userdata | { [System.Int32]: System.Xml.Linq.XElement } | (fun(): System.Xml.Linq.XElement)
----@field JointGUIElements userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
+---@field LimbXElements System.Collections.Generic.Dictionary<System.String, System.Xml.Linq.XElement>
+---@field LimbGUIElements System.Collections.Generic.List<Barotrauma.GUIComponent>
+---@field JointXElements System.Collections.Generic.List<System.Xml.Linq.XElement>
+---@field JointGUIElements System.Collections.Generic.List<Barotrauma.GUIComponent>
 ---@field Box Barotrauma.GUIMessageBox
 ---@field private box Barotrauma.GUIMessageBox
 CS.Barotrauma.CharacterEditor.Wizard.View = {}
 
----@return System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_IsCopy() end
-
----@return userdata | (fun(): Barotrauma.AnimationParams)
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_SourceAnimations() end
-
----@return Barotrauma.CharacterParams
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_SourceCharacter() end
-
----@return Barotrauma.RagdollParams
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_SourceRagdoll() end
-
----@return Barotrauma.Identifier
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_Name() end
-
----@param value Barotrauma.Identifier
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_Name(value) end
-
----@return System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_IsHumanoid() end
-
----@param value System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_IsHumanoid(value) end
-
----@return Barotrauma.CanEnterSubmarine
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_CanEnterSubmarine() end
-
----@param value Barotrauma.CanEnterSubmarine
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_CanEnterSubmarine(value) end
-
----@return System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_CanWalk() end
-
----@param value System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_CanWalk(value) end
-
----@return Barotrauma.ContentPackage
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_ContentPackage() end
-
----@param value Barotrauma.ContentPackage
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_ContentPackage(value) end
-
----@return System.String
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_TexturePath() end
-
----@param value System.String
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_TexturePath(value) end
-
----@return System.String
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_XMLPath() end
-
----@param value System.String
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_XMLPath(value) end
-
----@return userdata | { [System.String]: System.Xml.Linq.XElement } | (fun(): userdata)
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_LimbXElements() end
-
----@param value userdata | { [System.String]: System.Xml.Linq.XElement } | (fun(): userdata)
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_LimbXElements(value) end
-
----@return userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_LimbGUIElements() end
-
----@param value userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_LimbGUIElements(value) end
-
----@return userdata | { [System.Int32]: System.Xml.Linq.XElement } | (fun(): System.Xml.Linq.XElement)
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_JointXElements() end
-
----@param value userdata | { [System.Int32]: System.Xml.Linq.XElement } | (fun(): System.Xml.Linq.XElement)
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_JointXElements(value) end
-
----@return userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_JointGUIElements() end
-
----@param value userdata | { [System.Int32]: Barotrauma.GUIComponent } | (fun(): Barotrauma.GUIComponent)
-function CS.Barotrauma.CharacterEditor.Wizard.View.set_JointGUIElements(value) end
-
----@return Barotrauma.GUIMessageBox
-function CS.Barotrauma.CharacterEditor.Wizard.View.get_Box() end
-
 ---@protected
+---@nodiscard
 ---@return Barotrauma.GUIMessageBox
 function CS.Barotrauma.CharacterEditor.Wizard.View.Create() end
 
@@ -929,44 +802,41 @@ function CS.Barotrauma.CharacterEditor.Wizard.View.ParseLimbsFromGUIElements() e
 function CS.Barotrauma.CharacterEditor.Wizard.View.ParseJointsFromGUIElements() end
 
 ---@protected
+---@nodiscard
 ---@param limbName System.String
 ---@return Barotrauma.LimbType
 function CS.Barotrauma.CharacterEditor.Wizard.View.ParseLimbType(limbName) end
 
----@param elements userdata | (fun(): System.Xml.Linq.XElement)
+---@nodiscard
+---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param isHumanoid System.Boolean
----@param missingType System.String
 ---@return System.Boolean
-function CS.Barotrauma.CharacterEditor.Wizard.View.IsValid(elements, isHumanoid, missingType) end
+---@return System.String # missingType
+function CS.Barotrauma.CharacterEditor.Wizard.View.IsValid(elements, isHumanoid) end
 
----@param elements userdata | (fun(): System.Xml.Linq.XElement)
+---@nodiscard
+---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param type System.String
 ---@return System.Boolean
 function CS.Barotrauma.CharacterEditor.Wizard.View.HasAtLeastOneLimbOfType(elements, type) end
 
----@param elements userdata | (fun(): System.Xml.Linq.XElement)
+---@nodiscard
+---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param type System.String
 ---@return System.Boolean
 function CS.Barotrauma.CharacterEditor.Wizard.View.HasOnlyOneLimbOfType(elements, type) end
 
 ---@private
+---@nodiscard
 ---@param element System.Xml.Linq.XElement
 ---@param type System.String
 ---@return System.Boolean
 function CS.Barotrauma.CharacterEditor.Wizard.View.IsType(element, type) end
 
 ---@protected
+---@nodiscard
 ---@generic T : Barotrauma.CharacterEditor.Wizard.View
----@param __genericMethodMaker_T T
+---@param generic0 userdata
 ---@param instance T
 ---@return T
-function CS.Barotrauma.CharacterEditor.Wizard.View.Get(__genericMethodMaker_T, instance) end
-
-do
----@protected
----@return Barotrauma.CharacterEditor.Wizard.View
-local __ctor = function() end
-CS.Barotrauma.CharacterEditor.Wizard.View = __ctor
-CS.Barotrauma.CharacterEditor.Wizard.View.__new = __ctor
-end
-
+function CS.Barotrauma.CharacterEditor.Wizard.View.Get(generic0, instance) end
