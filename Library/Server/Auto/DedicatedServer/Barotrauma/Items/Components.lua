@@ -8146,15 +8146,15 @@ function CS.Barotrauma.Items.Components.ButtonTerminal.EventData.__new(signalInd
 ---@field End Barotrauma.CircuitBoxConnectorIdentifier
 ---@field Item Barotrauma.Option<Barotrauma.Item>
 ---@field ID System.UInt16
----@overload fun(Start: Barotrauma.CircuitBoxConnectorIdentifier, __End__: Barotrauma.CircuitBoxConnectorIdentifier, Item: Barotrauma.Option<Barotrauma.Item>, ID: System.UInt16): Barotrauma.Items.Components.CircuitBox.CreatedWire
+---@overload fun(Start: Barotrauma.CircuitBoxConnectorIdentifier, End: Barotrauma.CircuitBoxConnectorIdentifier, Item: Barotrauma.Option<Barotrauma.Item>, ID: System.UInt16): Barotrauma.Items.Components.CircuitBox.CreatedWire
 CS.Barotrauma.Items.Components.CircuitBox.CreatedWire = {}
 
 ---@param Start Barotrauma.CircuitBoxConnectorIdentifier
----@param __End__ Barotrauma.CircuitBoxConnectorIdentifier
+---@param End Barotrauma.CircuitBoxConnectorIdentifier
 ---@param Item Barotrauma.Option<Barotrauma.Item>
 ---@param ID System.UInt16
 ---@return Barotrauma.Items.Components.CircuitBox.CreatedWire
-function CS.Barotrauma.Items.Components.CircuitBox.CreatedWire.__new(Start, __End__, Item, ID) end
+function CS.Barotrauma.Items.Components.CircuitBox.CreatedWire.__new(Start, End, Item, ID) end
 
 ---@class Barotrauma.Items.Components.CustomInterface.EventData: System.ValueType, Barotrauma.Items.Components.ItemComponent.IEventData
 ---@field BtnElement Barotrauma.Items.Components.CustomInterface.CustomInterfaceElement

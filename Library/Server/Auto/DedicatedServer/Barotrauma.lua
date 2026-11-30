@@ -19591,15 +19591,15 @@ function CS.Barotrauma.CircuitBoxSelectWiresEvent.__new(TargetIDs, Overwrite, Ch
 ---@field Start Barotrauma.CircuitBoxConnectorIdentifier
 ---@field End Barotrauma.CircuitBoxConnectorIdentifier
 ---@field SelectedWirePrefabIdentifier System.UInt32
----@overload fun(Color: Microsoft.Xna.Framework.Color, Start: Barotrauma.CircuitBoxConnectorIdentifier, __End__: Barotrauma.CircuitBoxConnectorIdentifier, SelectedWirePrefabIdentifier: System.UInt32): Barotrauma.CircuitBoxClientAddWireEvent
+---@overload fun(Color: Microsoft.Xna.Framework.Color, Start: Barotrauma.CircuitBoxConnectorIdentifier, End: Barotrauma.CircuitBoxConnectorIdentifier, SelectedWirePrefabIdentifier: System.UInt32): Barotrauma.CircuitBoxClientAddWireEvent
 CS.Barotrauma.CircuitBoxClientAddWireEvent = {}
 
 ---@param Color Microsoft.Xna.Framework.Color
 ---@param Start Barotrauma.CircuitBoxConnectorIdentifier
----@param __End__ Barotrauma.CircuitBoxConnectorIdentifier
+---@param End Barotrauma.CircuitBoxConnectorIdentifier
 ---@param SelectedWirePrefabIdentifier System.UInt32
 ---@return Barotrauma.CircuitBoxClientAddWireEvent
-function CS.Barotrauma.CircuitBoxClientAddWireEvent.__new(Color, Start, __End__, SelectedWirePrefabIdentifier) end
+function CS.Barotrauma.CircuitBoxClientAddWireEvent.__new(Color, Start, End, SelectedWirePrefabIdentifier) end
 
 ---@class Barotrauma.CircuitBoxServerCreateWireEvent: System.ValueType, Barotrauma.INetSerializableStruct
 ---@field Request Barotrauma.CircuitBoxClientAddWireEvent
