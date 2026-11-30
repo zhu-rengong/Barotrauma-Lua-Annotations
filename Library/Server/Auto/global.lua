@@ -55,676 +55,652 @@ CS = {
     Voronoi2 = {}
 }
 
----@class CS.EventFacade<THandler>
----@field add fun(self: CS.EventFacade<THandler>, handler: THandler)
----@field remove fun(self: CS.EventFacade<THandler>, handler: THandler)
-CS.EventFacade = {}
+---@class Concentus.Structs.OpusDecoder
 
----@class CS.Concentus.Structs.OpusDecoder
-CS.Concentus.Structs.OpusDecoder = {}
+---@class FarseerPhysics.BodyType
 
----@class CS.FarseerPhysics.BodyType
-CS.FarseerPhysics.BodyType = {}
+---@class FarseerPhysics.Collision.EPAxisType
 
----@class CS.FarseerPhysics.Collision.EPAxisType
-CS.FarseerPhysics.Collision.EPAxisType = {}
+---@class FarseerPhysics.Collision.IBroadPhase
 
----@class CS.FarseerPhysics.Collision.IBroadPhase
-CS.FarseerPhysics.Collision.IBroadPhase = {}
+---@class FarseerPhysics.Collision.ManifoldType
 
----@class CS.FarseerPhysics.Collision.ManifoldType
-CS.FarseerPhysics.Collision.ManifoldType = {}
+---@class FarseerPhysics.Collision.PointState
 
----@class CS.FarseerPhysics.Collision.PointState
-CS.FarseerPhysics.Collision.PointState = {}
+---@class FarseerPhysics.Collision.Shapes.CircleShape
 
----@class CS.FarseerPhysics.Collision.Shapes.CircleShape
-CS.FarseerPhysics.Collision.Shapes.CircleShape = {}
+---@class FarseerPhysics.Collision.Shapes.EdgeShape
 
----@class CS.FarseerPhysics.Collision.Shapes.EdgeShape
-CS.FarseerPhysics.Collision.Shapes.EdgeShape = {}
+---@class FarseerPhysics.Collision.Shapes.PolygonShape
 
----@class CS.FarseerPhysics.Collision.Shapes.PolygonShape
-CS.FarseerPhysics.Collision.Shapes.PolygonShape = {}
+---@class FarseerPhysics.Collision.Shapes.Shape
 
----@class CS.FarseerPhysics.Collision.Shapes.Shape
-CS.FarseerPhysics.Collision.Shapes.Shape = {}
+---@class FarseerPhysics.Collision.TOIInput
 
----@class CS.FarseerPhysics.Collision.TOIInput
-CS.FarseerPhysics.Collision.TOIInput = {}
+---@class FarseerPhysics.Common.FixedArray2<T>
 
----@class CS.FarseerPhysics.Common.FixedArray2<T>
-CS.FarseerPhysics.Common.FixedArray2 = {}
+---@class FarseerPhysics.Common.Path
 
----@class CS.FarseerPhysics.Common.Path
-CS.FarseerPhysics.Common.Path = {}
+---@class FarseerPhysics.Common.PhysicsLogic.ControllerFilter
 
----@class CS.FarseerPhysics.Common.PhysicsLogic.ControllerFilter
-CS.FarseerPhysics.Common.PhysicsLogic.ControllerFilter = {}
+---@class FarseerPhysics.Common.Sweep
 
----@class CS.FarseerPhysics.Common.Sweep
-CS.FarseerPhysics.Common.Sweep = {}
+---@class FarseerPhysics.Common.Transform
 
----@class CS.FarseerPhysics.Common.Transform
-CS.FarseerPhysics.Common.Transform = {}
+---@class FarseerPhysics.Common.Vertices
 
----@class CS.FarseerPhysics.Controllers.Controller
-CS.FarseerPhysics.Controllers.Controller = {}
+---@class FarseerPhysics.Controllers.Controller
 
----@class CS.FarseerPhysics.Dynamics.Category
-CS.FarseerPhysics.Dynamics.Category = {}
+---@class FarseerPhysics.Dynamics.Category
 
----@class CS.FarseerPhysics.Dynamics.ContactManager
-CS.FarseerPhysics.Dynamics.ContactManager = {}
+---@class FarseerPhysics.Dynamics.ContactManager
 
----@class CS.FarseerPhysics.Dynamics.Contacts.Contact
-CS.FarseerPhysics.Dynamics.Contacts.Contact = {}
+---@class FarseerPhysics.Dynamics.Contacts.Contact
 
----@class CS.FarseerPhysics.Dynamics.Contacts.ContactEdge
-CS.FarseerPhysics.Dynamics.Contacts.ContactEdge = {}
+---@class FarseerPhysics.Dynamics.Contacts.ContactEdge
 
----@class CS.FarseerPhysics.Dynamics.Contacts.ContactVelocityConstraint
-CS.FarseerPhysics.Dynamics.Contacts.ContactVelocityConstraint = {}
+---@class FarseerPhysics.Dynamics.Contacts.ContactListHead
 
----@class CS.FarseerPhysics.Dynamics.FixtureProxy
-CS.FarseerPhysics.Dynamics.FixtureProxy = {}
+---@class FarseerPhysics.Dynamics.Contacts.ContactVelocityConstraint
 
----@class CS.FarseerPhysics.Dynamics.Island
-CS.FarseerPhysics.Dynamics.Island = {}
+---@class FarseerPhysics.Dynamics.FixtureProxy
 
----@class CS.FarseerPhysics.Dynamics.Joints.FixedMouseJoint
-CS.FarseerPhysics.Dynamics.Joints.FixedMouseJoint = {}
+---@class FarseerPhysics.Dynamics.Island
 
----@class CS.FarseerPhysics.Dynamics.Joints.Joint
-CS.FarseerPhysics.Dynamics.Joints.Joint = {}
+---@class FarseerPhysics.Dynamics.Joints.FixedMouseJoint
 
----@class CS.FarseerPhysics.Dynamics.Joints.JointEdge
-CS.FarseerPhysics.Dynamics.Joints.JointEdge = {}
+---@class FarseerPhysics.Dynamics.Joints.Joint
 
----@class CS.FarseerPhysics.Dynamics.Joints.RevoluteJoint
-CS.FarseerPhysics.Dynamics.Joints.RevoluteJoint = {}
+---@class FarseerPhysics.Dynamics.Joints.JointEdge
 
----@class CS.FarseerPhysics.Dynamics.Joints.WeldJoint
-CS.FarseerPhysics.Dynamics.Joints.WeldJoint = {}
+---@class FarseerPhysics.Dynamics.Joints.RevoluteJoint
 
----@class CS.FarseerPhysics.Dynamics.SolverIterations
-CS.FarseerPhysics.Dynamics.SolverIterations = {}
+---@class FarseerPhysics.Dynamics.Joints.WeldJoint
 
----@class CS.FarseerPhysics.Dynamics.TimeStep
-CS.FarseerPhysics.Dynamics.TimeStep = {}
+---@class FarseerPhysics.Dynamics.SolverIterations
 
----@class CS.FarseerPhysics.Fluids.FluidSystem2
-CS.FarseerPhysics.Fluids.FluidSystem2 = {}
+---@class FarseerPhysics.Dynamics.TimeStep
 
----@class CS.FluentResults.Error
-CS.FluentResults.Error = {}
+---@class FarseerPhysics.Fluids.FluidSystem2
 
----@class CS.FluentResults.Result<TValue>
-CS.FluentResults.Result = {}
+---@class FluentResults.Error
 
----@class CS.HarmonyLib.CodeInstruction
-CS.HarmonyLib.CodeInstruction = {}
+---@class FluentResults.Result
 
----@class CS.HarmonyLib.Harmony
-CS.HarmonyLib.Harmony = {}
+---@class FluentResults.Result<TValue>
 
----@class CS.Lidgren.Network.NetConnection
-CS.Lidgren.Network.NetConnection = {}
+---@class HarmonyLib.CodeInstruction
 
----@class CS.Lidgren.Network.NetIncomingMessage
-CS.Lidgren.Network.NetIncomingMessage = {}
+---@class HarmonyLib.Harmony
 
----@class CS.Lidgren.Network.NetPeerConfiguration
-CS.Lidgren.Network.NetPeerConfiguration = {}
+---@class Lidgren.Network.NetConnection
 
----@class CS.Lidgren.Network.NetSendResult
-CS.Lidgren.Network.NetSendResult = {}
+---@class Lidgren.Network.NetIncomingMessage
 
----@class CS.Lidgren.Network.NetServer
-CS.Lidgren.Network.NetServer = {}
+---@class Lidgren.Network.NetPeerConfiguration
 
----@class CS.LightInject.ILifetime
-CS.LightInject.ILifetime = {}
+---@class Lidgren.Network.NetSendResult
 
----@class CS.LightInject.Scope
-CS.LightInject.Scope = {}
+---@class Lidgren.Network.NetServer
 
----@class CS.LightInject.ServiceContainer
-CS.LightInject.ServiceContainer = {}
+---@class LightInject.ILifetime
 
----@class CS.Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions
-CS.Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions = {}
+---@class LightInject.Scope
 
----@class CS.Microsoft.CodeAnalysis.CSharp.CSharpParseOptions
-CS.Microsoft.CodeAnalysis.CSharp.CSharpParseOptions = {}
+---@class LightInject.ServiceContainer
 
----@class CS.Microsoft.CodeAnalysis.MetadataReference
-CS.Microsoft.CodeAnalysis.MetadataReference = {}
+---@class Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions
 
----@class CS.Microsoft.CodeAnalysis.SyntaxTree
-CS.Microsoft.CodeAnalysis.SyntaxTree = {}
+---@class Microsoft.CodeAnalysis.CSharp.CSharpParseOptions
 
----@class CS.Microsoft.Xna.Framework.Plane
-CS.Microsoft.Xna.Framework.Plane = {}
+---@class Microsoft.CodeAnalysis.MetadataReference
 
----@class CS.Microsoft.Xna.Framework.Quaternion
-CS.Microsoft.Xna.Framework.Quaternion = {}
+---@class Microsoft.CodeAnalysis.SyntaxTree
 
----@class CS.Microsoft.Xna.Framework.RectangleF
-CS.Microsoft.Xna.Framework.RectangleF = {}
+---@class Microsoft.Xna.Framework.Plane
 
----@class CS.Mono.Cecil.AssemblyNameReference
-CS.Mono.Cecil.AssemblyNameReference = {}
+---@class Microsoft.Xna.Framework.Quaternion
 
----@class CS.Mono.Cecil.ModuleDefinition
-CS.Mono.Cecil.ModuleDefinition = {}
+---@class Microsoft.Xna.Framework.RectangleF
 
----@class CS.MoonSharp.Interpreter.CoreModules
-CS.MoonSharp.Interpreter.CoreModules = {}
+---@class Mono.Cecil.AssemblyNameReference
 
----@class CS.MoonSharp.Interpreter.DataType
-CS.MoonSharp.Interpreter.DataType = {}
+---@class Mono.Cecil.ModuleDefinition
 
----@class CS.MoonSharp.Interpreter.DynValue
-CS.MoonSharp.Interpreter.DynValue = {}
+---@class MoonSharp.Interpreter.CoreModules
 
----@class CS.MoonSharp.Interpreter.Interop.BasicDescriptors.MemberDescriptorAccess
-CS.MoonSharp.Interpreter.Interop.BasicDescriptors.MemberDescriptorAccess = {}
+---@class MoonSharp.Interpreter.DataType
 
----@class CS.MoonSharp.Interpreter.Loaders.ScriptLoaderBase
-CS.MoonSharp.Interpreter.Loaders.ScriptLoaderBase = {}
+---@class MoonSharp.Interpreter.DynValue
 
----@class CS.MoonSharp.Interpreter.Platforms.PlatformAccessorBase
-CS.MoonSharp.Interpreter.Platforms.PlatformAccessorBase = {}
+---@class MoonSharp.Interpreter.Interop.BasicDescriptors.MemberDescriptorAccess
 
----@class CS.MoonSharp.Interpreter.Platforms.StandardFileType
-CS.MoonSharp.Interpreter.Platforms.StandardFileType = {}
+---@class MoonSharp.Interpreter.Loaders.ScriptLoaderBase
 
----@class CS.MoonSharp.Interpreter.Script
-CS.MoonSharp.Interpreter.Script = {}
+---@class MoonSharp.Interpreter.Platforms.PlatformAccessorBase
 
----@class CS.MoonSharp.Interpreter.Table
-CS.MoonSharp.Interpreter.Table = {}
+---@class MoonSharp.Interpreter.Platforms.StandardFileType
 
----@class CS.OneOf.OneOf<T0, T1>
-CS.OneOf.OneOf = {}
+---@class MoonSharp.Interpreter.Script
 
----@class CS.Sigil.Label
-CS.Sigil.Label = {}
+---@class MoonSharp.Interpreter.Table
 
----@class CS.Sigil.Local
-CS.Sigil.Local = {}
+---@class OneOf.OneOf<T0, T1>
 
----@class CS.Sigil.NonGeneric.Emit
-CS.Sigil.NonGeneric.Emit = {}
+---@class OneOf.OneOf<T0, T1, T2>
 
----@class CS.Steamworks.AppId
-CS.Steamworks.AppId = {}
+---@class Sigil.Label
 
----@class CS.Steamworks.AuthResponse
-CS.Steamworks.AuthResponse = {}
+---@class Sigil.Local
 
----@class CS.Steamworks.BeginAuthResult
-CS.Steamworks.BeginAuthResult = {}
+---@class Sigil.NonGeneric.Emit
 
----@class CS.Steamworks.Data.Image
-CS.Steamworks.Data.Image = {}
+---@class Steamworks.AppId
 
----@class CS.Steamworks.Data.OutgoingPacket
-CS.Steamworks.Data.OutgoingPacket = {}
+---@class Steamworks.AuthResponse
 
----@class CS.Steamworks.Data.PublishedFileId
-CS.Steamworks.Data.PublishedFileId = {}
+---@class Steamworks.BeginAuthResult
 
----@class CS.Steamworks.Data.SteamUGCDetails_t
-CS.Steamworks.Data.SteamUGCDetails_t = {}
+---@class Steamworks.Data.Image
 
----@class CS.Steamworks.Data.UgcAdditionalPreview
-CS.Steamworks.Data.UgcAdditionalPreview = {}
+---@class Steamworks.Data.OutgoingPacket
 
----@class CS.Steamworks.Friend.FriendGameInfo
-CS.Steamworks.Friend.FriendGameInfo = {}
+---@class Steamworks.Data.PublishedFileId
 
----@class CS.Steamworks.FriendState
-CS.Steamworks.FriendState = {}
+---@class Steamworks.Data.SteamUGCDetails_t
 
----@class CS.Steamworks.ISteamGameServer
-CS.Steamworks.ISteamGameServer = {}
+---@class Steamworks.Data.UgcAdditionalPreview
 
----@class CS.Steamworks.ItemState
-CS.Steamworks.ItemState = {}
+---@class Steamworks.Friend.FriendGameInfo
 
----@class CS.Steamworks.P2PSessionError
-CS.Steamworks.P2PSessionError = {}
+---@class Steamworks.FriendState
 
----@class CS.Steamworks.Relationship
-CS.Steamworks.Relationship = {}
+---@class Steamworks.ISteamGameServer
 
----@class CS.Steamworks.Result
-CS.Steamworks.Result = {}
+---@class Steamworks.ItemState
 
----@class CS.Steamworks.SteamClass
-CS.Steamworks.SteamClass = {}
+---@class Steamworks.P2PSessionError
 
----@class CS.Steamworks.SteamId
-CS.Steamworks.SteamId = {}
+---@class Steamworks.Relationship
 
----@class CS.Steamworks.SteamServerClass<T>
-CS.Steamworks.SteamServerClass = {}
+---@class Steamworks.Result
 
----@class CS.Steamworks.SteamServerInit
-CS.Steamworks.SteamServerInit = {}
+---@class Steamworks.SteamClass
 
----@class CS.Steamworks.Ugc.Editor
-CS.Steamworks.Ugc.Editor = {}
+---@class Steamworks.SteamId
 
----@class CS.Steamworks.Ugc.UserItemVote
-CS.Steamworks.Ugc.UserItemVote = {}
+---@class Steamworks.SteamServerClass<T>
 
----@class CS.Steamworks.Ugc.Visibility
-CS.Steamworks.Ugc.Visibility = {}
+---@class Steamworks.SteamServerInit
 
----@class CS.Steamworks.UserHasLicenseForAppResult
-CS.Steamworks.UserHasLicenseForAppResult = {}
+---@class Steamworks.Ugc.Editor
 
----@class CS.System.ArgumentException
-CS.System.ArgumentException = {}
+---@class Steamworks.Ugc.UserItemVote
 
----@class CS.System.AttributeUsageAttribute
-CS.System.AttributeUsageAttribute = {}
+---@class Steamworks.Ugc.Visibility
 
----@class CS.System.Collections.Concurrent.ConcurrentBag.WorkStealingQueue<T>
-CS.System.Collections.Concurrent.ConcurrentBag.WorkStealingQueue = {}
+---@class Steamworks.UserHasLicenseForAppResult
 
----@class CS.System.Collections.Concurrent.ConcurrentDictionary.Tables<TKey, TValue>
-CS.System.Collections.Concurrent.ConcurrentDictionary.Tables = {}
+---@class System.ArgumentException
 
----@class CS.System.Collections.Concurrent.ConcurrentQueueSegment<T>
-CS.System.Collections.Concurrent.ConcurrentQueueSegment = {}
+---@class System.AttributeUsageAttribute
 
----@class CS.System.Collections.Generic.Dictionary.Entry<TKey, TValue>
-CS.System.Collections.Generic.Dictionary.Entry = {}
+---@class System.Collections.Concurrent.ConcurrentBag.WorkStealingQueue<T>
 
----@class CS.System.Collections.Generic.HashSet.Entry<T>
-CS.System.Collections.Generic.HashSet.Entry = {}
+---@class System.Collections.Concurrent.ConcurrentDictionary.Node<TKey, TValue>
 
----@class CS.System.Collections.Generic.LinkedListNode<T>
-CS.System.Collections.Generic.LinkedListNode = {}
+---@class System.Collections.Concurrent.ConcurrentDictionary.Tables<TKey, TValue>
 
----@class CS.System.Collections.ICollection
-CS.System.Collections.ICollection = {}
+---@class System.Collections.Concurrent.ConcurrentQueueSegment<T>
 
----@class CS.System.Collections.IComparer
-CS.System.Collections.IComparer = {}
+---@class System.Collections.Concurrent.IProducerConsumerCollection<T>
 
----@class CS.System.Collections.IDictionaryEnumerator
-CS.System.Collections.IDictionaryEnumerator = {}
+---@class System.Collections.DictionaryEntry
 
----@class CS.System.Collections.IEqualityComparer
-CS.System.Collections.IEqualityComparer = {}
+---@class System.Collections.Generic.Dictionary.Entry<TKey, TValue>
 
----@class CS.System.Collections.Immutable.IBinaryTree
-CS.System.Collections.Immutable.IBinaryTree = {}
+---@class System.Collections.Generic.Dictionary.Enumerator<TKey, TValue>
 
----@class CS.System.Collections.Immutable.ImmutableDictionary.Comparers<TKey, TValue>
-CS.System.Collections.Immutable.ImmutableDictionary.Comparers = {}
+---@class System.Collections.Generic.Dictionary.KeyCollection<TKey, TValue>
 
----@class CS.System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>
-CS.System.Collections.Immutable.ImmutableDictionary.MutationInput = {}
+---@class System.Collections.Generic.Dictionary.ValueCollection<TKey, TValue>
 
----@class CS.System.Collections.Immutable.ImmutableHashSet.HashBucket<T>
-CS.System.Collections.Immutable.ImmutableHashSet.HashBucket = {}
+---@class System.Collections.Generic.HashSet.Entry<T>
 
----@class CS.System.Collections.Immutable.ImmutableHashSet.MutationInput<T>
-CS.System.Collections.Immutable.ImmutableHashSet.MutationInput = {}
+---@class System.Collections.Generic.HashSet.Enumerator<T>
 
----@class CS.System.Collections.Immutable.SortedInt32KeyNode<TValue>
-CS.System.Collections.Immutable.SortedInt32KeyNode = {}
+---@class System.Collections.Generic.IHashKeyCollection<TKey>
 
----@class CS.System.ConsoleCancelEventArgs
-CS.System.ConsoleCancelEventArgs = {}
+---@class System.Collections.Generic.InsertionBehavior
 
----@class CS.System.ConsoleColor
-CS.System.ConsoleColor = {}
+---@class System.Collections.Generic.LinkedList.Enumerator<T>
 
----@class CS.System.ConsoleKeyInfo
-CS.System.ConsoleKeyInfo = {}
+---@class System.Collections.Generic.LinkedListNode<T>
 
----@class CS.System.Currency
-CS.System.Currency = {}
+---@class System.Collections.Generic.List.Enumerator<T>
 
----@class CS.System.DateTime
-CS.System.DateTime = {}
+---@class System.Collections.Generic.PriorityQueue.UnorderedItemsCollection<TElement, TPriority>
 
----@class CS.System.DateTimeKind
-CS.System.DateTimeKind = {}
+---@class System.Collections.Generic.Queue.Enumerator<T>
 
----@class CS.System.DateTimeOffset
-CS.System.DateTimeOffset = {}
+---@class System.Collections.Generic.SortedList.KeyList<TKey, TValue>
 
----@class CS.System.Decimal.DecCalc
-CS.System.Decimal.DecCalc = {}
+---@class System.Collections.Generic.SortedList.ValueList<TKey, TValue>
 
----@class CS.System.Diagnostics.Stopwatch
-CS.System.Diagnostics.Stopwatch = {}
+---@class System.Collections.Generic.Stack.Enumerator<T>
 
----@class CS.System.Exception.DispatchState
-CS.System.Exception.DispatchState = {}
+---@class System.Collections.Generic.ValueListBuilder<T>
 
----@class CS.System.Exception.ExceptionMessageKind
-CS.System.Exception.ExceptionMessageKind = {}
+---@class System.Collections.ICollection
 
----@class CS.System.Globalization.CompareInfo
-CS.System.Globalization.CompareInfo = {}
+---@class System.Collections.IComparer
 
----@class CS.System.Globalization.CompareOptions
-CS.System.Globalization.CompareOptions = {}
+---@class System.Collections.IDictionaryEnumerator
 
----@class CS.System.Globalization.CultureInfo
-CS.System.Globalization.CultureInfo = {}
+---@class System.Collections.IEqualityComparer
 
----@class CS.System.Globalization.NumberStyles
-CS.System.Globalization.NumberStyles = {}
+---@class System.Collections.IList
 
----@class CS.System.Globalization.TimeSpanStyles
-CS.System.Globalization.TimeSpanStyles = {}
+---@class System.Collections.IStructuralComparable
 
----@class CS.System.Globalization.UnicodeCategory
-CS.System.Globalization.UnicodeCategory = {}
+---@class System.Collections.IStructuralEquatable
 
----@class CS.System.Guid
-CS.System.Guid = {}
+---@class System.Collections.Immutable.IBinaryTree
 
----@class CS.System.IDisposable
-CS.System.IDisposable = {}
+---@class System.Collections.Immutable.IImmutableArray
 
----@class CS.System.IFormatProvider
-CS.System.IFormatProvider = {}
+---@class System.Collections.Immutable.IImmutableDictionary<TKey, TValue>
 
----@class CS.System.IO.FileAccess
-CS.System.IO.FileAccess = {}
+---@class System.Collections.Immutable.IImmutableDictionaryInternal<TKey, TValue>
 
----@class CS.System.IO.FileMode
-CS.System.IO.FileMode = {}
+---@class System.Collections.Immutable.IImmutableList<T>
 
----@class CS.System.IO.FileShare
-CS.System.IO.FileShare = {}
+---@class System.Collections.Immutable.IImmutableListQueries<T>
 
----@class CS.System.IO.FileStream
-CS.System.IO.FileStream = {}
+---@class System.Collections.Immutable.IImmutableSet<T>
 
----@class CS.System.IO.MemoryStream
-CS.System.IO.MemoryStream = {}
+---@class System.Collections.Immutable.IOrderedCollection<T>
 
----@class CS.System.IO.SearchOption
-CS.System.IO.SearchOption = {}
+---@class System.Collections.Immutable.IStrongEnumerable<T, TEnumerator>
 
----@class CS.System.IO.SeekOrigin
-CS.System.IO.SeekOrigin = {}
+---@class System.Collections.Immutable.ImmutableArray.Builder<T>
 
----@class CS.System.IO.Stream
-CS.System.IO.Stream = {}
+---@class System.Collections.Immutable.ImmutableArray.Enumerator<T>
 
----@class CS.System.IO.TextReader
-CS.System.IO.TextReader = {}
+---@class System.Collections.Immutable.ImmutableDictionary.Builder<TKey, TValue>
 
----@class CS.System.IO.TextWriter
-CS.System.IO.TextWriter = {}
+---@class System.Collections.Immutable.ImmutableDictionary.Comparers<TKey, TValue>
 
----@class CS.System.IRuntimeMethodInfo
-CS.System.IRuntimeMethodInfo = {}
+---@class System.Collections.Immutable.ImmutableDictionary.Enumerator<TKey, TValue>
 
----@class CS.System.IntPtr
-CS.System.IntPtr = {}
+---@class System.Collections.Immutable.ImmutableDictionary.HashBucket<TKey, TValue>
 
----@class CS.System.Lazy<T>
-CS.System.Lazy = {}
+---@class System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior<TKey, TValue>
 
----@class CS.System.MidpointRounding
-CS.System.MidpointRounding = {}
+---@class System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>
 
----@class CS.System.ModuleHandle
-CS.System.ModuleHandle = {}
+---@class System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
 
----@class CS.System.Net.Http.HttpClient
-CS.System.Net.Http.HttpClient = {}
+---@class System.Collections.Immutable.ImmutableHashSet.Builder<T>
 
----@class CS.System.Net.IPEndPoint
-CS.System.Net.IPEndPoint = {}
+---@class System.Collections.Immutable.ImmutableHashSet.Enumerator<T>
 
----@class CS.System.Net.Sockets.AddressFamily
-CS.System.Net.Sockets.AddressFamily = {}
+---@class System.Collections.Immutable.ImmutableHashSet.HashBucket<T>
 
----@class CS.System.Random
-CS.System.Random = {}
+---@class System.Collections.Immutable.ImmutableHashSet.MutationInput<T>
 
----@class CS.System.Range
-CS.System.Range = {}
+---@class System.Collections.Immutable.ImmutableHashSet.MutationResult<T>
 
----@class CS.System.ReadOnlyMemory<T>
-CS.System.ReadOnlyMemory = {}
+---@class System.Collections.Immutable.ImmutableList.Builder<T>
 
----@class CS.System.Reflection.Assembly
-CS.System.Reflection.Assembly = {}
+---@class System.Collections.Immutable.ImmutableList.Enumerator<T>
 
----@class CS.System.Reflection.AssemblyName
-CS.System.Reflection.AssemblyName = {}
+---@class System.Collections.Immutable.ImmutableList.Node<T>
 
----@class CS.System.Reflection.Binder
-CS.System.Reflection.Binder = {}
+---@class System.Collections.Immutable.SortedInt32KeyNode<TValue>
 
----@class CS.System.Reflection.BindingFlags
-CS.System.Reflection.BindingFlags = {}
+---@class System.Collections.ObjectModel.ReadOnlyCollection<T>
 
----@class CS.System.Reflection.CallingConventions
-CS.System.Reflection.CallingConventions = {}
+---@class System.ConsoleCancelEventArgs
 
----@class CS.System.Reflection.ConstructorInfo
-CS.System.Reflection.ConstructorInfo = {}
+---@class System.ConsoleColor
 
----@class CS.System.Reflection.CorElementType
-CS.System.Reflection.CorElementType = {}
+---@class System.ConsoleKeyInfo
 
----@class CS.System.Reflection.Emit.ILGenerator
-CS.System.Reflection.Emit.ILGenerator = {}
+---@class System.DateTime
 
----@class CS.System.Reflection.Emit.ModuleBuilder
-CS.System.Reflection.Emit.ModuleBuilder = {}
+---@class System.DateTimeKind
 
----@class CS.System.Reflection.EventInfo
-CS.System.Reflection.EventInfo = {}
+---@class System.DateTimeOffset
 
----@class CS.System.Reflection.FieldInfo
-CS.System.Reflection.FieldInfo = {}
+---@class System.Decimal.DecCalc
 
----@class CS.System.Reflection.GenericParameterAttributes
-CS.System.Reflection.GenericParameterAttributes = {}
+---@class System.Diagnostics.Stopwatch
 
----@class CS.System.Reflection.InterfaceMapping
-CS.System.Reflection.InterfaceMapping = {}
+---@class System.Enum
 
----@class CS.System.Reflection.MemberInfo
-CS.System.Reflection.MemberInfo = {}
+---@class System.Exception.DispatchState
 
----@class CS.System.Reflection.MemberTypes
-CS.System.Reflection.MemberTypes = {}
+---@class System.Exception.ExceptionMessageKind
 
----@class CS.System.Reflection.MethodBase
-CS.System.Reflection.MethodBase = {}
+---@class System.Globalization.CompareInfo
 
----@class CS.System.Reflection.MethodInfo
-CS.System.Reflection.MethodInfo = {}
+---@class System.Globalization.CompareOptions
 
----@class CS.System.Reflection.Module
-CS.System.Reflection.Module = {}
+---@class System.Globalization.CultureInfo
 
----@class CS.System.Reflection.ParameterInfo
-CS.System.Reflection.ParameterInfo = {}
+---@class System.Globalization.NumberStyles
 
----@class CS.System.Reflection.ParameterModifier
-CS.System.Reflection.ParameterModifier = {}
+---@class System.Globalization.TimeSpanStyles
 
----@class CS.System.Reflection.PropertyInfo
-CS.System.Reflection.PropertyInfo = {}
+---@class System.Globalization.UnicodeCategory
 
----@class CS.System.Reflection.TypeAttributes
-CS.System.Reflection.TypeAttributes = {}
+---@class System.Guid
 
----@class CS.System.Runtime.CompilerServices.StrongBox<T>
-CS.System.Runtime.CompilerServices.StrongBox = {}
+---@class System.IBinaryFloatParseAndFormatInfo<TSelf>
 
----@class CS.System.Runtime.InteropServices.PosixSignalContext
-CS.System.Runtime.InteropServices.PosixSignalContext = {}
+---@class System.IBinaryIntegerParseAndFormatInfo<TSelf>
 
----@class CS.System.Runtime.InteropServices.PosixSignalRegistration
-CS.System.Runtime.InteropServices.PosixSignalRegistration = {}
+---@class System.ICloneable
 
----@class CS.System.Runtime.InteropServices.StructLayoutAttribute
-CS.System.Runtime.InteropServices.StructLayoutAttribute = {}
+---@class System.IComparable
 
----@class CS.System.Runtime.Loader.AssemblyDependencyResolver
-CS.System.Runtime.Loader.AssemblyDependencyResolver = {}
+---@class System.IComparable<T>
 
----@class CS.System.Runtime.Loader.AssemblyLoadContext
-CS.System.Runtime.Loader.AssemblyLoadContext = {}
+---@class System.IConvertible
 
----@class CS.System.Runtime.Serialization.SafeSerializationEventArgs
-CS.System.Runtime.Serialization.SafeSerializationEventArgs = {}
+---@class System.IDisposable
 
----@class CS.System.Runtime.Serialization.SerializationInfo
-CS.System.Runtime.Serialization.SerializationInfo = {}
+---@class System.IEquatable<T>
 
----@class CS.System.Runtime.Serialization.StreamingContext
-CS.System.Runtime.Serialization.StreamingContext = {}
+---@class System.IFormatProvider
 
----@class CS.System.RuntimeType
-CS.System.RuntimeType = {}
+---@class System.IFormattable
 
----@class CS.System.RuntimeTypeHandle
-CS.System.RuntimeTypeHandle = {}
+---@class System.IO.FileAccess
 
----@class CS.System.StringComparison
-CS.System.StringComparison = {}
+---@class System.IO.FileMode
 
----@class CS.System.StringSplitOptions
-CS.System.StringSplitOptions = {}
+---@class System.IO.FileShare
 
----@class CS.System.Text.CompositeFormat
-CS.System.Text.CompositeFormat = {}
+---@class System.IO.FileStream
 
----@class CS.System.Text.Encoding
-CS.System.Text.Encoding = {}
+---@class System.IO.MemoryStream
 
----@class CS.System.Text.NormalizationForm
-CS.System.Text.NormalizationForm = {}
+---@class System.IO.SearchOption
 
----@class CS.System.Text.RegularExpressions.Group
-CS.System.Text.RegularExpressions.Group = {}
+---@class System.IO.SeekOrigin
 
----@class CS.System.Text.RegularExpressions.Regex
-CS.System.Text.RegularExpressions.Regex = {}
+---@class System.IO.Stream
 
----@class CS.System.Text.Rune
-CS.System.Text.Rune = {}
+---@class System.IO.TextReader
 
----@class CS.System.Text.StringBuilder.AppendInterpolatedStringHandler
-CS.System.Text.StringBuilder.AppendInterpolatedStringHandler = {}
+---@class System.IO.TextWriter
 
----@class CS.System.Text.StringBuilder.ChunkEnumerator
-CS.System.Text.StringBuilder.ChunkEnumerator = {}
+---@class System.IParsable<TSelf>
 
----@class CS.System.Text.TrimType
-CS.System.Text.TrimType = {}
+---@class System.IRuntimeMethodInfo
 
----@class CS.System.Text.Unicode.UnicodeRange
-CS.System.Text.Unicode.UnicodeRange = {}
+---@class System.ISpanFormattable
 
----@class CS.System.Threading.CancellationToken
-CS.System.Threading.CancellationToken = {}
+---@class System.ISpanParsable<TSelf>
 
----@class CS.System.Threading.ReaderWriterLockSlim
-CS.System.Threading.ReaderWriterLockSlim = {}
+---@class System.IUtf8SpanFormattable
 
----@class CS.System.Threading.SemaphoreSlim
-CS.System.Threading.SemaphoreSlim = {}
+---@class System.IUtf8SpanParsable<TSelf>
 
----@class CS.System.Threading.Tasks.Task<TResult>
-CS.System.Threading.Tasks.Task = {}
+---@class System.IUtfChar<TSelf>
 
----@class CS.System.Threading.Tasks.TaskCompletionSource<TResult>
-CS.System.Threading.Tasks.TaskCompletionSource = {}
+---@class System.IntPtr
 
----@class CS.System.Threading.Thread
-CS.System.Threading.Thread = {}
+---@class System.Lazy<T>
 
----@class CS.System.Threading.ThreadLocal<T>
-CS.System.Threading.ThreadLocal = {}
+---@class System.Linq.IOrderedEnumerable<TElement>
 
----@class CS.System.Tuple<T1, T2>
-CS.System.Tuple = {}
+---@class System.MidpointRounding
 
----@class CS.System.TypeCode
-CS.System.TypeCode = {}
+---@class System.ModuleHandle
 
----@class CS.System.UIntPtr
-CS.System.UIntPtr = {}
+---@class System.Net.Http.HttpClient
 
----@class CS.System.ValueTuple<T1, T2>
-CS.System.ValueTuple = {}
+---@class System.Net.IPEndPoint
 
----@class CS.System.Version
-CS.System.Version = {}
+---@class System.Net.Sockets.AddressFamily
 
----@class CS.System.WeakReference<T>
-CS.System.WeakReference = {}
+---@class System.Numerics.IAdditionOperators<TSelf, TOther, TResult>
 
----@class CS.System.Xml.Linq.LoadOptions
-CS.System.Xml.Linq.LoadOptions = {}
+---@class System.Numerics.IAdditiveIdentity<TSelf, TResult>
 
----@class CS.System.Xml.Linq.ReaderOptions
-CS.System.Xml.Linq.ReaderOptions = {}
+---@class System.Numerics.IBinaryFloatingPointIeee754<TSelf>
 
----@class CS.System.Xml.Linq.SaveOptions
-CS.System.Xml.Linq.SaveOptions = {}
+---@class System.Numerics.IBinaryInteger<TSelf>
 
----@class CS.System.Xml.Linq.XDeclaration
-CS.System.Xml.Linq.XDeclaration = {}
+---@class System.Numerics.IBinaryNumber<TSelf>
 
----@class CS.System.Xml.Linq.XDocumentType
-CS.System.Xml.Linq.XDocumentType = {}
+---@class System.Numerics.IBitwiseOperators<TSelf, TOther, TResult>
 
----@class CS.System.Xml.Linq.XElement.AsyncConstructionSentry
-CS.System.Xml.Linq.XElement.AsyncConstructionSentry = {}
+---@class System.Numerics.IComparisonOperators<TSelf, TOther, TResult>
 
----@class CS.System.Xml.Linq.XNamespace
-CS.System.Xml.Linq.XNamespace = {}
+---@class System.Numerics.IDecrementOperators<TSelf>
 
----@class CS.System.Xml.Linq.XNodeDocumentOrderComparer
-CS.System.Xml.Linq.XNodeDocumentOrderComparer = {}
+---@class System.Numerics.IDivisionOperators<TSelf, TOther, TResult>
 
----@class CS.System.Xml.Linq.XNodeEqualityComparer
-CS.System.Xml.Linq.XNodeEqualityComparer = {}
+---@class System.Numerics.IEqualityOperators<TSelf, TOther, TResult>
 
----@class CS.System.Xml.Linq.XObjectChangeEventArgs
-CS.System.Xml.Linq.XObjectChangeEventArgs = {}
+---@class System.Numerics.IExponentialFunctions<TSelf>
 
----@class CS.System.Xml.Linq.XStreamingElement
-CS.System.Xml.Linq.XStreamingElement = {}
+---@class System.Numerics.IFloatingPoint<TSelf>
 
----@class CS.System.Xml.Schema.XmlSchema
-CS.System.Xml.Schema.XmlSchema = {}
+---@class System.Numerics.IFloatingPointConstants<TSelf>
 
----@class CS.System.Xml.XmlNodeType
-CS.System.Xml.XmlNodeType = {}
+---@class System.Numerics.IFloatingPointIeee754<TSelf>
 
----@class CS.System.Xml.XmlReader
-CS.System.Xml.XmlReader = {}
+---@class System.Numerics.IHyperbolicFunctions<TSelf>
 
----@class CS.System.Xml.XmlReaderSettings
-CS.System.Xml.XmlReaderSettings = {}
+---@class System.Numerics.IIncrementOperators<TSelf>
 
----@class CS.System.Xml.XmlWriter
-CS.System.Xml.XmlWriter = {}
+---@class System.Numerics.ILogarithmicFunctions<TSelf>
 
----@class CS.System.Xml.XmlWriterSettings
-CS.System.Xml.XmlWriterSettings = {}
+---@class System.Numerics.IMinMaxValue<TSelf>
+
+---@class System.Numerics.IModulusOperators<TSelf, TOther, TResult>
+
+---@class System.Numerics.IMultiplicativeIdentity<TSelf, TResult>
+
+---@class System.Numerics.IMultiplyOperators<TSelf, TOther, TResult>
+
+---@class System.Numerics.INumber<TSelf>
+
+---@class System.Numerics.INumberBase<TSelf>
+
+---@class System.Numerics.IPowerFunctions<TSelf>
+
+---@class System.Numerics.IRootFunctions<TSelf>
+
+---@class System.Numerics.IShiftOperators<TSelf, TOther, TResult>
+
+---@class System.Numerics.ISignedNumber<TSelf>
+
+---@class System.Numerics.ISubtractionOperators<TSelf, TOther, TResult>
+
+---@class System.Numerics.ITrigonometricFunctions<TSelf>
+
+---@class System.Numerics.IUnaryNegationOperators<TSelf, TResult>
+
+---@class System.Numerics.IUnaryPlusOperators<TSelf, TResult>
+
+---@class System.Numerics.IUnsignedNumber<TSelf>
+
+---@class System.Random
+
+---@class System.Range
+
+---@class System.ReadOnlyMemory<T>
+
+---@class System.ReadOnlySpan<T>
+
+---@class System.Reflection.Assembly
+
+---@class System.Reflection.AssemblyName
+
+---@class System.Reflection.Binder
+
+---@class System.Reflection.BindingFlags
+
+---@class System.Reflection.CallingConventions
+
+---@class System.Reflection.ConstructorInfo
+
+---@class System.Reflection.CorElementType
+
+---@class System.Reflection.Emit.ILGenerator
+
+---@class System.Reflection.Emit.ModuleBuilder
+
+---@class System.Reflection.EventInfo
+
+---@class System.Reflection.FieldInfo
+
+---@class System.Reflection.GenericParameterAttributes
+
+---@class System.Reflection.ICustomAttributeProvider
+
+---@class System.Reflection.IReflect
+
+---@class System.Reflection.InterfaceMapping
+
+---@class System.Reflection.MemberInfo
+
+---@class System.Reflection.MemberTypes
+
+---@class System.Reflection.MethodBase
+
+---@class System.Reflection.MethodInfo
+
+---@class System.Reflection.Module
+
+---@class System.Reflection.ParameterInfo
+
+---@class System.Reflection.ParameterModifier
+
+---@class System.Reflection.PropertyInfo
+
+---@class System.Reflection.TypeAttributes
+
+---@class System.Runtime.CompilerServices.ConditionalWeakTable<TKey, TValue>
+
+---@class System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
+
+---@class System.Runtime.CompilerServices.StringHandleOnStack
+
+---@class System.Runtime.CompilerServices.StrongBox<T>
+
+---@class System.Runtime.InteropServices.PosixSignalContext
+
+---@class System.Runtime.InteropServices.PosixSignalRegistration
+
+---@class System.Runtime.InteropServices.StructLayoutAttribute
+
+---@class System.Runtime.Loader.AssemblyDependencyResolver
+
+---@class System.Runtime.Loader.AssemblyLoadContext
+
+---@class System.Runtime.Serialization.IDeserializationCallback
+
+---@class System.Runtime.Serialization.ISerializable
+
+---@class System.Runtime.Serialization.SerializationInfo
+
+---@class System.Runtime.Serialization.StreamingContext
+
+---@class System.RuntimeType
+
+---@class System.RuntimeTypeHandle
+
+---@class System.Span<T>
+
+---@class System.StringComparison
+
+---@class System.StringSplitOptions
+
+---@class System.Text.CompositeFormat
+
+---@class System.Text.Encoding
+
+---@class System.Text.NormalizationForm
+
+---@class System.Text.RegularExpressions.GroupCollection
+
+---@class System.Text.RegularExpressions.Regex
+
+---@class System.Text.StringBuilder.AppendInterpolatedStringHandler
+
+---@class System.Text.StringBuilder.ChunkEnumerator
+
+---@class System.Text.StringRuneEnumerator
+
+---@class System.Text.TrimType
+
+---@class System.Text.Unicode.UnicodeRange
+
+---@class System.Threading.CancellationToken
+
+---@class System.Threading.ReaderWriterLockSlim
+
+---@class System.Threading.SemaphoreSlim
+
+---@class System.Threading.Tasks.Task
+
+---@class System.Threading.Tasks.Task<TResult>
+
+---@class System.Threading.Tasks.TaskCompletionSource<TResult>
+
+---@class System.Threading.Thread
+
+---@class System.Threading.ThreadLocal<T>
+
+---@class System.Tuple<T1, T2>
+
+---@class System.TypeCode
+
+---@class System.UIntPtr
+
+---@class System.ValueTuple<T1, T2>
+
+---@class System.ValueTuple<T1, T2, T3>
+
+---@class System.Version
+
+---@class System.WeakReference<T>
+
+---@class System.Xml.Linq.LoadOptions
+
+---@class System.Xml.Linq.ReaderOptions
+
+---@class System.Xml.Linq.SaveOptions
+
+---@class System.Xml.Linq.XDeclaration
+
+---@class System.Xml.Linq.XDocumentType
+
+---@class System.Xml.Linq.XNamespace
+
+---@class System.Xml.Linq.XNodeDocumentOrderComparer
+
+---@class System.Xml.Linq.XNodeEqualityComparer
+
+---@class System.Xml.Linq.XObjectChangeEventArgs
+
+---@class System.Xml.Linq.XStreamingElement
+
+---@class System.Xml.Schema.XmlSchema
+
+---@class System.Xml.XmlNodeType
+
+---@class System.Xml.XmlReader
+
+---@class System.Xml.XmlReaderSettings
+
+---@class System.Xml.XmlWriter
+
+---@class System.Xml.XmlWriterSettings
