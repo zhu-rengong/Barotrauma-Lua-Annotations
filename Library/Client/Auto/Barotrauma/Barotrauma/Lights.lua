@@ -426,6 +426,8 @@ function CS.Barotrauma.Lights.LightSource.DebugDrawVertices(spriteBatch) end
 ---@param transform Microsoft.Xna.Framework.Matrix
 ---@param allowRecalculation System.Boolean
 ---@param recalculationCount System.Int32
+---@return nil
+---@return System.Int32 # recalculationCount
 function CS.Barotrauma.Lights.LightSource.DrawLightVolume(spriteBatch, lightEffect, transform, allowRecalculation, recalculationCount) end
 
 function CS.Barotrauma.Lights.LightSource.Reset() end

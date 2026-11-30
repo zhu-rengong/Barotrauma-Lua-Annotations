@@ -208,6 +208,7 @@ function CS.Microsoft.Xna.Framework.Graphics.Texture2D.CreateTex2DFromBitmap(bso
 ---@return SharpDX.WIC.BitmapDecoder # decoder
 function CS.Microsoft.Xna.Framework.Graphics.Texture2D.LoadBitmap(stream) end
 
+---@protected
 ---@nodiscard
 ---@return SharpDX.Direct3D11.Texture2DDescription
 function CS.Microsoft.Xna.Framework.Graphics.Texture2D.GetTexture2DDescription() end
@@ -222,6 +223,7 @@ function CS.Microsoft.Xna.Framework.Graphics.Texture2D.CreateTexture() end
 ---@return SharpDX.Direct3D11.ShaderResourceView
 function CS.Microsoft.Xna.Framework.Graphics.Texture2D.CreateShaderResourceView() end
 
+---@protected
 ---@nodiscard
 ---@return SharpDX.DXGI.SampleDescription
 function CS.Microsoft.Xna.Framework.Graphics.Texture2D.CreateSampleDescription() end

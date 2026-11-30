@@ -201,7 +201,7 @@ function CS.Barotrauma.Plugins.SettingsService.ReadSettings(message, client) end
 ---@param message Barotrauma.Networking.IReadMessage
 ---@param identifier Barotrauma.Identifier
 ---@param client Barotrauma.Networking.Client
----@return Barotrauma.Networking.SegmentTableReader.BreakSegmentReading
+---@return Barotrauma.Networking.SegmentTableReader.BreakSegmentReading<Barotrauma.Identifier>
 function CS.Barotrauma.Plugins.SettingsService.ReadSetting(message, identifier, client) end
 
 ---@private

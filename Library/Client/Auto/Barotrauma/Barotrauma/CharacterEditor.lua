@@ -839,4 +839,5 @@ function CS.Barotrauma.CharacterEditor.Wizard.View.IsType(element, type) end
 ---@param generic0 userdata
 ---@param instance T
 ---@return T
+---@return T # instance
 function CS.Barotrauma.CharacterEditor.Wizard.View.Get(generic0, instance) end

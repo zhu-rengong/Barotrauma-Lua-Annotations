@@ -354,14 +354,14 @@ function CS.Microsoft.Xna.Framework.MathHelper.IsPowerOfTwo(value) end
 CS.Microsoft.Xna.Framework.Matrix = {}
 
 ---@nodiscard
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix1 Microsoft.Xna.Framework.Matrix
 ---@param matrix2 Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.Add(matrix1, matrix2) end
 
 ---@nodiscard
----@overload fun(objectPosition: Microsoft.Xna.Framework.Vector3, cameraPosition: Microsoft.Xna.Framework.Vector3, cameraUpVector: Microsoft.Xna.Framework.Vector3, cameraForwardVector: Microsoft.Xna.Framework.Vector3 | nil): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(objectPosition: Microsoft.Xna.Framework.Vector3, cameraPosition: Microsoft.Xna.Framework.Vector3, cameraUpVector: Microsoft.Xna.Framework.Vector3, cameraForwardVector: Microsoft.Xna.Framework.Vector3 | nil): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@param objectPosition Microsoft.Xna.Framework.Vector3
 ---@param cameraPosition Microsoft.Xna.Framework.Vector3
 ---@param cameraUpVector Microsoft.Xna.Framework.Vector3
@@ -370,7 +370,7 @@ function CS.Microsoft.Xna.Framework.Matrix.Add(matrix1, matrix2) end
 function CS.Microsoft.Xna.Framework.Matrix.CreateBillboard(objectPosition, cameraPosition, cameraUpVector, cameraForwardVector) end
 
 ---@nodiscard
----@overload fun(objectPosition: Microsoft.Xna.Framework.Vector3, cameraPosition: Microsoft.Xna.Framework.Vector3, rotateAxis: Microsoft.Xna.Framework.Vector3, cameraForwardVector: Microsoft.Xna.Framework.Vector3 | nil, objectForwardVector: Microsoft.Xna.Framework.Vector3 | nil): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(objectPosition: Microsoft.Xna.Framework.Vector3, cameraPosition: Microsoft.Xna.Framework.Vector3, rotateAxis: Microsoft.Xna.Framework.Vector3, cameraForwardVector: Microsoft.Xna.Framework.Vector3 | nil, objectForwardVector: Microsoft.Xna.Framework.Vector3 | nil): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@param objectPosition Microsoft.Xna.Framework.Vector3
 ---@param cameraPosition Microsoft.Xna.Framework.Vector3
 ---@param rotateAxis Microsoft.Xna.Framework.Vector3
@@ -380,14 +380,14 @@ function CS.Microsoft.Xna.Framework.Matrix.CreateBillboard(objectPosition, camer
 function CS.Microsoft.Xna.Framework.Matrix.CreateConstrainedBillboard(objectPosition, cameraPosition, rotateAxis, cameraForwardVector, objectForwardVector) end
 
 ---@nodiscard
----@overload fun(axis: Microsoft.Xna.Framework.Vector3, angle: System.Single): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(axis: Microsoft.Xna.Framework.Vector3, angle: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@param axis Microsoft.Xna.Framework.Vector3
 ---@param angle System.Single
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.CreateFromAxisAngle(axis, angle) end
 
 ---@nodiscard
----@overload fun(quaternion: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(quaternion: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Matrix
 ---@param quaternion Microsoft.Xna.Framework.Quaternion
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.CreateFromQuaternion(quaternion) end
@@ -401,7 +401,7 @@ function CS.Microsoft.Xna.Framework.Matrix.CreateFromQuaternion(quaternion) end
 function CS.Microsoft.Xna.Framework.Matrix.CreateFromYawPitchRoll(yaw, pitch, roll) end
 
 ---@nodiscard
----@overload fun(cameraPosition: Microsoft.Xna.Framework.Vector3, cameraTarget: Microsoft.Xna.Framework.Vector3, cameraUpVector: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(cameraPosition: Microsoft.Xna.Framework.Vector3, cameraTarget: Microsoft.Xna.Framework.Vector3, cameraUpVector: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@param cameraPosition Microsoft.Xna.Framework.Vector3
 ---@param cameraTarget Microsoft.Xna.Framework.Vector3
 ---@param cameraUpVector Microsoft.Xna.Framework.Vector3
@@ -474,7 +474,7 @@ function CS.Microsoft.Xna.Framework.Matrix.CreateRotationZ(radians) end
 ---@nodiscard
 ---@overload fun(scales: Microsoft.Xna.Framework.Vector3): Microsoft.Xna.Framework.Matrix
 ---@overload fun(scale: System.Single): nil, Microsoft.Xna.Framework.Matrix
----@overload fun(scales: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(scales: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@overload fun(xScale: System.Single, yScale: System.Single, zScale: System.Single): Microsoft.Xna.Framework.Matrix
 ---@overload fun(xScale: System.Single, yScale: System.Single, zScale: System.Single): nil, Microsoft.Xna.Framework.Matrix
 ---@param scale System.Single
@@ -482,14 +482,14 @@ function CS.Microsoft.Xna.Framework.Matrix.CreateRotationZ(radians) end
 function CS.Microsoft.Xna.Framework.Matrix.CreateScale(scale) end
 
 ---@nodiscard
----@overload fun(lightDirection: Microsoft.Xna.Framework.Vector3, plane: Microsoft.Xna.Framework.Plane): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(lightDirection: Microsoft.Xna.Framework.Vector3, plane: Microsoft.Xna.Framework.Plane): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Plane, Microsoft.Xna.Framework.Matrix
 ---@param lightDirection Microsoft.Xna.Framework.Vector3
 ---@param plane Microsoft.Xna.Framework.Plane
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.CreateShadow(lightDirection, plane) end
 
 ---@nodiscard
----@overload fun(position: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(position: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@overload fun(xPosition: System.Single, yPosition: System.Single, zPosition: System.Single): Microsoft.Xna.Framework.Matrix
 ---@overload fun(xPosition: System.Single, yPosition: System.Single, zPosition: System.Single): nil, Microsoft.Xna.Framework.Matrix
 ---@param position Microsoft.Xna.Framework.Vector3
@@ -497,13 +497,13 @@ function CS.Microsoft.Xna.Framework.Matrix.CreateShadow(lightDirection, plane) e
 function CS.Microsoft.Xna.Framework.Matrix.CreateTranslation(position) end
 
 ---@nodiscard
----@overload fun(value: Microsoft.Xna.Framework.Plane): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(value: Microsoft.Xna.Framework.Plane): nil, Microsoft.Xna.Framework.Plane, Microsoft.Xna.Framework.Matrix
 ---@param value Microsoft.Xna.Framework.Plane
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.CreateReflection(value) end
 
 ---@nodiscard
----@overload fun(position: Microsoft.Xna.Framework.Vector3, forward: Microsoft.Xna.Framework.Vector3, up: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(position: Microsoft.Xna.Framework.Vector3, forward: Microsoft.Xna.Framework.Vector3, up: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix
 ---@param position Microsoft.Xna.Framework.Vector3
 ---@param forward Microsoft.Xna.Framework.Vector3
 ---@param up Microsoft.Xna.Framework.Vector3
@@ -523,8 +523,8 @@ function CS.Microsoft.Xna.Framework.Matrix.Determinant() end
 
 ---@nodiscard
 ---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, divider: System.Single): Microsoft.Xna.Framework.Matrix
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, divider: System.Single): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, divider: System.Single): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix1 Microsoft.Xna.Framework.Matrix
 ---@param matrix2 Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
@@ -541,13 +541,13 @@ function CS.Microsoft.Xna.Framework.Matrix.Equals(other) end
 function CS.Microsoft.Xna.Framework.Matrix.GetHashCode() end
 
 ---@nodiscard
----@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.Invert(matrix) end
 
 ---@nodiscard
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix, amount: System.Single): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix, amount: System.Single): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix1 Microsoft.Xna.Framework.Matrix
 ---@param matrix2 Microsoft.Xna.Framework.Matrix
 ---@param amount System.Single
@@ -556,8 +556,8 @@ function CS.Microsoft.Xna.Framework.Matrix.Lerp(matrix1, matrix2, amount) end
 
 ---@nodiscard
 ---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, scaleFactor: System.Single): Microsoft.Xna.Framework.Matrix
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix1 Microsoft.Xna.Framework.Matrix
 ---@param matrix2 Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
@@ -569,13 +569,13 @@ function CS.Microsoft.Xna.Framework.Matrix.Multiply(matrix1, matrix2) end
 function CS.Microsoft.Xna.Framework.Matrix.ToFloatArray(matrix) end
 
 ---@nodiscard
----@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.Negate(matrix) end
 
 ---@nodiscard
----@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix1: Microsoft.Xna.Framework.Matrix, matrix2: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix1 Microsoft.Xna.Framework.Matrix
 ---@param matrix2 Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
@@ -586,7 +586,7 @@ function CS.Microsoft.Xna.Framework.Matrix.Subtract(matrix1, matrix2) end
 function CS.Microsoft.Xna.Framework.Matrix.ToString() end
 
 ---@nodiscard
----@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Matrix
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Matrix
 function CS.Microsoft.Xna.Framework.Matrix.Transpose(matrix) end
@@ -594,6 +594,7 @@ function CS.Microsoft.Xna.Framework.Matrix.Transpose(matrix) end
 ---@private
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return nil
+---@return Microsoft.Xna.Framework.Matrix # matrix
 ---@return System.Single # major
 ---@return System.Single # minor1
 ---@return System.Single # minor2
@@ -679,9 +680,9 @@ CS.Microsoft.Xna.Framework.Rectangle = {}
 ---@overload fun(value: Microsoft.Xna.Framework.Rectangle): System.Boolean
 ---@overload fun(x: System.Int32, y: System.Int32): System.Boolean
 ---@overload fun(x: System.Single, y: System.Single): System.Boolean
----@overload fun(value: Microsoft.Xna.Framework.Point): nil, System.Boolean
----@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, System.Boolean
----@overload fun(value: Microsoft.Xna.Framework.Rectangle): nil, System.Boolean
+---@overload fun(value: Microsoft.Xna.Framework.Point): nil, Microsoft.Xna.Framework.Point, System.Boolean
+---@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, System.Boolean
+---@overload fun(value: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle, System.Boolean
 ---@param value Microsoft.Xna.Framework.Point
 ---@return System.Boolean
 function CS.Microsoft.Xna.Framework.Rectangle.Contains(value) end
@@ -702,13 +703,13 @@ function CS.Microsoft.Xna.Framework.Rectangle.GetHashCode() end
 function CS.Microsoft.Xna.Framework.Rectangle.Inflate(amount) end
 
 ---@nodiscard
----@overload fun(value: Microsoft.Xna.Framework.Rectangle): nil, System.Boolean
+---@overload fun(value: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle, System.Boolean
 ---@param value Microsoft.Xna.Framework.Rectangle
 ---@return System.Boolean
 function CS.Microsoft.Xna.Framework.Rectangle.Intersects(value) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Rectangle, value2: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle
+---@overload fun(value1: Microsoft.Xna.Framework.Rectangle, value2: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle, Microsoft.Xna.Framework.Rectangle, Microsoft.Xna.Framework.Rectangle
 ---@param value1 Microsoft.Xna.Framework.Rectangle
 ---@param value2 Microsoft.Xna.Framework.Rectangle
 ---@return Microsoft.Xna.Framework.Rectangle
@@ -725,7 +726,7 @@ function CS.Microsoft.Xna.Framework.Rectangle.Offset(amount) end
 function CS.Microsoft.Xna.Framework.Rectangle.ToString() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Rectangle, value2: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle
+---@overload fun(value1: Microsoft.Xna.Framework.Rectangle, value2: Microsoft.Xna.Framework.Rectangle): nil, Microsoft.Xna.Framework.Rectangle, Microsoft.Xna.Framework.Rectangle, Microsoft.Xna.Framework.Rectangle
 ---@param value1 Microsoft.Xna.Framework.Rectangle
 ---@param value2 Microsoft.Xna.Framework.Rectangle
 ---@return Microsoft.Xna.Framework.Rectangle
@@ -764,14 +765,14 @@ function CS.Microsoft.Xna.Framework.Rectangle.__new(location, size) end
 CS.Microsoft.Xna.Framework.Vector2 = {}
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Add(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, value3: Microsoft.Xna.Framework.Vector2, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, value3: Microsoft.Xna.Framework.Vector2, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@param value3 Microsoft.Xna.Framework.Vector2
@@ -781,7 +782,7 @@ function CS.Microsoft.Xna.Framework.Vector2.Add(value1, value2) end
 function CS.Microsoft.Xna.Framework.Vector2.Barycentric(value1, value2, value3, amount1, amount2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, value3: Microsoft.Xna.Framework.Vector2, value4: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, value3: Microsoft.Xna.Framework.Vector2, value4: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@param value3 Microsoft.Xna.Framework.Vector2
@@ -791,7 +792,7 @@ function CS.Microsoft.Xna.Framework.Vector2.Barycentric(value1, value2, value3, 
 function CS.Microsoft.Xna.Framework.Vector2.CatmullRom(value1, value2, value3, value4, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, min: Microsoft.Xna.Framework.Vector2, max: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, min: Microsoft.Xna.Framework.Vector2, max: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param min Microsoft.Xna.Framework.Vector2
 ---@param max Microsoft.Xna.Framework.Vector2
@@ -799,14 +800,14 @@ function CS.Microsoft.Xna.Framework.Vector2.CatmullRom(value1, value2, value3, v
 function CS.Microsoft.Xna.Framework.Vector2.Clamp(value1, min, max) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return System.Single
 function CS.Microsoft.Xna.Framework.Vector2.Distance(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return System.Single
@@ -814,15 +815,15 @@ function CS.Microsoft.Xna.Framework.Vector2.DistanceSquared(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector2, divider: System.Single): Microsoft.Xna.Framework.Vector2
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, divider: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, divider: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Divide(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return System.Single
@@ -839,7 +840,7 @@ function CS.Microsoft.Xna.Framework.Vector2.Equals(obj) end
 function CS.Microsoft.Xna.Framework.Vector2.GetHashCode() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, tangent1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, tangent2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, tangent1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, tangent2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param tangent1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
@@ -857,7 +858,7 @@ function CS.Microsoft.Xna.Framework.Vector2.Length() end
 function CS.Microsoft.Xna.Framework.Vector2.LengthSquared() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@param amount System.Single
@@ -865,7 +866,7 @@ function CS.Microsoft.Xna.Framework.Vector2.LengthSquared() end
 function CS.Microsoft.Xna.Framework.Vector2.Lerp(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@param amount System.Single
@@ -873,14 +874,14 @@ function CS.Microsoft.Xna.Framework.Vector2.Lerp(value1, value2, amount) end
 function CS.Microsoft.Xna.Framework.Vector2.LerpPrecise(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Max(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
@@ -888,32 +889,32 @@ function CS.Microsoft.Xna.Framework.Vector2.Min(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector2, scaleFactor: System.Single): Microsoft.Xna.Framework.Vector2
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Multiply(value1, value2) end
 
 ---@nodiscard
----@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Negate(value) end
 
 ---@overload fun(value: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
----@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Normalize() end
 
 ---@nodiscard
----@overload fun(vector: Microsoft.Xna.Framework.Vector2, normal: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(vector: Microsoft.Xna.Framework.Vector2, normal: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param vector Microsoft.Xna.Framework.Vector2
 ---@param normal Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Reflect(vector, normal) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2, amount: System.Single): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@param amount System.Single
@@ -921,7 +922,7 @@ function CS.Microsoft.Xna.Framework.Vector2.Reflect(vector, normal) end
 function CS.Microsoft.Xna.Framework.Vector2.SmoothStep(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
+---@overload fun(value1: Microsoft.Xna.Framework.Vector2, value2: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param value1 Microsoft.Xna.Framework.Vector2
 ---@param value2 Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
@@ -937,21 +938,21 @@ function CS.Microsoft.Xna.Framework.Vector2.ToPoint() end
 
 ---@nodiscard
 ---@overload fun(value: Microsoft.Xna.Framework.Vector2, rotation: Microsoft.Xna.Framework.Quaternion): Microsoft.Xna.Framework.Vector2
----@overload fun(position: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector2
----@overload fun(value: Microsoft.Xna.Framework.Vector2, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector2
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector2[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32)
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32)
+---@overload fun(position: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector2
+---@overload fun(value: Microsoft.Xna.Framework.Vector2, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Vector2
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[]): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector2[]): nil, Microsoft.Xna.Framework.Quaternion
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Quaternion
 ---@param position Microsoft.Xna.Framework.Vector2
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.Microsoft.Xna.Framework.Vector2.Transform(position, matrix) end
 
 ---@nodiscard
----@overload fun(normal: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector2
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32)
+---@overload fun(normal: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector2
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[]): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector2[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector2[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Matrix
 ---@param normal Microsoft.Xna.Framework.Vector2
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Vector2
@@ -1007,14 +1008,14 @@ function CS.Microsoft.Xna.Framework.Vector2.__new(value) end
 CS.Microsoft.Xna.Framework.Vector3 = {}
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Add(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, value3: Microsoft.Xna.Framework.Vector3, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, value3: Microsoft.Xna.Framework.Vector3, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@param value3 Microsoft.Xna.Framework.Vector3
@@ -1024,7 +1025,7 @@ function CS.Microsoft.Xna.Framework.Vector3.Add(value1, value2) end
 function CS.Microsoft.Xna.Framework.Vector3.Barycentric(value1, value2, value3, amount1, amount2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, value3: Microsoft.Xna.Framework.Vector3, value4: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, value3: Microsoft.Xna.Framework.Vector3, value4: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@param value3 Microsoft.Xna.Framework.Vector3
@@ -1034,7 +1035,7 @@ function CS.Microsoft.Xna.Framework.Vector3.Barycentric(value1, value2, value3, 
 function CS.Microsoft.Xna.Framework.Vector3.CatmullRom(value1, value2, value3, value4, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, min: Microsoft.Xna.Framework.Vector3, max: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, min: Microsoft.Xna.Framework.Vector3, max: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param min Microsoft.Xna.Framework.Vector3
 ---@param max Microsoft.Xna.Framework.Vector3
@@ -1042,21 +1043,21 @@ function CS.Microsoft.Xna.Framework.Vector3.CatmullRom(value1, value2, value3, v
 function CS.Microsoft.Xna.Framework.Vector3.Clamp(value1, min, max) end
 
 ---@nodiscard
----@overload fun(vector1: Microsoft.Xna.Framework.Vector3, vector2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(vector1: Microsoft.Xna.Framework.Vector3, vector2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param vector1 Microsoft.Xna.Framework.Vector3
 ---@param vector2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Cross(vector1, vector2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return System.Single
 function CS.Microsoft.Xna.Framework.Vector3.Distance(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return System.Single
@@ -1064,15 +1065,15 @@ function CS.Microsoft.Xna.Framework.Vector3.DistanceSquared(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector3, divider: System.Single): Microsoft.Xna.Framework.Vector3
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, divider: System.Single): nil, Microsoft.Xna.Framework.Vector3
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, divider: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Divide(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return System.Single
@@ -1089,7 +1090,7 @@ function CS.Microsoft.Xna.Framework.Vector3.Equals(obj) end
 function CS.Microsoft.Xna.Framework.Vector3.GetHashCode() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, tangent1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, tangent2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, tangent1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, tangent2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param tangent1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
@@ -1107,7 +1108,7 @@ function CS.Microsoft.Xna.Framework.Vector3.Length() end
 function CS.Microsoft.Xna.Framework.Vector3.LengthSquared() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@param amount System.Single
@@ -1115,7 +1116,7 @@ function CS.Microsoft.Xna.Framework.Vector3.LengthSquared() end
 function CS.Microsoft.Xna.Framework.Vector3.Lerp(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@param amount System.Single
@@ -1123,14 +1124,14 @@ function CS.Microsoft.Xna.Framework.Vector3.Lerp(value1, value2, amount) end
 function CS.Microsoft.Xna.Framework.Vector3.LerpPrecise(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Max(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
@@ -1138,32 +1139,32 @@ function CS.Microsoft.Xna.Framework.Vector3.Min(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector3, scaleFactor: System.Single): Microsoft.Xna.Framework.Vector3
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector3
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Multiply(value1, value2) end
 
 ---@nodiscard
----@overload fun(value: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Negate(value) end
 
 ---@overload fun(value: Microsoft.Xna.Framework.Vector3): Microsoft.Xna.Framework.Vector3
----@overload fun(value: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Normalize() end
 
 ---@nodiscard
----@overload fun(vector: Microsoft.Xna.Framework.Vector3, normal: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(vector: Microsoft.Xna.Framework.Vector3, normal: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param vector Microsoft.Xna.Framework.Vector3
 ---@param normal Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Reflect(vector, normal) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3, amount: System.Single): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@param amount System.Single
@@ -1171,7 +1172,7 @@ function CS.Microsoft.Xna.Framework.Vector3.Reflect(vector, normal) end
 function CS.Microsoft.Xna.Framework.Vector3.SmoothStep(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3
+---@overload fun(value1: Microsoft.Xna.Framework.Vector3, value2: Microsoft.Xna.Framework.Vector3): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Vector3
 ---@param value1 Microsoft.Xna.Framework.Vector3
 ---@param value2 Microsoft.Xna.Framework.Vector3
 ---@return Microsoft.Xna.Framework.Vector3
@@ -1183,21 +1184,21 @@ function CS.Microsoft.Xna.Framework.Vector3.ToString() end
 
 ---@nodiscard
 ---@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): Microsoft.Xna.Framework.Vector3
----@overload fun(position: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector3
----@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector3
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector3[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32)
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32)
+---@overload fun(position: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector3
+---@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Vector3
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[]): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector3[]): nil, Microsoft.Xna.Framework.Quaternion
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Quaternion
 ---@param position Microsoft.Xna.Framework.Vector3
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Vector3
 function CS.Microsoft.Xna.Framework.Vector3.Transform(position, matrix) end
 
 ---@nodiscard
----@overload fun(normal: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector3
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32)
+---@overload fun(normal: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector3
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[]): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector3[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector3[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Matrix
 ---@param normal Microsoft.Xna.Framework.Vector3
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Vector3
@@ -1247,14 +1248,14 @@ function CS.Microsoft.Xna.Framework.Vector3.__new(value) end
 CS.Microsoft.Xna.Framework.Vector4 = {}
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Add(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, value3: Microsoft.Xna.Framework.Vector4, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, value3: Microsoft.Xna.Framework.Vector4, amount1: System.Single, amount2: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@param value3 Microsoft.Xna.Framework.Vector4
@@ -1264,7 +1265,7 @@ function CS.Microsoft.Xna.Framework.Vector4.Add(value1, value2) end
 function CS.Microsoft.Xna.Framework.Vector4.Barycentric(value1, value2, value3, amount1, amount2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, value3: Microsoft.Xna.Framework.Vector4, value4: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, value3: Microsoft.Xna.Framework.Vector4, value4: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@param value3 Microsoft.Xna.Framework.Vector4
@@ -1274,7 +1275,7 @@ function CS.Microsoft.Xna.Framework.Vector4.Barycentric(value1, value2, value3, 
 function CS.Microsoft.Xna.Framework.Vector4.CatmullRom(value1, value2, value3, value4, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, min: Microsoft.Xna.Framework.Vector4, max: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, min: Microsoft.Xna.Framework.Vector4, max: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param min Microsoft.Xna.Framework.Vector4
 ---@param max Microsoft.Xna.Framework.Vector4
@@ -1282,14 +1283,14 @@ function CS.Microsoft.Xna.Framework.Vector4.CatmullRom(value1, value2, value3, v
 function CS.Microsoft.Xna.Framework.Vector4.Clamp(value1, min, max) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return System.Single
 function CS.Microsoft.Xna.Framework.Vector4.Distance(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return System.Single
@@ -1297,15 +1298,15 @@ function CS.Microsoft.Xna.Framework.Vector4.DistanceSquared(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector4, divider: System.Single): Microsoft.Xna.Framework.Vector4
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, divider: System.Single): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, divider: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Divide(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, System.Single
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, System.Single
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return System.Single
@@ -1322,7 +1323,7 @@ function CS.Microsoft.Xna.Framework.Vector4.Equals(obj) end
 function CS.Microsoft.Xna.Framework.Vector4.GetHashCode() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, tangent1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, tangent2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, tangent1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, tangent2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param tangent1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
@@ -1340,7 +1341,7 @@ function CS.Microsoft.Xna.Framework.Vector4.Length() end
 function CS.Microsoft.Xna.Framework.Vector4.LengthSquared() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@param amount System.Single
@@ -1348,7 +1349,7 @@ function CS.Microsoft.Xna.Framework.Vector4.LengthSquared() end
 function CS.Microsoft.Xna.Framework.Vector4.Lerp(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@param amount System.Single
@@ -1356,14 +1357,14 @@ function CS.Microsoft.Xna.Framework.Vector4.Lerp(value1, value2, amount) end
 function CS.Microsoft.Xna.Framework.Vector4.LerpPrecise(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Max(value1, value2) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
@@ -1371,25 +1372,25 @@ function CS.Microsoft.Xna.Framework.Vector4.Min(value1, value2) end
 
 ---@nodiscard
 ---@overload fun(value1: Microsoft.Xna.Framework.Vector4, scaleFactor: System.Single): Microsoft.Xna.Framework.Vector4
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, scaleFactor: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Multiply(value1, value2) end
 
 ---@nodiscard
----@overload fun(value: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Negate(value) end
 
 ---@overload fun(value: Microsoft.Xna.Framework.Vector4): Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 function CS.Microsoft.Xna.Framework.Vector4.Normalize() end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4, amount: System.Single): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@param amount System.Single
@@ -1397,7 +1398,7 @@ function CS.Microsoft.Xna.Framework.Vector4.Normalize() end
 function CS.Microsoft.Xna.Framework.Vector4.SmoothStep(value1, value2, amount) end
 
 ---@nodiscard
----@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4
+---@overload fun(value1: Microsoft.Xna.Framework.Vector4, value2: Microsoft.Xna.Framework.Vector4): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Vector4
 ---@param value1 Microsoft.Xna.Framework.Vector4
 ---@param value2 Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
@@ -1409,16 +1410,16 @@ function CS.Microsoft.Xna.Framework.Vector4.Subtract(value1, value2) end
 ---@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): Microsoft.Xna.Framework.Vector4
 ---@overload fun(value: Microsoft.Xna.Framework.Vector4, matrix: Microsoft.Xna.Framework.Matrix): Microsoft.Xna.Framework.Vector4
 ---@overload fun(value: Microsoft.Xna.Framework.Vector4, rotation: Microsoft.Xna.Framework.Quaternion): Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector2, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector4, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(value: Microsoft.Xna.Framework.Vector4, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector4
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector4[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector4[])
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector4[], destinationIndex: System.Int32, length: System.Int32)
----@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector4[], destinationIndex: System.Int32, length: System.Int32)
+---@overload fun(value: Microsoft.Xna.Framework.Vector2, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector2, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector3, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector3, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector3, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector4, matrix: Microsoft.Xna.Framework.Matrix): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Matrix, Microsoft.Xna.Framework.Vector4
+---@overload fun(value: Microsoft.Xna.Framework.Vector4, rotation: Microsoft.Xna.Framework.Quaternion): nil, Microsoft.Xna.Framework.Vector4, Microsoft.Xna.Framework.Quaternion, Microsoft.Xna.Framework.Vector4
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector4[]): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector4[]): nil, Microsoft.Xna.Framework.Quaternion
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], sourceIndex: System.Int32, matrix: Microsoft.Xna.Framework.Matrix, destinationArray: Microsoft.Xna.Framework.Vector4[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Matrix
+---@overload fun(sourceArray: Microsoft.Xna.Framework.Vector4[], sourceIndex: System.Int32, rotation: Microsoft.Xna.Framework.Quaternion, destinationArray: Microsoft.Xna.Framework.Vector4[], destinationIndex: System.Int32, length: System.Int32): nil, Microsoft.Xna.Framework.Quaternion
 ---@param value Microsoft.Xna.Framework.Vector2
 ---@param matrix Microsoft.Xna.Framework.Matrix
 ---@return Microsoft.Xna.Framework.Vector4

@@ -347,6 +347,8 @@ function CS.Barotrauma.Items.Components.ElectricalDischarger.FindClosestNode(wor
 ---@param targetPos Microsoft.Xna.Framework.Vector2
 ---@param variance System.Single
 ---@param parentNodeIndex System.Int32
+---@return nil
+---@return System.Int32 # parentNodeIndex
 function CS.Barotrauma.Items.Components.ElectricalDischarger.AddNodesBetweenPoints(currPos, targetPos, variance, parentNodeIndex) end
 
 ---@param signal Barotrauma.Items.Components.Signal
@@ -471,11 +473,17 @@ CS.Barotrauma.Items.Components.GeneticMaterial = {}
 
 ---@param name Barotrauma.LocalizedString
 ---@param description Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # name
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.Items.Components.GeneticMaterial.AddTooltipInfo(name, description) end
 
 ---@param deconstructor Barotrauma.Items.Components.Deconstructor
 ---@param buttonText Barotrauma.LocalizedString
 ---@param infoText Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # buttonText
+---@return Barotrauma.LocalizedString # infoText
 function CS.Barotrauma.Items.Components.GeneticMaterial.ModifyDeconstructInfo(deconstructor, buttonText, infoText) end
 
 ---@param msg Barotrauma.Networking.IReadMessage
@@ -1594,6 +1602,9 @@ function CS.Barotrauma.Items.Components.ItemComponent.OnPlayerSkillsChanged() en
 
 ---@param name Barotrauma.LocalizedString
 ---@param description Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # name
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.Items.Components.ItemComponent.AddTooltipInfo(name, description) end
 
 ---@nodiscard
@@ -4113,6 +4124,8 @@ function CS.Barotrauma.Items.Components.Sonar.DrawDockingPorts(spriteBatch, tran
 ---@param spriteBatch Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param steering Barotrauma.Items.Components.Steering
 ---@param transducerCenter Microsoft.Xna.Framework.Vector2
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # transducerCenter
 function CS.Barotrauma.Items.Components.Sonar.DrawDockingIndicator(spriteBatch, steering, transducerCenter) end
 
 ---@private
@@ -4448,6 +4461,8 @@ function CS.Barotrauma.Items.Components.Steering.UpdateHUDComponentSpecific(char
 ---@param tickBox Barotrauma.GUITickBox
 ---@param backingValue System.Boolean
 ---@param newValue System.Boolean
+---@return nil
+---@return System.Boolean # backingValue
 function CS.Barotrauma.Items.Components.Steering.TrySetTickBoxSelected(tickBox, backingValue, newValue) end
 
 ---@private
@@ -5454,6 +5469,7 @@ function CS.Barotrauma.Items.Components.Projectile.ShouldIgnoreSubmarineCollisio
 ---@param target FarseerPhysics.Dynamics.Fixture
 ---@param contact FarseerPhysics.Dynamics.Contacts.Contact
 ---@return System.Boolean
+---@return FarseerPhysics.Dynamics.Fixture # target
 function CS.Barotrauma.Items.Components.Projectile.ShouldIgnoreSubmarineCollision(target, contact) end
 
 ---@private
@@ -5519,6 +5535,9 @@ CS.Barotrauma.Items.Components.Quality = {}
 
 ---@param name Barotrauma.LocalizedString
 ---@param description Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # name
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.Items.Components.Quality.AddTooltipInfo(name, description) end
 
 ---@nodiscard
@@ -5772,6 +5791,8 @@ function CS.Barotrauma.Items.Components.Repairable.CanTinker(character) end
 function CS.Barotrauma.Items.Components.Repairable.UpdateProjSpecific(deltaTime) end
 
 ---@param powerConsumption System.Single
+---@return nil
+---@return System.Single # powerConsumption
 function CS.Barotrauma.Items.Components.Repairable.AdjustPowerConsumption(powerConsumption) end
 
 ---@private
@@ -8153,6 +8174,8 @@ function CS.Barotrauma.Items.Components.Turret.Draw(spriteBatch, editing, itemDe
 ---@param currentRotation System.Single
 ---@param newRotation System.Single
 ---@param rangeLockedRotation System.Single
+---@return nil
+---@return System.Single # rangeLockedRotation
 function CS.Barotrauma.Items.Components.Turret.AngleWrapAdjustment(currentRotation, newRotation, rangeLockedRotation) end
 
 ---@private
@@ -8502,12 +8525,17 @@ CS.Barotrauma.Items.Components.Wearable = {}
 ---@param description Barotrauma.LocalizedString
 ---@param damageModifier Barotrauma.DamageModifier
 ---@param afflictionIdentifier Barotrauma.Identifier
+---@return nil
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.Items.Components.Wearable.GetDamageModifierText(description, damageModifier, afflictionIdentifier) end
 
----@overload fun(damageModifiers: System.Collections.Generic.IReadOnlyList<Barotrauma.DamageModifier>, skillModifiers: System.Collections.Generic.IReadOnlyDictionary<Barotrauma.Identifier, System.Single>, description: Barotrauma.LocalizedString)
----@overload fun(thisWearable: Barotrauma.Items.Components.Wearable, damageModifiers: System.Collections.Generic.IReadOnlyList<Barotrauma.DamageModifier>, skillModifiers: System.Collections.Generic.IReadOnlyDictionary<Barotrauma.Identifier, System.Single>, description: Barotrauma.LocalizedString)
+---@overload fun(damageModifiers: System.Collections.Generic.IReadOnlyList<Barotrauma.DamageModifier>, skillModifiers: System.Collections.Generic.IReadOnlyDictionary<Barotrauma.Identifier, System.Single>, description: Barotrauma.LocalizedString): nil, Barotrauma.LocalizedString
+---@overload fun(thisWearable: Barotrauma.Items.Components.Wearable, damageModifiers: System.Collections.Generic.IReadOnlyList<Barotrauma.DamageModifier>, skillModifiers: System.Collections.Generic.IReadOnlyDictionary<Barotrauma.Identifier, System.Single>, description: Barotrauma.LocalizedString): nil, Barotrauma.LocalizedString
 ---@param name Barotrauma.LocalizedString
 ---@param description Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # name
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.Items.Components.Wearable.AddTooltipInfo(name, description) end
 
 ---@overload fun(character: Barotrauma.Character, disableEquipEffects: System.Boolean)
@@ -8749,8 +8777,8 @@ CS.Barotrauma.Items.Components.VineTileType = {
     TSectionLeft = 7,
     StumpRight = 8,
     TurnTopRight = 9,
-    HorizontalLine = 10,
     VerticalLane = 10,
+    HorizontalLine = 10,
     TSectionTop = 11,
     TurnBottomRight = 12,
     TSectionRight = 13,

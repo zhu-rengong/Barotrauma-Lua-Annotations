@@ -808,6 +808,7 @@ CS.Barotrauma.LuaRequire = {}
 ---@param moduleName System.String
 ---@param returnValue MoonSharp.Interpreter.DynValue
 ---@return System.Boolean
+---@return MoonSharp.Interpreter.DynValue # returnValue
 function CS.Barotrauma.LuaRequire.GetExistingReturnValue(moduleName, returnValue) end
 
 ---@private
@@ -832,6 +833,8 @@ function CS.Barotrauma.LuaRequire.SaveReturnValue(moduleName, returnValue) end
 ---@param moduleName System.String
 ---@param environment MoonSharp.Interpreter.Table
 ---@param returnValue MoonSharp.Interpreter.DynValue
+---@return nil
+---@return MoonSharp.Interpreter.DynValue # returnValue
 function CS.Barotrauma.LuaRequire.ExecuteModule(moduleName, environment, returnValue) end
 
 ---@nodiscard
@@ -1138,20 +1141,25 @@ CS.Barotrauma.ModUtils.Threading = {}
 ---@nodiscard
 ---@param var System.Int32
 ---@return System.Boolean
+---@return System.Int32 # var
 function CS.Barotrauma.ModUtils.Threading.GetBool(var) end
 
 ---@param var System.Int32
 ---@param value System.Boolean
+---@return nil
+---@return System.Int32 # var
 function CS.Barotrauma.ModUtils.Threading.SetBool(var, value) end
 
 ---@nodiscard
 ---@param var System.Int32
 ---@return System.Boolean
+---@return System.Int32 # var
 function CS.Barotrauma.ModUtils.Threading.CheckIfClearAndSetBool(var) end
 
 ---@nodiscard
 ---@param var System.Int32
 ---@return System.Boolean
+---@return System.Int32 # var
 function CS.Barotrauma.ModUtils.Threading.CheckIfSetAndClearBool(var) end
 
 ---@class Barotrauma.RunConfig.Dependency: System.Object

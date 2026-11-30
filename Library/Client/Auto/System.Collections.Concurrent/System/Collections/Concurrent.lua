@@ -118,6 +118,8 @@ function CS.System.Collections.Concurrent.ConcurrentBag.GetEnumerator() end
 ---@private
 ---@generic T
 ---@param lockTaken System.Boolean
+---@return nil
+---@return System.Boolean # lockTaken
 function CS.System.Collections.Concurrent.ConcurrentBag.FreezeBag(lockTaken) end
 
 ---@private
@@ -430,12 +432,16 @@ function CS.System.Collections.Concurrent.ConcurrentDictionary.GrowTable(tables,
 ---@generic TKey
 ---@generic TValue
 ---@param locksAcquired System.Int32
+---@return nil
+---@return System.Int32 # locksAcquired
 function CS.System.Collections.Concurrent.ConcurrentDictionary.AcquireAllLocks(locksAcquired) end
 
 ---@private
 ---@generic TKey
 ---@generic TValue
 ---@param locksAcquired System.Int32
+---@return nil
+---@return System.Int32 # locksAcquired
 function CS.System.Collections.Concurrent.ConcurrentDictionary.AcquireFirstLock(locksAcquired) end
 
 ---@private
@@ -445,6 +451,8 @@ function CS.System.Collections.Concurrent.ConcurrentDictionary.AcquireFirstLock(
 ---@param generic1 userdata
 ---@param tables System.Collections.Concurrent.ConcurrentDictionary.Tables<TKey, TValue>
 ---@param locksAcquired System.Int32
+---@return nil
+---@return System.Int32 # locksAcquired
 function CS.System.Collections.Concurrent.ConcurrentDictionary.AcquirePostFirstLock(generic0, generic1, tables, locksAcquired) end
 
 ---@private

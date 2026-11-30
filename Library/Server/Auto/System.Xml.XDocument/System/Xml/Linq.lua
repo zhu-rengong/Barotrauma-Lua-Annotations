@@ -143,6 +143,7 @@ function CS.System.Xml.Linq.XContainer.GetTextOnly() end
 ---@nodiscard
 ---@param n System.Xml.Linq.XNode
 ---@return System.String
+---@return System.Xml.Linq.XNode # n
 function CS.System.Xml.Linq.XContainer.CollectText(n) end
 
 ---@package
@@ -250,18 +251,6 @@ function CS.System.Xml.Linq.XContainer.GetContentSnapshot(content) end
 CS.System.Xml.Linq.XDocument = {}
 
 ---@nodiscard
----@overload fun(stream: System.IO.Stream): System.Xml.Linq.XDocument
----@overload fun(textReader: System.IO.TextReader): System.Xml.Linq.XDocument
----@overload fun(reader: System.Xml.XmlReader): System.Xml.Linq.XDocument
----@overload fun(uri: System.String, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XDocument
----@overload fun(stream: System.IO.Stream, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XDocument
----@overload fun(textReader: System.IO.TextReader, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XDocument
----@overload fun(reader: System.Xml.XmlReader, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XDocument
----@param uri System.String
----@return System.Xml.Linq.XDocument
-function CS.System.Xml.Linq.XDocument.Load(uri) end
-
----@nodiscard
 ---@async
 ---@overload fun(textReader: System.IO.TextReader, options: System.Xml.Linq.LoadOptions, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.Xml.Linq.XDocument>
 ---@overload fun(reader: System.Xml.XmlReader, options: System.Xml.Linq.LoadOptions, cancellationToken: System.Threading.CancellationToken): System.Threading.Tasks.Task<System.Xml.Linq.XDocument>
@@ -292,15 +281,6 @@ function CS.System.Xml.Linq.XDocument.InitLoad(reader, options) end
 ---@param text System.String
 ---@return System.Xml.Linq.XDocument
 function CS.System.Xml.Linq.XDocument.Parse(text) end
-
----@overload fun(textWriter: System.IO.TextWriter)
----@overload fun(writer: System.Xml.XmlWriter)
----@overload fun(fileName: System.String)
----@overload fun(stream: System.IO.Stream, options: System.Xml.Linq.SaveOptions)
----@overload fun(textWriter: System.IO.TextWriter, options: System.Xml.Linq.SaveOptions)
----@overload fun(fileName: System.String, options: System.Xml.Linq.SaveOptions)
----@param stream System.IO.Stream
-function CS.System.Xml.Linq.XDocument.Save(stream) end
 
 ---@nodiscard
 ---@async
@@ -408,15 +388,6 @@ CS.System.Xml.Linq.XElement = {}
 ---@return System.Threading.Tasks.Task<System.Xml.Linq.XElement>
 function CS.System.Xml.Linq.XElement.CreateAsync(r, cancellationToken) end
 
----@overload fun(stream: System.IO.Stream)
----@overload fun(textWriter: System.IO.TextWriter)
----@overload fun(writer: System.Xml.XmlWriter)
----@overload fun(fileName: System.String, options: System.Xml.Linq.SaveOptions)
----@overload fun(stream: System.IO.Stream, options: System.Xml.Linq.SaveOptions)
----@overload fun(textWriter: System.IO.TextWriter, options: System.Xml.Linq.SaveOptions)
----@param fileName System.String
-function CS.System.Xml.Linq.XElement.Save(fileName) end
-
 ---@nodiscard
 ---@overload fun(name: System.Xml.Linq.XName): System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@return System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
@@ -454,18 +425,6 @@ function CS.System.Xml.Linq.XElement.GetNamespaceOfPrefix(prefix) end
 ---@param ns System.Xml.Linq.XNamespace
 ---@return System.String
 function CS.System.Xml.Linq.XElement.GetPrefixOfNamespace(ns) end
-
----@nodiscard
----@overload fun(stream: System.IO.Stream): System.Xml.Linq.XElement
----@overload fun(textReader: System.IO.TextReader): System.Xml.Linq.XElement
----@overload fun(reader: System.Xml.XmlReader): System.Xml.Linq.XElement
----@overload fun(uri: System.String, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XElement
----@overload fun(stream: System.IO.Stream, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XElement
----@overload fun(textReader: System.IO.TextReader, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XElement
----@overload fun(reader: System.Xml.XmlReader, options: System.Xml.Linq.LoadOptions): System.Xml.Linq.XElement
----@param uri System.String
----@return System.Xml.Linq.XElement
-function CS.System.Xml.Linq.XElement.Load(uri) end
 
 ---@nodiscard
 ---@async

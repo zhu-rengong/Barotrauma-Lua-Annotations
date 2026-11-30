@@ -871,7 +871,7 @@ function CS.System.Collections.Immutable.ImmutableDictionary.GetEnumerator() end
 ---@overload fun(key: TKey, value: TValue): System.Collections.Immutable.IImmutableDictionary<TKey, TValue>
 ---@overload fun(key: TKey, value: TValue)
 ---@overload fun(key: System.Object, value: System.Object)
----@overload fun(generic0: userdata, generic1: userdata, key: TKey, value: TValue, behavior: System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior, origin: System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>): System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
+---@overload fun(generic0: userdata, generic1: userdata, key: TKey, value: TValue, behavior: System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior<TKey, TValue>, origin: System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>): System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
 ---@param item System.Collections.Generic.KeyValuePair<TKey, TValue>
 function CS.System.Collections.Immutable.ImmutableDictionary.Add(item) end
 
@@ -897,7 +897,7 @@ function CS.System.Collections.Immutable.ImmutableDictionary.SetItems(items) end
 ---@generic TKey
 ---@generic TValue
 ---@overload fun(pairs: System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>, avoidToHashMap: System.Boolean): System.Collections.Immutable.ImmutableDictionary<TKey, TValue>
----@overload fun(generic0: userdata, generic1: userdata, items: System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>, origin: System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>, collisionBehavior?: System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior): System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
+---@overload fun(generic0: userdata, generic1: userdata, items: System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>, origin: System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>, collisionBehavior?: System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior<TKey, TValue>): System.Collections.Immutable.ImmutableDictionary.MutationResult<TKey, TValue>
 ---@param pairs System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>
 ---@return System.Collections.Immutable.IImmutableDictionary<TKey, TValue>
 function CS.System.Collections.Immutable.ImmutableDictionary.AddRange(pairs) end

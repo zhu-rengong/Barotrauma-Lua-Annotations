@@ -2871,6 +2871,7 @@ function CS.Barotrauma.Items.Components.Projectile.ShouldIgnoreSubmarineCollisio
 ---@param target FarseerPhysics.Dynamics.Fixture
 ---@param contact FarseerPhysics.Dynamics.Contacts.Contact
 ---@return System.Boolean
+---@return FarseerPhysics.Dynamics.Fixture # target
 function CS.Barotrauma.Items.Components.Projectile.ShouldIgnoreSubmarineCollision(target, contact) end
 
 ---@private
@@ -3055,6 +3056,8 @@ function CS.Barotrauma.Items.Components.Repairable.GetTinkerExhaustion(character
 function CS.Barotrauma.Items.Components.Repairable.CanTinker(character) end
 
 ---@param powerConsumption System.Single
+---@return nil
+---@return System.Single # powerConsumption
 function CS.Barotrauma.Items.Components.Repairable.AdjustPowerConsumption(powerConsumption) end
 
 ---@private
@@ -4429,6 +4432,8 @@ function CS.Barotrauma.Items.Components.ElectricalDischarger.FindClosestNode(wor
 ---@param targetPos Microsoft.Xna.Framework.Vector2
 ---@param variance System.Single
 ---@param parentNodeIndex System.Int32
+---@return nil
+---@return System.Int32 # parentNodeIndex
 function CS.Barotrauma.Items.Components.ElectricalDischarger.AddNodesBetweenPoints(currPos, targetPos, variance, parentNodeIndex) end
 
 ---@param signal Barotrauma.Items.Components.Signal
@@ -4555,8 +4560,8 @@ CS.Barotrauma.Items.Components.VineTileType = {
     TSectionLeft = 7,
     StumpRight = 8,
     TurnTopRight = 9,
-    HorizontalLine = 10,
     VerticalLane = 10,
+    HorizontalLine = 10,
     TSectionTop = 11,
     TurnBottomRight = 12,
     TSectionRight = 13,

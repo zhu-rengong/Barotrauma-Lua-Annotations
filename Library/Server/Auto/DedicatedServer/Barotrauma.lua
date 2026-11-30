@@ -722,6 +722,7 @@ function CS.Barotrauma.Character.IsInventoryAccessibleTo(character, accessLevel)
 ---@param itemsToSearch? System.Collections.Generic.IReadOnlyList<Barotrauma.Item>
 ---@param searchSubmarine? Barotrauma.Submarine
 ---@return System.Boolean
+---@return System.Int32 # itemIndex
 ---@return Barotrauma.Item # targetItem
 function CS.Barotrauma.Character.FindItem(itemIndex, identifiers, ignoreBroken, ignoredItems, ignoredContainerIdentifiers, customPredicate, customPriorityFunction, maxItemDistance, positionalReference, itemsToSearch, searchSubmarine) end
 
@@ -1393,6 +1394,7 @@ function CS.Barotrauma.CharacterInfo.SetNameBasedOnJob() end
 ---@param array System.Collections.Immutable.ImmutableArray<System.ValueTuple<Microsoft.Xna.Framework.Color, System.Single>>
 ---@param randSync Barotrauma.Rand.RandSync
 ---@return Microsoft.Xna.Framework.Color
+---@return System.Collections.Immutable.ImmutableArray<System.ValueTuple<Microsoft.Xna.Framework.Color, System.Single>> # array
 function CS.Barotrauma.CharacterInfo.SelectRandomColor(array, randSync) end
 
 ---@private
@@ -1407,6 +1409,7 @@ function CS.Barotrauma.CharacterInfo.SetColors(randSync) end
 ---@nodiscard
 ---@param clr Microsoft.Xna.Framework.Color
 ---@return System.Boolean
+---@return Microsoft.Xna.Framework.Color # clr
 function CS.Barotrauma.CharacterInfo.IsColorValid(clr) end
 
 function CS.Barotrauma.CharacterInfo.CheckColors() end
@@ -2407,6 +2410,7 @@ function CS.Barotrauma.ConversationAction.GetSubActions() end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.ConversationAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -2496,6 +2500,7 @@ CS.Barotrauma.EventLogAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.EventLogAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -2559,6 +2564,7 @@ function CS.Barotrauma.EventObjectiveAction.UpdateProjSpecific() end
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.EventObjectiveAction.IsFinished(goToLabel) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -2584,6 +2590,7 @@ function CS.Barotrauma.StatusEffectAction.ServerWrite(targets) end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.StatusEffectAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -4466,6 +4473,7 @@ function CS.Barotrauma.CargoManager.FindReusableCargoContainers(subs, cargoRooms
 ---@param cargoRoomOrSpawnPoint Barotrauma.ISpatialEntity
 ---@param availableContainers System.Collections.Generic.List<Barotrauma.Items.Components.ItemContainer>
 ---@return Barotrauma.Items.Components.ItemContainer
+---@return System.Collections.Generic.List<Barotrauma.Items.Components.ItemContainer> # availableContainers
 ---@return System.Boolean # wasNewContainerSpawned
 function CS.Barotrauma.CargoManager.GetOrCreateCargoContainerFor(item, cargoRoomOrSpawnPoint, availableContainers) end
 
@@ -7790,6 +7798,8 @@ function CS.Barotrauma.Hull.SharedStatusWrite(msg) end
 ---@private
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param backgroundSectionsEventData Barotrauma.Hull.BackgroundSectionsEventData
+---@return nil
+---@return Barotrauma.Hull.BackgroundSectionsEventData # backgroundSectionsEventData
 function CS.Barotrauma.Hull.SharedBackgroundSectionsWrite(msg, backgroundSectionsEventData) end
 
 ---@private
@@ -7841,6 +7851,8 @@ function CS.Barotrauma.Hull.GetConnectedHulls(includingThis, searchDepth, ignore
 ---@param step System.Int32
 ---@param searchDepth System.Int32
 ---@param ignoreClosedGaps? System.Boolean
+---@return nil
+---@return System.Int32 # step
 function CS.Barotrauma.Hull.GetAdjacentHulls(connectedHulls, step, searchDepth, ignoreClosedGaps) end
 
 ---@nodiscard
@@ -10547,7 +10559,7 @@ function CS.Barotrauma.HumanAIController.StoreItem(item) end
 function CS.Barotrauma.HumanAIController.HandleRelocation(item, includeOwnOutpost) end
 
 ---@nodiscard
----@overload fun(character: Barotrauma.Character, containableItem: Barotrauma.Item, ignoredItems: System.Collections.Generic.List<Barotrauma.Item>, itemIndex: System.Int32): System.Boolean, Barotrauma.Item
+---@overload fun(character: Barotrauma.Character, containableItem: Barotrauma.Item, ignoredItems: System.Collections.Generic.List<Barotrauma.Item>, itemIndex: System.Int32): System.Boolean, System.Int32, Barotrauma.Item
 ---@param containableItem Barotrauma.Item
 ---@return System.Boolean
 ---@return Barotrauma.Item # suitableContainer
@@ -11338,6 +11350,8 @@ function CS.Barotrauma.AIObjective.CanEquip(item, allowWearing) end
 ---@generic T : Barotrauma.AIObjective
 ---@param generic0 userdata
 ---@param objective T
+---@return nil
+---@return T # objective
 function CS.Barotrauma.AIObjective.RemoveSubObjective(generic0, objective) end
 
 ---@nodiscard
@@ -11365,6 +11379,7 @@ function CS.Barotrauma.AIObjective.SyncRemovedObjectives(generic0, generic1, dic
 ---@param onCompleted? fun()
 ---@param onAbandon? fun()
 ---@return System.Boolean
+---@return T # objective
 function CS.Barotrauma.AIObjective.TryAddSubObjective(generic0, objective, constructor, onCompleted, onAbandon) end
 
 ---@param character Barotrauma.Character
@@ -21020,19 +21035,6 @@ function CS.Barotrauma.WreckFile.__new(contentPackage, path) end
 ---@field DlcPackages Barotrauma.ContentPackageManager.PackageSource
 CS.Barotrauma.ContentPackageManager = {}
 
-function CS.Barotrauma.ContentPackageManager.UpdateContentPackageList() end
-
----@nodiscard
----@param p Barotrauma.ContentPackage
----@return Barotrauma.Result<Barotrauma.ContentPackage, System.Exception>
-function CS.Barotrauma.ContentPackageManager.ReloadContentPackage(p) end
-
-function CS.Barotrauma.ContentPackageManager.LoadVanillaFileList() end
-
----@nodiscard
----@return System.Collections.Generic.IEnumerable<Barotrauma.ContentPackageManager.LoadProgress>
-function CS.Barotrauma.ContentPackageManager.Init() end
-
 function CS.Barotrauma.ContentPackageManager.LogEnabledRegularPackageErrors() end
 
 ---@nodiscard
@@ -21173,19 +21175,6 @@ function CS.Barotrauma.ContentPackage.ReloadSubsAndItemAssemblies() end
 function CS.Barotrauma.ContentPackage.PathAllowedAsLocalModFile(path) end
 
 function CS.Barotrauma.ContentPackage.LogErrors() end
-
----@nodiscard
----@param newName System.String
----@return System.Boolean
-function CS.Barotrauma.ContentPackage.TryRenameLocal(newName) end
-
----@nodiscard
----@return System.Boolean
-function CS.Barotrauma.ContentPackage.TryDeleteLocal() end
-
----@nodiscard
----@return System.Boolean
-function CS.Barotrauma.ContentPackage.TryCreateLocalFromWorkshop() end
 
 ---@param message System.String
 function CS.Barotrauma.ContentPackage.AddError(message) end
@@ -21537,22 +21526,25 @@ function CS.Barotrauma.ContentXElement.GetAttributeBool(key, def) end
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Point
 ---@return Microsoft.Xna.Framework.Point
+---@return Microsoft.Xna.Framework.Point # def
 function CS.Barotrauma.ContentXElement.GetAttributePoint(key, def) end
 
 ---@nodiscard
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # def
 function CS.Barotrauma.ContentXElement.GetAttributeVector2(key, def) end
 
 ---@nodiscard
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
+---@return Microsoft.Xna.Framework.Vector4 # def
 function CS.Barotrauma.ContentXElement.GetAttributeVector4(key, def) end
 
 ---@nodiscard
----@overload fun(key: System.String, def: Microsoft.Xna.Framework.Color): Microsoft.Xna.Framework.Color
+---@overload fun(key: System.String, def: Microsoft.Xna.Framework.Color): Microsoft.Xna.Framework.Color, Microsoft.Xna.Framework.Color
 ---@param key System.String
 ---@return Microsoft.Xna.Framework.Color | nil
 function CS.Barotrauma.ContentXElement.GetAttributeColor(key) end
@@ -21567,6 +21559,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeColorArray(key, def) end
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Rectangle
 ---@return Microsoft.Xna.Framework.Rectangle
+---@return Microsoft.Xna.Framework.Rectangle # def
 function CS.Barotrauma.ContentXElement.GetAttributeRect(key, def) end
 
 ---@nodiscard
@@ -21579,6 +21572,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeVersion(key, def) end
 ---@param key System.String
 ---@param def Barotrauma.Range<System.Int32>
 ---@return Barotrauma.Range<System.Int32>
+---@return Barotrauma.Range<System.Int32> # def
 function CS.Barotrauma.ContentXElement.GetAttributeRange(key, def) end
 
 ---@nodiscard
@@ -21628,6 +21622,7 @@ function CS.Barotrauma.ContentXElement.ToString() end
 ---@param key System.String
 ---@param def T
 ---@return T
+---@return T # def
 function CS.Barotrauma.ContentXElement.GetAttributeEnum(generic0, key, def) end
 
 ---@nodiscard
@@ -21646,6 +21641,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeEnumArray(generic0, key, def)
 ---@param key System.String
 ---@param def System.ValueTuple<T1, T2>
 ---@return System.ValueTuple<T1, T2>
+---@return System.ValueTuple<T1, T2> # def
 function CS.Barotrauma.ContentXElement.GetAttributeTuple(generic0, generic1, key, def) end
 
 ---@nodiscard
@@ -21656,6 +21652,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeTuple(generic0, generic1, key
 ---@param key System.String
 ---@param def System.ValueTuple<T1, T2>[]
 ---@return System.ValueTuple<T1, T2>[]
+---@return System.ValueTuple<T1, T2>[] # def
 function CS.Barotrauma.ContentXElement.GetAttributeTupleArray(generic0, generic1, key, def) end
 
 ---@param contentPackage Barotrauma.ContentPackage
@@ -22224,6 +22221,7 @@ CS.Barotrauma.AfflictionAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.AfflictionAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22256,11 +22254,12 @@ function CS.Barotrauma.BinaryOptionAction.GetSubActions() end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.BinaryOptionAction.IsFinished(goTo) end
 
 ---@protected
 ---@nodiscard
----@overload fun(goTo: System.String): System.Boolean
+---@overload fun(goTo: System.String): System.Boolean, System.String
 ---@return System.Boolean
 function CS.Barotrauma.BinaryOptionAction.DetermineFinished() end
 
@@ -22299,6 +22298,7 @@ CS.Barotrauma.CancelEventAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.CancelEventAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22459,6 +22459,7 @@ function CS.Barotrauma.CombatAction.Update(deltaTime) end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.CombatAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22482,6 +22483,7 @@ CS.Barotrauma.EventAction = {}
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.EventAction.IsFinished(goToLabel) end
 
 ---@nodiscard
@@ -22537,6 +22539,7 @@ CS.Barotrauma.OnRoundEndAction = {}
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.OnRoundEndAction.IsFinished(goToLabel) end
 
 ---@param deltaTime System.Single
@@ -22565,6 +22568,7 @@ CS.Barotrauma.PersistentTagCharacterAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.PersistentTagCharacterAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22602,6 +22606,7 @@ CS.Barotrauma.SetEventStateAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.SetEventStateAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22652,6 +22657,7 @@ CS.Barotrauma.TriggerEventAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.TriggerEventAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -22677,6 +22683,7 @@ CS.Barotrauma.UnhideSubmarineEncounterAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.UnhideSubmarineEncounterAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -24057,6 +24064,8 @@ function CS.Barotrauma.GameSession.PlaceSubAtInitialPosition(sub, level, placeAt
 ---@param outpost Barotrauma.Submarine
 ---@param locationType Barotrauma.LocationType
 ---@param outpostPort Barotrauma.Items.Components.DockingPort
+---@return nil
+---@return Barotrauma.Items.Components.DockingPort # outpostPort
 function CS.Barotrauma.GameSession.CreateDockingPortExtensionIfNeeded(sub, outpost, locationType, outpostPort) end
 
 ---@param deltaTime System.Single
@@ -26815,6 +26824,8 @@ function CS.Barotrauma.MapEntity.GetLinkedEntities(generic0, list, maxDepth, fil
 ---@param depth System.Int32
 ---@param maxDepth? System.Int32 | nil
 ---@param filter? fun(arg: T): System.Boolean
+---@return nil
+---@return System.Int32 # depth
 function CS.Barotrauma.MapEntity.GetLinkedEntitiesRecursive(generic0, mapEntity, linkedTargets, depth, maxDepth, filter) end
 
 ---@param prefab Barotrauma.MapEntityPrefab
@@ -28230,6 +28241,8 @@ function CS.Barotrauma.OutpostGenerator.GenerateFromModules(generationParams, ou
 ---@param idOffset System.Int32
 ---@param useGapWithRect? Microsoft.Xna.Framework.Rectangle | nil
 ---@param forcePreviousGap? Barotrauma.Gap
+---@return nil
+---@return System.Int32 # idOffset
 function CS.Barotrauma.OutpostGenerator.LoadModule(sub, selectedModule, moduleIndex, generationParams, idOffset, useGapWithRect, forcePreviousGap) end
 
 ---@private
@@ -28347,6 +28360,8 @@ function CS.Barotrauma.OutpostGenerator.GetRandomModule(modules, moduleFlag, loc
 ---@param startModule Barotrauma.PlacedModule
 ---@param allModules System.Collections.Generic.IEnumerable<Barotrauma.PlacedModule>
 ---@param subsequentModules System.Collections.Generic.List<Barotrauma.PlacedModule>
+---@return nil
+---@return System.Collections.Generic.List<Barotrauma.PlacedModule> # subsequentModules
 function CS.Barotrauma.OutpostGenerator.GetSubsequentModules(startModule, allModules, subsequentModules) end
 
 ---@nodiscard
@@ -30705,6 +30720,8 @@ CS.Barotrauma.GameSettings = {}
 function CS.Barotrauma.GameSettings.Init() end
 
 ---@param newConfig Barotrauma.GameSettings.Config
+---@return nil
+---@return Barotrauma.GameSettings.Config # newConfig
 function CS.Barotrauma.GameSettings.SetCurrentConfig(newConfig) end
 
 function CS.Barotrauma.GameSettings.SaveCurrentConfig() end
@@ -32027,6 +32044,8 @@ function CS.Barotrauma.TextManager.GetWithVariables(tag, ...) end
 ---@param description Barotrauma.LocalizedString
 ---@param descriptionElement System.Xml.Linq.XElement
 ---@param customTagReplacer? fun(arg: System.String): System.String
+---@return nil
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.TextManager.ConstructDescription(description, descriptionElement, customTagReplacer) end
 
 ---@nodiscard
@@ -36131,30 +36150,6 @@ function CS.Barotrauma.ContentFile.TypeInfo.__new(type) end
 ---@field private failedRegular System.Collections.Generic.List<Barotrauma.RegularPackage>
 CS.Barotrauma.ContentPackageManager.EnabledPackages = {}
 
----@param newCore Barotrauma.CorePackage
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.SetCore(newCore) end
-
----@nodiscard
----@param newCore Barotrauma.CorePackage
----@return System.Collections.Generic.IEnumerable<Barotrauma.ContentPackageManager.LoadProgress>
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.SetCoreEnumerable(newCore) end
-
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.ReloadCore() end
-
----@param p Barotrauma.ContentPackage
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.ReloadPackage(p) end
-
----@param p Barotrauma.RegularPackage
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.EnableRegular(p) end
-
----@param newRegular System.Collections.Generic.IReadOnlyList<Barotrauma.RegularPackage>
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.SetRegular(newRegular) end
-
----@nodiscard
----@param inNewRegular System.Collections.Generic.IReadOnlyList<Barotrauma.RegularPackage>
----@return System.Collections.Generic.IEnumerable<Barotrauma.ContentPackageManager.LoadProgress>
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.SetRegularEnumerable(inNewRegular) end
-
 ---@param pkgs System.Collections.Generic.IEnumerable<Barotrauma.ContentPackage>
 function CS.Barotrauma.ContentPackageManager.EnabledPackages.ThrowIfDuplicates(pkgs) end
 
@@ -36171,17 +36166,6 @@ function CS.Barotrauma.ContentPackageManager.EnabledPackages.SortContent() end
 ---@return System.Int32
 function CS.Barotrauma.ContentPackageManager.EnabledPackages.IndexOf(contentPackage) end
 
----@param mods System.Collections.Generic.IReadOnlyCollection<Barotrauma.ContentPackage>
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.DisableMods(mods) end
-
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.DisableRemovedMods() end
-
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.RefreshUpdatedMods() end
-
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.BackUp() end
-
-function CS.Barotrauma.ContentPackageManager.EnabledPackages.Restore() end
-
 ---@class Barotrauma.ContentPackageManager.PackageSource: System.Object
 ---@field Regular System.Collections.Generic.IEnumerable<Barotrauma.RegularPackage>
 ---@field Core System.Collections.Generic.IEnumerable<Barotrauma.CorePackage>
@@ -36194,12 +36178,6 @@ function CS.Barotrauma.ContentPackageManager.EnabledPackages.Restore() end
 ---@field private corePackages System.Collections.Generic.HashSet<Barotrauma.CorePackage>
 ---@overload fun(dir: System.String, skipPredicate: (fun(obj: System.String): System.Boolean), onLoadFail: (fun(arg1: System.String, arg2: System.Exception))): Barotrauma.ContentPackageManager.PackageSource
 CS.Barotrauma.ContentPackageManager.PackageSource = {}
-
----@param oldPackage Barotrauma.ContentPackage
----@param newPackage Barotrauma.ContentPackage
-function CS.Barotrauma.ContentPackageManager.PackageSource.SwapPackage(oldPackage, newPackage) end
-
-function CS.Barotrauma.ContentPackageManager.PackageSource.Refresh() end
 
 ---@nodiscard
 ---@return System.Collections.Generic.IEnumerator<Barotrauma.ContentPackage>
@@ -36373,6 +36351,7 @@ CS.Barotrauma.EventAction.SubactionGroup = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.EventAction.SubactionGroup.IsFinished(goTo) end
 
 ---@nodiscard
@@ -37409,6 +37388,7 @@ function CS.Barotrauma.GameSettings.Config.GetDefault() end
 ---@param element System.Xml.Linq.XElement
 ---@param fallback? Barotrauma.GameSettings.Config | nil
 ---@return Barotrauma.GameSettings.Config
+---@return Barotrauma.GameSettings.Config | nil # fallback
 function CS.Barotrauma.GameSettings.Config.FromElement(element, fallback) end
 
 ---@enum Barotrauma.DelayedEffect.DelayTypes
@@ -37615,7 +37595,7 @@ CS.Barotrauma.StatusEffect.AnimLoadInfo = {}
 ---@return Barotrauma.StatusEffect.AnimLoadInfo
 function CS.Barotrauma.StatusEffect.AnimLoadInfo.__new(Type, File, Priority, ExpectedSpeciesNames) end
 
----@alias Barotrauma.StatusEffect.ShouldShortCircuit fun(condition: System.Boolean): System.Boolean, System.Boolean
+---@alias Barotrauma.StatusEffect.ShouldShortCircuit fun(condition: System.Boolean, valueToReturn: System.Boolean): System.Boolean
 
 ---@enum Barotrauma.LocalizedString.LoadedSuccessfully
 CS.Barotrauma.LocalizedString.LoadedSuccessfully = {
@@ -37968,6 +37948,7 @@ function CS.Barotrauma.GameSettings.Config.GraphicsSettings.GetDefault() end
 ---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param fallback? Barotrauma.GameSettings.Config.GraphicsSettings | nil
 ---@return Barotrauma.GameSettings.Config.GraphicsSettings
+---@return Barotrauma.GameSettings.Config.GraphicsSettings | nil # fallback
 function CS.Barotrauma.GameSettings.Config.GraphicsSettings.FromElements(elements, fallback) end
 
 ---@class Barotrauma.GameSettings.Config.AudioSettings: System.ValueType
@@ -37996,6 +37977,7 @@ function CS.Barotrauma.GameSettings.Config.AudioSettings.GetDefault() end
 ---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param fallback? Barotrauma.GameSettings.Config.AudioSettings | nil
 ---@return Barotrauma.GameSettings.Config.AudioSettings
+---@return Barotrauma.GameSettings.Config.AudioSettings | nil # fallback
 function CS.Barotrauma.GameSettings.Config.AudioSettings.FromElements(elements, fallback) end
 
 ---@enum Barotrauma.StatusEffect.ItemSpawnInfo.SpawnPositionType

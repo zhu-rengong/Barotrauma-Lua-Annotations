@@ -335,7 +335,7 @@ CS = {
 
 ---@class System.Collections.Immutable.ImmutableDictionary.HashBucket<TKey, TValue>
 
----@class System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior
+---@class System.Collections.Immutable.ImmutableDictionary.KeyCollisionBehavior<TKey, TValue>
 
 ---@class System.Collections.Immutable.ImmutableDictionary.MutationInput<TKey, TValue>
 

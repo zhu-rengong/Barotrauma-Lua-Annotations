@@ -67,20 +67,25 @@ CS.FarseerPhysics.Collision.AABB = {}
 ---@return System.Boolean
 function CS.FarseerPhysics.Collision.AABB.IsValid() end
 
----@overload fun(aabb1: FarseerPhysics.Collision.AABB, aabb2: FarseerPhysics.Collision.AABB)
+---@overload fun(aabb1: FarseerPhysics.Collision.AABB, aabb2: FarseerPhysics.Collision.AABB): nil, FarseerPhysics.Collision.AABB, FarseerPhysics.Collision.AABB
 ---@param aabb FarseerPhysics.Collision.AABB
+---@return nil
+---@return FarseerPhysics.Collision.AABB # aabb
 function CS.FarseerPhysics.Collision.AABB.Combine(aabb) end
 
 ---@nodiscard
----@overload fun(point: Microsoft.Xna.Framework.Vector2): System.Boolean
+---@overload fun(point: Microsoft.Xna.Framework.Vector2): System.Boolean, Microsoft.Xna.Framework.Vector2
 ---@param aabb FarseerPhysics.Collision.AABB
 ---@return System.Boolean
+---@return FarseerPhysics.Collision.AABB # aabb
 function CS.FarseerPhysics.Collision.AABB.Contains(aabb) end
 
 ---@nodiscard
 ---@param a FarseerPhysics.Collision.AABB
 ---@param b FarseerPhysics.Collision.AABB
 ---@return System.Boolean
+---@return FarseerPhysics.Collision.AABB # a
+---@return FarseerPhysics.Collision.AABB # b
 function CS.FarseerPhysics.Collision.AABB.TestOverlap(a, b) end
 
 ---@nodiscard
@@ -88,6 +93,7 @@ function CS.FarseerPhysics.Collision.AABB.TestOverlap(a, b) end
 ---@param doInteriorCheck? System.Boolean
 ---@return System.Boolean
 ---@return FarseerPhysics.Collision.RayCastOutput # output
+---@return FarseerPhysics.Collision.RayCastInput # input
 function CS.FarseerPhysics.Collision.AABB.RayCast(input, doInteriorCheck) end
 
 ---@overload fun(min: Microsoft.Xna.Framework.Vector2, max: Microsoft.Xna.Framework.Vector2): FarseerPhysics.Collision.AABB
@@ -126,6 +132,8 @@ CS.FarseerPhysics.Collision.Collision = {}
 ---@param xfA FarseerPhysics.Common.Transform
 ---@param xfB FarseerPhysics.Common.Transform
 ---@return System.Boolean
+---@return FarseerPhysics.Common.Transform # xfA
+---@return FarseerPhysics.Common.Transform # xfB
 function CS.FarseerPhysics.Collision.Collision.TestOverlap(shapeA, indexA, shapeB, indexB, xfA, xfB) end
 
 ---@param manifold1 FarseerPhysics.Collision.Manifold
@@ -133,6 +141,8 @@ function CS.FarseerPhysics.Collision.Collision.TestOverlap(shapeA, indexA, shape
 ---@return nil
 ---@return FarseerPhysics.Common.FixedArray2<FarseerPhysics.Collision.PointState> # state1
 ---@return FarseerPhysics.Common.FixedArray2<FarseerPhysics.Collision.PointState> # state2
+---@return FarseerPhysics.Collision.Manifold # manifold1
+---@return FarseerPhysics.Collision.Manifold # manifold2
 function CS.FarseerPhysics.Collision.Collision.GetPointStates(manifold1, manifold2) end
 
 ---@param manifold FarseerPhysics.Collision.Manifold
@@ -140,6 +150,10 @@ function CS.FarseerPhysics.Collision.Collision.GetPointStates(manifold1, manifol
 ---@param xfA FarseerPhysics.Common.Transform
 ---@param circleB FarseerPhysics.Collision.Shapes.CircleShape
 ---@param xfB FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Collision.Manifold # manifold
+---@return FarseerPhysics.Common.Transform # xfA
+---@return FarseerPhysics.Common.Transform # xfB
 function CS.FarseerPhysics.Collision.Collision.CollideCircles(manifold, circleA, xfA, circleB, xfB) end
 
 ---@param manifold FarseerPhysics.Collision.Manifold
@@ -147,6 +161,10 @@ function CS.FarseerPhysics.Collision.Collision.CollideCircles(manifold, circleA,
 ---@param xfA FarseerPhysics.Common.Transform
 ---@param circleB FarseerPhysics.Collision.Shapes.CircleShape
 ---@param xfB FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Collision.Manifold # manifold
+---@return FarseerPhysics.Common.Transform # xfA
+---@return FarseerPhysics.Common.Transform # xfB
 function CS.FarseerPhysics.Collision.Collision.CollidePolygonAndCircle(manifold, polygonA, xfA, circleB, xfB) end
 
 ---@param manifold FarseerPhysics.Collision.Manifold
@@ -154,6 +172,10 @@ function CS.FarseerPhysics.Collision.Collision.CollidePolygonAndCircle(manifold,
 ---@param transformA FarseerPhysics.Common.Transform
 ---@param polyB FarseerPhysics.Collision.Shapes.PolygonShape
 ---@param transformB FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Collision.Manifold # manifold
+---@return FarseerPhysics.Common.Transform # transformA
+---@return FarseerPhysics.Common.Transform # transformB
 function CS.FarseerPhysics.Collision.Collision.CollidePolygons(manifold, polyA, transformA, polyB, transformB) end
 
 ---@param manifold FarseerPhysics.Collision.Manifold
@@ -161,6 +183,10 @@ function CS.FarseerPhysics.Collision.Collision.CollidePolygons(manifold, polyA, 
 ---@param transformA FarseerPhysics.Common.Transform
 ---@param circleB FarseerPhysics.Collision.Shapes.CircleShape
 ---@param transformB FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Collision.Manifold # manifold
+---@return FarseerPhysics.Common.Transform # transformA
+---@return FarseerPhysics.Common.Transform # transformB
 function CS.FarseerPhysics.Collision.Collision.CollideEdgeAndCircle(manifold, edgeA, transformA, circleB, transformB) end
 
 ---@param manifold FarseerPhysics.Collision.Manifold
@@ -168,6 +194,10 @@ function CS.FarseerPhysics.Collision.Collision.CollideEdgeAndCircle(manifold, ed
 ---@param xfA FarseerPhysics.Common.Transform
 ---@param polygonB FarseerPhysics.Collision.Shapes.PolygonShape
 ---@param xfB FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Collision.Manifold # manifold
+---@return FarseerPhysics.Common.Transform # xfA
+---@return FarseerPhysics.Common.Transform # xfB
 function CS.FarseerPhysics.Collision.Collision.CollideEdgeAndPolygon(manifold, edgeA, xfA, polygonB, xfB) end
 
 ---@private
@@ -178,6 +208,7 @@ function CS.FarseerPhysics.Collision.Collision.CollideEdgeAndPolygon(manifold, e
 ---@param vertexIndexA System.Int32
 ---@return System.Int32
 ---@return FarseerPhysics.Common.FixedArray2<FarseerPhysics.Collision.ClipVertex> # vOut
+---@return FarseerPhysics.Common.FixedArray2<FarseerPhysics.Collision.ClipVertex> # vIn
 function CS.FarseerPhysics.Collision.Collision.ClipSegmentToLine(vIn, normal, offset, vertexIndexA) end
 
 ---@private
@@ -187,6 +218,7 @@ function CS.FarseerPhysics.Collision.Collision.ClipSegmentToLine(vIn, normal, of
 ---@param edge1 System.Int32
 ---@param poly2 FarseerPhysics.Collision.Shapes.PolygonShape
 ---@return System.Single
+---@return FarseerPhysics.Common.Transform # xf1To2
 function CS.FarseerPhysics.Collision.Collision.EdgeSeparation(poly1, xf1To2, edge1, poly2) end
 
 ---@private
@@ -197,6 +229,8 @@ function CS.FarseerPhysics.Collision.Collision.EdgeSeparation(poly1, xf1To2, edg
 ---@param xf2 FarseerPhysics.Common.Transform
 ---@return System.Single
 ---@return System.Int32 # edgeIndex
+---@return FarseerPhysics.Common.Transform # xf1
+---@return FarseerPhysics.Common.Transform # xf2
 function CS.FarseerPhysics.Collision.Collision.FindMaxSeparation(poly1, xf1, poly2, xf2) end
 
 ---@private
@@ -207,4 +241,6 @@ function CS.FarseerPhysics.Collision.Collision.FindMaxSeparation(poly1, xf1, pol
 ---@param xf2 FarseerPhysics.Common.Transform
 ---@return nil
 ---@return FarseerPhysics.Common.FixedArray2<FarseerPhysics.Collision.ClipVertex> # c
+---@return FarseerPhysics.Common.Transform # xf1
+---@return FarseerPhysics.Common.Transform # xf2
 function CS.FarseerPhysics.Collision.Collision.FindIncidentEdge(poly1, xf1, edge1, poly2, xf2) end
