@@ -88,9 +88,9 @@ function CS.System.Text.StringBuilder.GetChunks() end
 ---@overload fun(value: System.Char[]): System.Text.StringBuilder
 ---@overload fun(value: System.ReadOnlySpan<System.Char>): System.Text.StringBuilder
 ---@overload fun(value: System.ReadOnlyMemory<System.Char>): System.Text.StringBuilder
----@overload fun(handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder
+---@overload fun(handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder, System.Text.StringBuilder.AppendInterpolatedStringHandler
 ---@overload fun(value: System.Char, repeatCount: System.Int32): System.Text.StringBuilder
----@overload fun(provider: System.IFormatProvider, handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder
+---@overload fun(provider: System.IFormatProvider, handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder, System.Text.StringBuilder.AppendInterpolatedStringHandler
 ---@overload fun(value: userdata, valueCount: System.Int32): System.Text.StringBuilder
 ---@overload fun(value: System.Char[], startIndex: System.Int32, charCount: System.Int32): System.Text.StringBuilder
 ---@overload fun(value: System.String, startIndex: System.Int32, count: System.Int32): System.Text.StringBuilder
@@ -101,7 +101,7 @@ function CS.System.Text.StringBuilder.Append(value) end
 
 ---@private
 ---@overload fun(value: System.Char, repeatCount: System.Int32)
----@overload fun(value: System.Char, valueCount: System.Int32)
+---@overload fun(value: System.Char, valueCount: System.Int32): nil, System.Char
 ---@param value System.Char
 function CS.System.Text.StringBuilder.AppendWithExpansion(value) end
 
@@ -115,8 +115,8 @@ function CS.System.Text.StringBuilder.AppendCore(value, startIndex, count) end
 
 ---@nodiscard
 ---@overload fun(value: System.String): System.Text.StringBuilder
----@overload fun(handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder
----@overload fun(provider: System.IFormatProvider, handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder
+---@overload fun(handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder, System.Text.StringBuilder.AppendInterpolatedStringHandler
+---@overload fun(provider: System.IFormatProvider, handler: System.Text.StringBuilder.AppendInterpolatedStringHandler): System.Text.StringBuilder, System.Text.StringBuilder.AppendInterpolatedStringHandler
 ---@return System.Text.StringBuilder
 function CS.System.Text.StringBuilder.AppendLine() end
 
@@ -152,7 +152,7 @@ function CS.System.Text.StringBuilder.Insert(index, value) end
 
 ---@private
 ---@nodiscard
----@overload fun(index: System.Int32, value: System.Char, valueCount: System.Int32)
+---@overload fun(index: System.Int32, value: System.Char, valueCount: System.Int32): nil, System.Char
 ---@param index System.Int32
 ---@param value System.ReadOnlySpan<System.Char>
 ---@param count System.Int32
@@ -215,6 +215,8 @@ function CS.System.Text.StringBuilder.Equals(sb) end
 ---@private
 ---@param value System.Char
 ---@param valueCount System.Int32
+---@return nil
+---@return System.Char # value
 function CS.System.Text.StringBuilder.Append(value, valueCount) end
 
 ---@private
@@ -238,6 +240,10 @@ function CS.System.Text.StringBuilder.StartsWith(chunk, indexInChunk, count, val
 ---@param indexInChunk System.Int32
 ---@param value System.Char
 ---@param count System.Int32
+---@return nil
+---@return System.Text.StringBuilder # chunk
+---@return System.Int32 # indexInChunk
+---@return System.Char # value
 function CS.System.Text.StringBuilder.ReplaceInPlaceAtChunk(chunk, indexInChunk, value, count) end
 
 ---@private
@@ -305,6 +311,7 @@ function CS.System.Text.StringBuilder.AppendJoin(generic0, separator, values) en
 ---@param separatorLength System.Int32
 ---@param values System.Collections.Generic.IEnumerable<T>
 ---@return System.Text.StringBuilder
+---@return System.Char # separator
 function CS.System.Text.StringBuilder.AppendJoinCore(generic0, separator, separatorLength, values) end
 
 ---@private
@@ -315,6 +322,7 @@ function CS.System.Text.StringBuilder.AppendJoinCore(generic0, separator, separa
 ---@param separatorLength System.Int32
 ---@param values T[]
 ---@return System.Text.StringBuilder
+---@return System.Char # separator
 function CS.System.Text.StringBuilder.AppendJoinCore(generic0, separator, separatorLength, values) end
 
 ---@private

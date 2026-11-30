@@ -139,6 +139,8 @@ function CS.Barotrauma.Networking.ChatMessage.EstimateLengthBytesServer(c) end
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment> # segmentTable
 function CS.Barotrauma.Networking.ChatMessage.ServerWrite(segmentTable, msg, c) end
 
 ---@nodiscard
@@ -650,6 +652,8 @@ function CS.Barotrauma.Networking.GameServer.ClientWriteIngame(c) end
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param c Barotrauma.Networking.Client
 ---@param outmsg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment> # segmentTable
 function CS.Barotrauma.Networking.GameServer.WriteClientList(segmentTable, c, outmsg) end
 
 ---@private
@@ -660,6 +664,8 @@ function CS.Barotrauma.Networking.GameServer.ClientWriteLobby(c) end
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param outmsg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment> # segmentTable
 function CS.Barotrauma.Networking.GameServer.WriteChatMessages(segmentTable, outmsg, c) end
 
 ---@nodiscard
@@ -1023,10 +1029,12 @@ function CS.Barotrauma.Networking.ServerEntityEventManager.Update(clients) end
 ---@param bufferedEvent Barotrauma.Networking.ServerEntityEventManager.BufferedEvent
 function CS.Barotrauma.Networking.ServerEntityEventManager.BufferEvent(bufferedEvent) end
 
----@overload fun(segmentTable: Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>, client: Barotrauma.Networking.Client, msg: Barotrauma.Networking.IWriteMessage): nil, System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent>
+---@overload fun(segmentTable: Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>, client: Barotrauma.Networking.Client, msg: Barotrauma.Networking.IWriteMessage): nil, Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>, System.Collections.Generic.List<Barotrauma.Networking.NetEntityEvent>
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param client Barotrauma.Networking.Client
 ---@param msg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment> # segmentTable
 function CS.Barotrauma.Networking.ServerEntityEventManager.Write(segmentTable, client, msg) end
 
 ---@private
@@ -1138,6 +1146,8 @@ CS.Barotrauma.Networking.OrderChatMessage = {}
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param c Barotrauma.Networking.Client
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ServerNetSegment> # segmentTable
 function CS.Barotrauma.Networking.OrderChatMessage.ServerWrite(segmentTable, msg, c) end
 
 ---@nodiscard

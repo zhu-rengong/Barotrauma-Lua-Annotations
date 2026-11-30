@@ -208,11 +208,15 @@ function CS.Barotrauma.LuaCs.Plugin.InstallAssemblyBridge(ownAssembly) end
 ---@private
 ---@param assembly System.Reflection.Assembly
 ---@param __result Barotrauma.Option<Barotrauma.Plugins.PluginMetadata>
+---@return nil
+---@return Barotrauma.Option<Barotrauma.Plugins.PluginMetadata> # __result
 function CS.Barotrauma.LuaCs.Plugin.TryFindMetadataPostfix(assembly, __result) end
 
 ---@private
 ---@param assembly System.Reflection.Assembly
 ---@param __result Barotrauma.PluginData
+---@return nil
+---@return Barotrauma.PluginData # __result
 function CS.Barotrauma.LuaCs.Plugin.TryFindPluginDataPostfix(assembly, __result) end
 
 ---@private
@@ -275,7 +279,7 @@ function CS.Barotrauma.LuaCs.SigilExtensions.LoadType(il, type) end
 ---@param type System.Type
 function CS.Barotrauma.LuaCs.SigilExtensions.ToObject(il, type) end
 
----@overload fun(il: Sigil.NonGeneric.Emit, type: System.Type)
+---@overload fun(il: Sigil.NonGeneric.Emit, type: System.Type): nil, System.Type
 ---@param il Sigil.NonGeneric.Emit
 ---@param type System.Type
 function CS.Barotrauma.LuaCs.SigilExtensions.DerefIfByRef(il, type) end
@@ -994,6 +998,8 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.ChatMessage_ServerRead_F
 ---@param c Barotrauma.Networking.Client
 ---@param messageText System.String
 ---@param flaggedAsSpam System.Boolean
+---@return nil
+---@return System.Boolean # flaggedAsSpam
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.ChatMessage_HandleSpamFilter_Post(c, messageText, flaggedAsSpam) end
 
 ---@param line System.String
@@ -1011,6 +1017,7 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.GameServer_ReadClientNam
 ---@param clientRenamingSelf System.Boolean
 ---@param __result System.Boolean
 ---@return System.Boolean
+---@return System.Boolean # __result
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.GameServer_TryChangeClientName_Pre(__instance, c, newName, clientRenamingSelf, __result) end
 
 ---@nodiscard
@@ -1020,6 +1027,9 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.GameServer_TryChangeClie
 ---@param isRadio System.Boolean
 ---@param __result System.Boolean
 ---@return System.Boolean
+---@return System.Single # distanceFactor
+---@return System.Boolean # isRadio
+---@return System.Boolean # __result
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.VoipServer_CanReceive_Pre(sender, recipient, distanceFactor, isRadio, __result) end
 
 ---@param client Barotrauma.Networking.Client
@@ -1036,9 +1046,13 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.TraitorManager_Update_Pr
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.GameServer_SendDirectChatMessage_Pre(txt) end
 
 ---@param __result System.Collections.Generic.IEnumerable<Barotrauma.Networking.Client>
+---@return nil
+---@return System.Collections.Generic.IEnumerable<Barotrauma.Networking.Client> # __result
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.RespawnManager_GetClientsToRespawn_Post(__result) end
 
 ---@param characterToRespawnCount System.Int32
+---@return nil
+---@return System.Int32 # characterToRespawnCount
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.RespawnManager_ShouldStartRespawnCountdown_Pre(characterToRespawnCount) end
 
 ---@param __instance Barotrauma.Networking.RespawnManager
@@ -1145,6 +1159,7 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.Inventory_PutItem_Prefix
 ---@param swapWholeStack System.Boolean
 ---@param __result System.Boolean
 ---@return System.Boolean
+---@return System.Boolean # __result
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.Inventory_TrySwapping_Prefix(__instance, item, index, user, swapWholeStack, __result) end
 
 ---@nodiscard
@@ -1183,6 +1198,8 @@ function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.Ragdoll_ApplyImpact_Fina
 
 ---@param __instance Barotrauma.Ragdoll
 ---@param __result System.Single
+---@return nil
+---@return System.Single # __result
 function CS.Barotrauma.LuaCs.HarmonyEventPatchesService.Ragdoll_GetImpactDamage_Post(__instance, __result) end
 
 ---@nodiscard
@@ -1818,6 +1835,7 @@ function CS.Barotrauma.LuaCs.PluginManagementService.RunGC(logResults, runOnMain
 ---@param assemblyName OneOf.OneOf<System.Reflection.AssemblyName, System.String>
 ---@param excludedContexts System.Guid[]
 ---@return FluentResults.Result<System.Reflection.Assembly>
+---@return System.Guid[] # excludedContexts
 function CS.Barotrauma.LuaCs.PluginManagementService.GetLoadedAssembly(assemblyName, excludedContexts) end
 
 ---@private
@@ -1825,6 +1843,7 @@ function CS.Barotrauma.LuaCs.PluginManagementService.GetLoadedAssembly(assemblyN
 ---@param assemblyName OneOf.OneOf<System.Reflection.AssemblyName, System.String>
 ---@param excludedContexts System.Guid[]
 ---@return FluentResults.Result<System.Reflection.Assembly>
+---@return System.Guid[] # excludedContexts
 function CS.Barotrauma.LuaCs.PluginManagementService.GetLoadedAssembly(assemblyName, excludedContexts) end
 
 ---@nodiscard
@@ -1884,6 +1903,8 @@ function CS.Barotrauma.LuaCs.ReflectionUtilsPatches.GetNonAbstractTypes(assembly
 ---@private
 ---@param type System.Type
 ---@param __result System.Collections.Generic.IEnumerable<System.Type>
+---@return nil
+---@return System.Collections.Generic.IEnumerable<System.Type> # __result
 function CS.Barotrauma.LuaCs.ReflectionUtilsPatches.ReflectionUtils_GetDerivedNonAbstract_Post(type, __result) end
 
 ---@class Barotrauma.LuaCs.SafeStorageService: Barotrauma.LuaCs.StorageService, Barotrauma.LuaCs.IStorageService, Barotrauma.LuaCs.IService, Barotrauma.LuaCs.ISafeStorageService, Barotrauma.LuaCs.ISafeStorageValidation
@@ -1935,6 +1956,7 @@ function CS.Barotrauma.LuaCs.SafeStorageService.ClearAllWhitelists() end
 ---@param localFilePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.SafeStorageService.SaveLocalBinary(package, localFilePath, bytes) end
 
 ---@private
@@ -1943,6 +1965,7 @@ function CS.Barotrauma.LuaCs.SafeStorageService.SaveLocalBinary(package, localFi
 ---@param localFilePath System.String
 ---@param text System.String
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.SafeStorageService.SaveLocalText(package, localFilePath, text) end
 
 ---@param configData Barotrauma.LuaCs.Data.IStorageServiceConfig
@@ -2116,6 +2139,7 @@ function CS.Barotrauma.LuaCs.StorageService.SaveLocalXml(package, localFilePath,
 ---@param localFilePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.StorageService.SaveLocalBinary(package, localFilePath, bytes) end
 
 ---@nodiscard
@@ -2123,6 +2147,7 @@ function CS.Barotrauma.LuaCs.StorageService.SaveLocalBinary(package, localFilePa
 ---@param localFilePath System.String
 ---@param text System.String
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.StorageService.SaveLocalText(package, localFilePath, text) end
 
 ---@nodiscard
@@ -2284,6 +2309,7 @@ function CS.Barotrauma.LuaCs.StorageService.TryLoadBinary(filePath) end
 ---@param document System.Xml.Linq.XDocument
 ---@param encoding? System.Text.Encoding
 ---@return FluentResults.Result
+---@return System.Xml.Linq.XDocument # document
 function CS.Barotrauma.LuaCs.StorageService.TrySaveXml(filePath, document, encoding) end
 
 ---@nodiscard
@@ -2291,12 +2317,14 @@ function CS.Barotrauma.LuaCs.StorageService.TrySaveXml(filePath, document, encod
 ---@param text System.String
 ---@param encoding? System.Text.Encoding
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.StorageService.TrySaveText(filePath, text, encoding) end
 
 ---@nodiscard
 ---@param filePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.StorageService.TrySaveBinary(filePath, bytes) end
 
 ---@nodiscard
@@ -2383,6 +2411,7 @@ function CS.Barotrauma.LuaCs.StorageService.GetGeneralError(funcName, localfp) e
 ---@param localFilePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.StorageService.SaveLocalBinary(package, localFilePath, bytes) end
 
 ---@private
@@ -2391,6 +2420,7 @@ function CS.Barotrauma.LuaCs.StorageService.SaveLocalBinary(package, localFilePa
 ---@param localFilePath System.String
 ---@param text System.String
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.StorageService.SaveLocalText(package, localFilePath, text) end
 
 ---@private
@@ -2412,6 +2442,7 @@ function CS.Barotrauma.LuaCs.StorageService.LoadLocalData(generic0, package, loc
 ---@param data T
 ---@param dataSaver fun(arg1: System.String, arg2: T): FluentResults.Result
 ---@return FluentResults.Result
+---@return T # data
 function CS.Barotrauma.LuaCs.StorageService.SaveLocalData(generic0, package, localFilePath, data, dataSaver) end
 
 ---@private
@@ -2582,6 +2613,7 @@ CS.Barotrauma.LuaCs.IAssemblyManagementService = {}
 ---@param assemblyName OneOf.OneOf<System.Reflection.AssemblyName, System.String>
 ---@param excludedContexts System.Guid[]
 ---@return FluentResults.Result<System.Reflection.Assembly>
+---@return System.Guid[] # excludedContexts
 function CS.Barotrauma.LuaCs.IAssemblyManagementService.GetLoadedAssembly(assemblyName, excludedContexts) end
 
 ---@class Barotrauma.LuaCs.IConfigService: Barotrauma.LuaCs.IReusableService, Barotrauma.LuaCs.IService, Barotrauma.LuaCs.ILuaConfigService, Barotrauma.LuaCs.ILuaService
@@ -3246,6 +3278,7 @@ function CS.Barotrauma.LuaCs.IStorageService.SaveLocalXml(package, localFilePath
 ---@param localFilePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.IStorageService.SaveLocalBinary(package, localFilePath, bytes) end
 
 ---@nodiscard
@@ -3253,6 +3286,7 @@ function CS.Barotrauma.LuaCs.IStorageService.SaveLocalBinary(package, localFileP
 ---@param localFilePath System.String
 ---@param text System.String
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.IStorageService.SaveLocalText(package, localFilePath, text) end
 
 ---@nodiscard
@@ -3396,6 +3430,7 @@ function CS.Barotrauma.LuaCs.IStorageService.TryLoadBinary(filePath) end
 ---@param document System.Xml.Linq.XDocument
 ---@param encoding? System.Text.Encoding
 ---@return FluentResults.Result
+---@return System.Xml.Linq.XDocument # document
 function CS.Barotrauma.LuaCs.IStorageService.TrySaveXml(filePath, document, encoding) end
 
 ---@nodiscard
@@ -3403,12 +3438,14 @@ function CS.Barotrauma.LuaCs.IStorageService.TrySaveXml(filePath, document, enco
 ---@param text System.String
 ---@param encoding? System.Text.Encoding
 ---@return FluentResults.Result
+---@return System.String # text
 function CS.Barotrauma.LuaCs.IStorageService.TrySaveText(filePath, text, encoding) end
 
 ---@nodiscard
 ---@param filePath System.String
 ---@param bytes System.Byte[]
 ---@return FluentResults.Result
+---@return System.Byte[] # bytes
 function CS.Barotrauma.LuaCs.IStorageService.TrySaveBinary(filePath, bytes) end
 
 ---@nodiscard
@@ -3878,6 +3915,7 @@ function CS.Barotrauma.LuaCs.LuaPatcherService.HookLuaCsPatchPostfix(__originalM
 ---@param __result System.Object
 ---@param __instance System.Object
 ---@return System.Boolean
+---@return System.Object # __result
 function CS.Barotrauma.LuaCs.LuaPatcherService.HookLuaCsPatchRetPrefix(__originalMethod, __args, __result, __instance) end
 
 ---@private
@@ -3885,6 +3923,8 @@ function CS.Barotrauma.LuaCs.LuaPatcherService.HookLuaCsPatchRetPrefix(__origina
 ---@param __args System.Object[]
 ---@param __result System.Object
 ---@param __instance System.Object
+---@return nil
+---@return System.Object # __result
 function CS.Barotrauma.LuaCs.LuaPatcherService.HookLuaCsPatchRetPostfix(__originalMethod, __args, __result, __instance) end
 
 ---@overload fun(identifier: System.String, method: System.Reflection.MethodBase, patch: (fun(self: System.Object, args: System.Collections.Generic.Dictionary<System.String, System.Object>): System.Object), hookType?: Barotrauma.LuaCs.Compatibility.ILuaCsHook.HookMethodType, owner?: Barotrauma.LuaCs.IAssemblyPlugin)

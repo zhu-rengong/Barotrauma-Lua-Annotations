@@ -1485,6 +1485,8 @@ function CS.System.Collections.Generic.Queue.SetCapacity(capacity) end
 ---@private
 ---@generic T
 ---@param index System.Int32
+---@return nil
+---@return System.Int32 # index
 function CS.System.Collections.Generic.Queue.MoveNext(index) end
 
 ---@private

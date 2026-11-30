@@ -277,6 +277,8 @@ function CS.System.Array.AsReadOnly(generic0, array) end
 ---@param generic0 userdata
 ---@param array T[]
 ---@param newSize System.Int32
+---@return nil
+---@return T[] # array
 function CS.System.Array.Resize(generic0, array, newSize) end
 
 ---@nodiscard
@@ -2825,6 +2827,8 @@ function CS.System.Decimal.TryGetBits(d, destination) end
 ---@package
 ---@param d System.Decimal
 ---@param buffer System.Span<System.Byte>
+---@return nil
+---@return System.Decimal # d
 function CS.System.Decimal.GetBytes(d, buffer) end
 
 ---@package
@@ -2864,6 +2868,7 @@ function CS.System.Decimal.Round(d) end
 ---@param decimals System.Int32
 ---@param mode System.MidpointRounding
 ---@return System.Decimal
+---@return System.Decimal # d
 function CS.System.Decimal.Round(d, decimals, mode) end
 
 ---@nodiscard
@@ -2929,6 +2934,8 @@ function CS.System.Decimal.Truncate(d) end
 
 ---@private
 ---@param d System.Decimal
+---@return nil
+---@return System.Decimal # d
 function CS.System.Decimal.Truncate(d) end
 
 ---@nodiscard
@@ -3249,12 +3256,14 @@ function CS.System.Decimal.MinMagnitudeNumber(x, y) end
 ---@nodiscard
 ---@param d System.Decimal
 ---@return System.Decimal.DecCalc
+---@return System.Decimal # d
 function CS.System.Decimal.AsMutable(d) end
 
 ---@package
 ---@nodiscard
 ---@param value System.Decimal
 ---@return System.UInt32
+---@return System.Decimal # value
 function CS.System.Decimal.DecDivMod1E9(value) end
 
 ---@nodiscard
@@ -4391,6 +4400,8 @@ function CS.System.Exception.GetExceptionCount() end
 
 ---@package
 ---@param dispatchState System.Exception.DispatchState
+---@return nil
+---@return System.Exception.DispatchState # dispatchState
 function CS.System.Exception.RestoreDispatchState(dispatchState) end
 
 ---@package
@@ -9172,10 +9183,11 @@ function CS.System.String.Ctor(value) end
 function CS.System.String.CreateStringForSByteConstructor(pb, numBytes) end
 
 ---@nodiscard
----@overload fun(provider: System.IFormatProvider, initialBuffer: System.Span<System.Char>, handler: System.Runtime.CompilerServices.DefaultInterpolatedStringHandler): System.String
+---@overload fun(provider: System.IFormatProvider, initialBuffer: System.Span<System.Char>, handler: System.Runtime.CompilerServices.DefaultInterpolatedStringHandler): System.String, System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
 ---@param provider System.IFormatProvider
 ---@param handler System.Runtime.CompilerServices.DefaultInterpolatedStringHandler
 ---@return System.String
+---@return System.Runtime.CompilerServices.DefaultInterpolatedStringHandler # handler
 function CS.System.String.Create(provider, handler) end
 
 ---@package
@@ -9604,10 +9616,12 @@ function CS.System.String.SplitWithoutPostProcessing(sepList, lengthList, defaul
 function CS.System.String.SplitWithPostProcessing(sepList, lengthList, defaultLength, count, options) end
 
 ---@package
----@overload fun(source: System.ReadOnlySpan<System.Char>, separators: System.ReadOnlySpan<System.String>, sepListBuilder: System.Collections.Generic.ValueListBuilder<System.Int32>, lengthListBuilder: System.Collections.Generic.ValueListBuilder<System.Int32>)
+---@overload fun(source: System.ReadOnlySpan<System.Char>, separators: System.ReadOnlySpan<System.String>, sepListBuilder: System.Collections.Generic.ValueListBuilder<System.Int32>, lengthListBuilder: System.Collections.Generic.ValueListBuilder<System.Int32>): nil, System.Collections.Generic.ValueListBuilder<System.Int32>, System.Collections.Generic.ValueListBuilder<System.Int32>
 ---@param source System.ReadOnlySpan<System.Char>
 ---@param separators System.ReadOnlySpan<System.Char>
 ---@param sepListBuilder System.Collections.Generic.ValueListBuilder<System.Int32>
+---@return nil
+---@return System.Collections.Generic.ValueListBuilder<System.Int32> # sepListBuilder
 function CS.System.String.MakeSeparatorListAny(source, separators, sepListBuilder) end
 
 ---@private
@@ -9616,12 +9630,16 @@ function CS.System.String.MakeSeparatorListAny(source, separators, sepListBuilde
 ---@param c System.Char
 ---@param c2 System.Char
 ---@param c3 System.Char
+---@return nil
+---@return System.Collections.Generic.ValueListBuilder<System.Int32> # sepListBuilder
 function CS.System.String.MakeSeparatorListVectorized(sourceSpan, sepListBuilder, c, c2, c3) end
 
 ---@package
 ---@param source System.ReadOnlySpan<System.Char>
 ---@param separator System.ReadOnlySpan<System.Char>
 ---@param sepListBuilder System.Collections.Generic.ValueListBuilder<System.Int32>
+---@return nil
+---@return System.Collections.Generic.ValueListBuilder<System.Int32> # sepListBuilder
 function CS.System.String.MakeSeparatorList(source, separator, sepListBuilder) end
 
 ---@package

@@ -143,6 +143,7 @@ function CS.System.Xml.Linq.XContainer.GetTextOnly() end
 ---@nodiscard
 ---@param n System.Xml.Linq.XNode
 ---@return System.String
+---@return System.Xml.Linq.XNode # n
 function CS.System.Xml.Linq.XContainer.CollectText(n) end
 
 ---@package

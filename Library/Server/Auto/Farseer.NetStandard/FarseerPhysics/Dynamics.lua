@@ -89,10 +89,14 @@ function CS.FarseerPhysics.Dynamics.Body.Remove(fixture) end
 ---@overload fun(position: Microsoft.Xna.Framework.Vector2, rotation: System.Single)
 ---@param position Microsoft.Xna.Framework.Vector2
 ---@param rotation System.Single
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # position
 function CS.FarseerPhysics.Dynamics.Body.SetTransform(position, rotation) end
 
 ---@param position Microsoft.Xna.Framework.Vector2
 ---@param angle System.Single
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # position
 function CS.FarseerPhysics.Dynamics.Body.SetTransformIgnoreContacts(position, angle) end
 
 ---@nodiscard
@@ -102,16 +106,18 @@ function CS.FarseerPhysics.Dynamics.Body.GetTransform() end
 
 ---@overload fun(force: Microsoft.Xna.Framework.Vector2)
 ---@overload fun(force: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
----@overload fun(force: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
+---@overload fun(force: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param force Microsoft.Xna.Framework.Vector2
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # force
 function CS.FarseerPhysics.Dynamics.Body.ApplyForce(force) end
 
 ---@param torque System.Single
 function CS.FarseerPhysics.Dynamics.Body.ApplyTorque(torque) end
 
----@overload fun(impulse: Microsoft.Xna.Framework.Vector2)
+---@overload fun(impulse: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2
 ---@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
----@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2)
+---@overload fun(impulse: Microsoft.Xna.Framework.Vector2, point: Microsoft.Xna.Framework.Vector2): nil, Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param impulse Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.ApplyLinearImpulse(impulse) end
 
@@ -124,34 +130,38 @@ function CS.FarseerPhysics.Dynamics.Body.ResetMassData() end
 ---@overload fun(localPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param localPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # localPoint
 function CS.FarseerPhysics.Dynamics.Body.GetWorldPoint(localPoint) end
 
 ---@nodiscard
 ---@overload fun(localVector: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param localVector Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # localVector
 function CS.FarseerPhysics.Dynamics.Body.GetWorldVector(localVector) end
 
 ---@nodiscard
 ---@overload fun(worldPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param worldPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # worldPoint
 function CS.FarseerPhysics.Dynamics.Body.GetLocalPoint(worldPoint) end
 
 ---@nodiscard
 ---@overload fun(worldVector: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
 ---@param worldVector Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # worldVector
 function CS.FarseerPhysics.Dynamics.Body.GetLocalVector(worldVector) end
 
 ---@nodiscard
----@overload fun(worldPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
+---@overload fun(worldPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param worldPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetLinearVelocityFromWorldPoint(worldPoint) end
 
 ---@nodiscard
----@overload fun(localPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2
+---@overload fun(localPoint: Microsoft.Xna.Framework.Vector2): Microsoft.Xna.Framework.Vector2, Microsoft.Xna.Framework.Vector2
 ---@param localPoint Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
 function CS.FarseerPhysics.Dynamics.Body.GetLinearVelocityFromLocalPoint(localPoint) end
@@ -337,6 +347,7 @@ function CS.FarseerPhysics.Dynamics.Fixture.TouchProxies(broadPhase) end
 ---@nodiscard
 ---@param point Microsoft.Xna.Framework.Vector2
 ---@return System.Boolean
+---@return Microsoft.Xna.Framework.Vector2 # point
 function CS.FarseerPhysics.Dynamics.Fixture.TestPoint(point) end
 
 ---@nodiscard
@@ -344,6 +355,7 @@ function CS.FarseerPhysics.Dynamics.Fixture.TestPoint(point) end
 ---@param childIndex System.Int32
 ---@return System.Boolean
 ---@return FarseerPhysics.Collision.RayCastOutput # output
+---@return FarseerPhysics.Collision.RayCastInput # input
 function CS.FarseerPhysics.Dynamics.Fixture.RayCast(input, childIndex) end
 
 ---@param childIndex System.Int32
@@ -354,6 +366,8 @@ function CS.FarseerPhysics.Dynamics.Fixture.GetAABB(childIndex) end
 ---@package
 ---@param broadPhase FarseerPhysics.Collision.IBroadPhase
 ---@param xf FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Common.Transform # xf
 function CS.FarseerPhysics.Dynamics.Fixture.CreateProxies(broadPhase, xf) end
 
 ---@package
@@ -364,6 +378,9 @@ function CS.FarseerPhysics.Dynamics.Fixture.DestroyProxies(broadPhase) end
 ---@param broadPhase FarseerPhysics.Collision.IBroadPhase
 ---@param transform1 FarseerPhysics.Common.Transform
 ---@param transform2 FarseerPhysics.Common.Transform
+---@return nil
+---@return FarseerPhysics.Common.Transform # transform1
+---@return FarseerPhysics.Common.Transform # transform2
 function CS.FarseerPhysics.Dynamics.Fixture.Synchronize(broadPhase, transform1, transform2) end
 
 ---@nodiscard
@@ -453,11 +470,16 @@ function CS.FarseerPhysics.Dynamics.World.RayCastCallbackWrapper(rayCastInput, p
 
 ---@private
 ---@param step FarseerPhysics.Dynamics.TimeStep
+---@return nil
+---@return FarseerPhysics.Dynamics.TimeStep # step
 function CS.FarseerPhysics.Dynamics.World.Solve(step) end
 
 ---@private
 ---@param step FarseerPhysics.Dynamics.TimeStep
 ---@param iterations FarseerPhysics.Dynamics.SolverIterations
+---@return nil
+---@return FarseerPhysics.Dynamics.TimeStep # step
+---@return FarseerPhysics.Dynamics.SolverIterations # iterations
 function CS.FarseerPhysics.Dynamics.World.SolveTOI(step, iterations) end
 
 ---@overload fun(controller: FarseerPhysics.Controllers.Controller)
@@ -481,17 +503,18 @@ function CS.FarseerPhysics.Dynamics.World.RemoveAsync(body) end
 function CS.FarseerPhysics.Dynamics.World.ProcessChanges() end
 
 ---@overload fun(dt: System.Single)
----@overload fun(dt: System.TimeSpan, iterations: FarseerPhysics.Dynamics.SolverIterations)
----@overload fun(dt: System.Single, iterations: FarseerPhysics.Dynamics.SolverIterations)
+---@overload fun(dt: System.TimeSpan, iterations: FarseerPhysics.Dynamics.SolverIterations): nil, FarseerPhysics.Dynamics.SolverIterations
+---@overload fun(dt: System.Single, iterations: FarseerPhysics.Dynamics.SolverIterations): nil, FarseerPhysics.Dynamics.SolverIterations
 ---@param dt System.TimeSpan
 function CS.FarseerPhysics.Dynamics.World.Step(dt) end
 
 function CS.FarseerPhysics.Dynamics.World.ClearForces() end
 
 ---@nodiscard
----@overload fun(callback: (fun(arg: FarseerPhysics.Dynamics.Fixture): System.Boolean), aabb: FarseerPhysics.Collision.AABB)
+---@overload fun(callback: (fun(arg: FarseerPhysics.Dynamics.Fixture): System.Boolean), aabb: FarseerPhysics.Collision.AABB): nil, FarseerPhysics.Collision.AABB
 ---@param aabb FarseerPhysics.Collision.AABB
 ---@return System.Collections.Generic.List<FarseerPhysics.Dynamics.Fixture>
+---@return FarseerPhysics.Collision.AABB # aabb
 function CS.FarseerPhysics.Dynamics.World.QueryAABB(aabb) end
 
 ---@nodiscard

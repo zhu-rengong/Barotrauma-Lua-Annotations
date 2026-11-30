@@ -60,6 +60,8 @@ function CS.Barotrauma.Camera.Translate(amount) end
 
 ---@param segmentTableWriter Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment> # segmentTableWriter
 function CS.Barotrauma.Camera.ClientWrite(segmentTableWriter, msg) end
 
 ---@private
@@ -1056,7 +1058,7 @@ function CS.Barotrauma.HumanAIController.StoreItem(item) end
 function CS.Barotrauma.HumanAIController.HandleRelocation(item, includeOwnOutpost) end
 
 ---@nodiscard
----@overload fun(character: Barotrauma.Character, containableItem: Barotrauma.Item, ignoredItems: System.Collections.Generic.List<Barotrauma.Item>, itemIndex: System.Int32): System.Boolean, Barotrauma.Item
+---@overload fun(character: Barotrauma.Character, containableItem: Barotrauma.Item, ignoredItems: System.Collections.Generic.List<Barotrauma.Item>, itemIndex: System.Int32): System.Boolean, System.Int32, Barotrauma.Item
 ---@param containableItem Barotrauma.Item
 ---@return System.Boolean
 ---@return Barotrauma.Item # suitableContainer
@@ -1592,6 +1594,8 @@ function CS.Barotrauma.AIObjective.CanEquip(item, allowWearing) end
 ---@generic T : Barotrauma.AIObjective
 ---@param generic0 userdata
 ---@param objective T
+---@return nil
+---@return T # objective
 function CS.Barotrauma.AIObjective.RemoveSubObjective(generic0, objective) end
 
 ---@nodiscard
@@ -1619,6 +1623,7 @@ function CS.Barotrauma.AIObjective.SyncRemovedObjectives(generic0, generic1, dic
 ---@param onCompleted? fun()
 ---@param onAbandon? fun()
 ---@return System.Boolean
+---@return T # objective
 function CS.Barotrauma.AIObjective.TryAddSubObjective(generic0, objective, constructor, onCompleted, onAbandon) end
 
 ---@param character Barotrauma.Character
@@ -3065,6 +3070,8 @@ function CS.Barotrauma.Character.GetSound(predicate, random) end
 
 ---@param segmentTableWriter Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment> # segmentTableWriter
 function CS.Barotrauma.Character.ClientWriteInput(segmentTableWriter, msg) end
 
 ---@param msg Barotrauma.Networking.IWriteMessage
@@ -3379,6 +3386,7 @@ function CS.Barotrauma.Character.IsInventoryAccessibleTo(character, accessLevel)
 ---@param itemsToSearch? System.Collections.Generic.IReadOnlyList<Barotrauma.Item>
 ---@param searchSubmarine? Barotrauma.Submarine
 ---@return System.Boolean
+---@return System.Int32 # itemIndex
 ---@return Barotrauma.Item # targetItem
 function CS.Barotrauma.Character.FindItem(itemIndex, identifiers, ignoreBroken, ignoredItems, ignoredContainerIdentifiers, customPredicate, customPriorityFunction, maxItemDistance, positionalReference, itemsToSearch, searchSubmarine) end
 
@@ -4298,6 +4306,7 @@ function CS.Barotrauma.CharacterInfo.SetNameBasedOnJob() end
 ---@param array System.Collections.Immutable.ImmutableArray<System.ValueTuple<Microsoft.Xna.Framework.Color, System.Single>>
 ---@param randSync Barotrauma.Rand.RandSync
 ---@return Microsoft.Xna.Framework.Color
+---@return System.Collections.Immutable.ImmutableArray<System.ValueTuple<Microsoft.Xna.Framework.Color, System.Single>> # array
 function CS.Barotrauma.CharacterInfo.SelectRandomColor(array, randSync) end
 
 ---@private
@@ -4312,6 +4321,7 @@ function CS.Barotrauma.CharacterInfo.SetColors(randSync) end
 ---@nodiscard
 ---@param clr Microsoft.Xna.Framework.Color
 ---@return System.Boolean
+---@return Microsoft.Xna.Framework.Color # clr
 function CS.Barotrauma.CharacterInfo.IsColorValid(clr) end
 
 function CS.Barotrauma.CharacterInfo.CheckColors() end
@@ -4946,6 +4956,8 @@ function CS.Barotrauma.CharacterHealth.ShouldDisplayAfflictionOnLimb(kvp, limbHe
 ---@param affliction Barotrauma.Affliction
 ---@param iconScale System.Single
 ---@param iconPos Microsoft.Xna.Framework.Vector2
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # iconPos
 function CS.Barotrauma.CharacterHealth.DrawLimbAfflictionIcon(spriteBatch, affliction, iconScale, iconPos) end
 
 ---@private
@@ -5635,7 +5647,7 @@ function CS.Barotrauma.Limb.CalculateHeadPosition(sprite) end
 
 ---@private
 ---@nodiscard
----@overload fun(element: Barotrauma.ContentXElement, spriteParams: Barotrauma.RagdollParams.SpriteParams, path: System.String): System.String
+---@overload fun(element: Barotrauma.ContentXElement, spriteParams: Barotrauma.RagdollParams.SpriteParams, path: System.String): System.String, System.String
 ---@param texturePath Barotrauma.ContentPath
 ---@return System.String
 function CS.Barotrauma.Limb.GetSpritePath(texturePath) end
@@ -6613,6 +6625,9 @@ function CS.Barotrauma.DebugConsole.GetComponentCostDifference(itemCost, compone
 ---@param componentCost System.Int32
 ---@param newComponentCost System.Int32
 ---@param newPrices System.Collections.Generic.Dictionary<Barotrauma.ItemPrefab, System.Int32>
+---@return nil
+---@return System.Int32 # componentCost
+---@return System.Int32 # newComponentCost
 function CS.Barotrauma.DebugConsole.GetAdjustedPrice(itemPrefab, componentCost, newComponentCost, newPrices) end
 
 ---@param numClients? System.Int32
@@ -7149,6 +7164,7 @@ function CS.Barotrauma.ConversationAction.GetSubActions() end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.ConversationAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -7238,6 +7254,7 @@ CS.Barotrauma.EventLogAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.EventLogAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -7313,6 +7330,7 @@ function CS.Barotrauma.EventObjectiveAction.UpdateProjSpecific() end
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.EventObjectiveAction.IsFinished(goToLabel) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -9085,6 +9103,8 @@ function CS.Barotrauma.SalvageMission.TryShowRetrievedMessage() end
 
 ---@private
 ---@param message Barotrauma.LocalizedString
+---@return nil
+---@return Barotrauma.LocalizedString # message
 function CS.Barotrauma.SalvageMission.HandleMessage(message) end
 
 ---@param msg Barotrauma.Networking.IReadMessage
@@ -9423,12 +9443,14 @@ function CS.Barotrauma.SubmarineEncounterMission.__new(prefab, locations, sub) e
 ---@overload fun(Color?: Microsoft.Xna.Framework.Color | nil, Thickness?: System.Single, Expand?: System.Single): Barotrauma.Strikethrough
 CS.Barotrauma.Strikethrough = {}
 
----@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, lineHeight: System.Single, textColor: Microsoft.Xna.Framework.Color, advanceUnit: Microsoft.Xna.Framework.Vector2, lineStart: Microsoft.Xna.Framework.Vector2, lineEnd: Microsoft.Xna.Framework.Vector2)
+---@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, lineHeight: System.Single, textColor: Microsoft.Xna.Framework.Color, advanceUnit: Microsoft.Xna.Framework.Vector2, lineStart: Microsoft.Xna.Framework.Vector2, lineEnd: Microsoft.Xna.Framework.Vector2): nil, System.Single
 ---@param sb Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param lineHeight System.Single
 ---@param textColor Microsoft.Xna.Framework.Color
 ---@param lineStart Microsoft.Xna.Framework.Vector2
 ---@param lineEnd Microsoft.Xna.Framework.Vector2
+---@return nil
+---@return System.Single # lineHeight
 function CS.Barotrauma.Strikethrough.Draw(sb, lineHeight, textColor, lineStart, lineEnd) end
 
 ---@param Color? Microsoft.Xna.Framework.Color | nil
@@ -9500,6 +9522,13 @@ function CS.Barotrauma.ScalableFont.DynamicRenderAtlas(gd, character) end
 ---@param lineNum System.Int32
 ---@param currentPos Microsoft.Xna.Framework.Vector2
 ---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # advanceUnit
+---@return Microsoft.Xna.Framework.Vector2 # position
+---@return Microsoft.Xna.Framework.Vector2 # scale
+---@return System.Single # lineWidth
+---@return Microsoft.Xna.Framework.Vector2 # currentLineOffset
+---@return System.Int32 # lineNum
+---@return Microsoft.Xna.Framework.Vector2 # currentPos
 ---@return System.UInt32 # charIndex
 ---@return System.Boolean # isNewLine
 function CS.Barotrauma.ScalableFont.HandleNewLineAndAlignment(text, advanceUnit, position, scale, alignment, i, lineWidth, currentLineOffset, lineNum, currentPos) end
@@ -9535,7 +9564,7 @@ function CS.Barotrauma.ScalableFont.ApplyUpperCase(text, forceUpperCase) end
 ---@param scale? System.Single
 function CS.Barotrauma.ScalableFont.DrawChar(sb, italics, gd, currentPos, scale) end
 
----@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: Microsoft.Xna.Framework.Vector2, se: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil)
+---@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: Microsoft.Xna.Framework.Vector2, se: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil): nil, (System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil)
 ---@param sb Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param text System.String
 ---@param position Microsoft.Xna.Framework.Vector2
@@ -9550,6 +9579,8 @@ function CS.Barotrauma.ScalableFont.DrawChar(sb, italics, gd, currentPos, scale)
 ---@param alignment? Barotrauma.Alignment
 ---@param forceUpperCase? Barotrauma.ForceUpperCase
 ---@param strikethrough? Barotrauma.Strikethrough | nil
+---@return nil
+---@return System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil # richTextData
 function CS.Barotrauma.ScalableFont.DrawStringWithColors(sb, text, position, color, rotation, origin, scale, se, layerDepth, richTextData, rtdOffset, alignment, forceUpperCase, strikethrough) end
 
 ---@nodiscard
@@ -9956,6 +9987,7 @@ function CS.Barotrauma.CargoManager.FindReusableCargoContainers(subs, cargoRooms
 ---@param cargoRoomOrSpawnPoint Barotrauma.ISpatialEntity
 ---@param availableContainers System.Collections.Generic.List<Barotrauma.Items.Components.ItemContainer>
 ---@return Barotrauma.Items.Components.ItemContainer
+---@return System.Collections.Generic.List<Barotrauma.Items.Components.ItemContainer> # availableContainers
 ---@return System.Boolean # wasNewContainerSpawned
 function CS.Barotrauma.CargoManager.GetOrCreateCargoContainerFor(item, cargoRoomOrSpawnPoint, availableContainers) end
 
@@ -11878,6 +11910,8 @@ function CS.Barotrauma.GameSession.PlaceSubAtInitialPosition(sub, level, placeAt
 ---@param outpost Barotrauma.Submarine
 ---@param locationType Barotrauma.LocationType
 ---@param outpostPort Barotrauma.Items.Components.DockingPort
+---@return nil
+---@return Barotrauma.Items.Components.DockingPort # outpostPort
 function CS.Barotrauma.GameSession.CreateDockingPortExtensionIfNeeded(sub, outpost, locationType, outpostPort) end
 
 ---@param deltaTime System.Single
@@ -13119,7 +13153,7 @@ function CS.Barotrauma.GUI.UpdateMessages(deltaTime) end
 ---@param deltaTime System.Single
 function CS.Barotrauma.GUI.UpdateSavingIndicator(deltaTime) end
 
----@overload fun(spriteBatch: Microsoft.Xna.Framework.Graphics.SpriteBatch, worldPosition: Microsoft.Xna.Framework.Vector2, cam: Barotrauma.Camera, visibleRange: Barotrauma.Range<System.Single>, sprite: Barotrauma.Sprite, color: Microsoft.Xna.Framework.Color, createOffset?: System.Boolean, scaleMultiplier?: System.Single, overrideAlpha?: System.Single | nil, label?: Barotrauma.LocalizedString)
+---@overload fun(spriteBatch: Microsoft.Xna.Framework.Graphics.SpriteBatch, worldPosition: Microsoft.Xna.Framework.Vector2, cam: Barotrauma.Camera, visibleRange: Barotrauma.Range<System.Single>, sprite: Barotrauma.Sprite, color: Microsoft.Xna.Framework.Color, createOffset?: System.Boolean, scaleMultiplier?: System.Single, overrideAlpha?: System.Single | nil, label?: Barotrauma.LocalizedString): nil, Microsoft.Xna.Framework.Vector2, Barotrauma.Range<System.Single>, Microsoft.Xna.Framework.Color
 ---@param spriteBatch Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param worldPosition Microsoft.Xna.Framework.Vector2
 ---@param cam Barotrauma.Camera
@@ -13161,6 +13195,8 @@ function CS.Barotrauma.GUI.DrawString(sb, pos, text, color, backgroundColor, bac
 ---@param backgroundPadding? System.Int32
 ---@param font? Barotrauma.GUIFont
 ---@param depth? System.Single
+---@return nil
+---@return System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil # richTextData
 function CS.Barotrauma.GUI.DrawStringWithColors(sb, pos, text, color, richTextData, backgroundColor, backgroundPadding, font, depth) end
 
 ---@param sb Microsoft.Xna.Framework.Graphics.SpriteBatch
@@ -13652,6 +13688,8 @@ function CS.Barotrauma.GUIColorPicker.CreateGradientTexture(data, width, height)
 ---@param width System.Int32
 ---@param height System.Int32
 ---@param algorithm fun(arg1: System.Single, arg2: System.Single): Microsoft.Xna.Framework.Color
+---@return nil
+---@return Microsoft.Xna.Framework.Color[] # data
 function CS.Barotrauma.GUIColorPicker.GenerateGradient(data, width, height, algorithm) end
 
 ---@private
@@ -13872,6 +13910,7 @@ function CS.Barotrauma.GUIComponent.GetColor(state) end
 ---@param targetColor Microsoft.Xna.Framework.Color
 ---@param blendedColor Microsoft.Xna.Framework.Color
 ---@return Microsoft.Xna.Framework.Color
+---@return Microsoft.Xna.Framework.Color # blendedColor
 function CS.Barotrauma.GUIComponent.GetBlendedColor(targetColor, blendedColor) end
 
 ---@protected
@@ -14109,6 +14148,7 @@ function CS.Barotrauma.GUIContextMenu.OnSelected(_, data) end
 ---@param label Barotrauma.LocalizedString
 ---@param font Barotrauma.ScalableFont
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Point # size
 function CS.Barotrauma.GUIContextMenu.InflateSize(size, label, font) end
 
 ---@protected
@@ -14993,9 +15033,9 @@ function CS.Barotrauma.GUIFont.GetFontForStr(str) end
 ---@param strikethrough? Barotrauma.Strikethrough | nil
 function CS.Barotrauma.GUIFont.DrawString(sb, text, position, color, forceUpperCase, italics, strikethrough) end
 
----@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: Microsoft.Xna.Framework.Vector2, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil)
----@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: Barotrauma.LocalizedString, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: System.Single, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil)
----@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: System.Single, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil)
+---@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: Microsoft.Xna.Framework.Vector2, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil): nil, (System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil)
+---@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: Barotrauma.LocalizedString, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: System.Single, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil): nil, (System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil)
+---@overload fun(sb: Microsoft.Xna.Framework.Graphics.SpriteBatch, text: System.String, position: Microsoft.Xna.Framework.Vector2, color: Microsoft.Xna.Framework.Color, rotation: System.Single, origin: Microsoft.Xna.Framework.Vector2, scale: System.Single, spriteEffects: Microsoft.Xna.Framework.Graphics.SpriteEffects, layerDepth: System.Single, richTextData: System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil, rtdOffset?: System.Int32, alignment?: Barotrauma.Alignment, forceUpperCase?: Barotrauma.ForceUpperCase, strikethrough?: Barotrauma.Strikethrough | nil): nil, (System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil)
 ---@param sb Microsoft.Xna.Framework.Graphics.SpriteBatch
 ---@param text Barotrauma.LocalizedString
 ---@param position Microsoft.Xna.Framework.Vector2
@@ -15010,6 +15050,8 @@ function CS.Barotrauma.GUIFont.DrawString(sb, text, position, color, forceUpperC
 ---@param alignment? Barotrauma.Alignment
 ---@param forceUpperCase? Barotrauma.ForceUpperCase
 ---@param strikethrough? Barotrauma.Strikethrough | nil
+---@return nil
+---@return System.Collections.Immutable.ImmutableArray<Barotrauma.RichTextData> | nil # richTextData
 function CS.Barotrauma.GUIFont.DrawStringWithColors(sb, text, position, color, rotation, origin, scale, spriteEffects, layerDepth, richTextData, rtdOffset, alignment, forceUpperCase, strikethrough) end
 
 ---@nodiscard
@@ -15560,11 +15602,13 @@ function CS.Barotrauma.GUITextBlock.GetAllCaretPositions() end
 ---@nodiscard
 ---@param pos Microsoft.Xna.Framework.Vector2
 ---@return System.Int32
+---@return Microsoft.Xna.Framework.Vector2 # pos
 function CS.Barotrauma.GUITextBlock.GetCaretIndexFromScreenPos(pos) end
 
 ---@nodiscard
 ---@param pos Microsoft.Xna.Framework.Vector2
 ---@return System.Int32
+---@return Microsoft.Xna.Framework.Vector2 # pos
 function CS.Barotrauma.GUITextBlock.GetCaretIndexFromLocalPos(pos) end
 
 ---@protected
@@ -20907,6 +20951,8 @@ function CS.Barotrauma.Hull.SharedStatusWrite(msg) end
 ---@private
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param backgroundSectionsEventData Barotrauma.Hull.BackgroundSectionsEventData
+---@return nil
+---@return Barotrauma.Hull.BackgroundSectionsEventData # backgroundSectionsEventData
 function CS.Barotrauma.Hull.SharedBackgroundSectionsWrite(msg, backgroundSectionsEventData) end
 
 ---@private
@@ -20958,6 +21004,8 @@ function CS.Barotrauma.Hull.GetConnectedHulls(includingThis, searchDepth, ignore
 ---@param step System.Int32
 ---@param searchDepth System.Int32
 ---@param ignoreClosedGaps? System.Boolean
+---@return nil
+---@return System.Int32 # step
 function CS.Barotrauma.Hull.GetAdjacentHulls(connectedHulls, step, searchDepth, ignoreClosedGaps) end
 
 ---@nodiscard
@@ -22024,6 +22072,8 @@ function CS.Barotrauma.LevelGenerationParams.DrawWaterParticles(spriteBatch, cam
 ---@param offset Microsoft.Xna.Framework.Vector2
 ---@param velocity Microsoft.Xna.Framework.Vector2
 ---@param deltaTime System.Single
+---@return nil
+---@return Microsoft.Xna.Framework.Vector2 # offset
 function CS.Barotrauma.LevelGenerationParams.UpdateWaterParticleOffset(offset, velocity, deltaTime) end
 
 ---@nodiscard
@@ -23222,6 +23272,8 @@ function CS.Barotrauma.MapEntity.GetLinkedEntities(generic0, list, maxDepth, fil
 ---@param depth System.Int32
 ---@param maxDepth? System.Int32 | nil
 ---@param filter? fun(arg: T): System.Boolean
+---@return nil
+---@return System.Int32 # depth
 function CS.Barotrauma.MapEntity.GetLinkedEntitiesRecursive(generic0, mapEntity, linkedTargets, depth, maxDepth, filter) end
 
 ---@param prefab Barotrauma.MapEntityPrefab
@@ -25112,6 +25164,7 @@ function CS.Barotrauma.SubmarineInfo.GetSubCrushDepth() end
 ---@param subInfo Barotrauma.SubmarineInfo
 ---@param pendingSubInfo Barotrauma.SubmarineInfo.PendingSubInfo
 ---@return System.Single
+---@return Barotrauma.SubmarineInfo.PendingSubInfo # pendingSubInfo
 function CS.Barotrauma.SubmarineInfo.GetSubCrushDepth(subInfo, pendingSubInfo) end
 
 ---@nodiscard
@@ -25339,6 +25392,8 @@ function CS.Barotrauma.SubmarinePreview.BakeItemComponents(prefab, rect, color, 
 ---@private
 ---@param prefabConfigElement System.Xml.Linq.XElement
 ---@param scale System.Single
+---@return nil
+---@return System.Single # scale
 function CS.Barotrauma.SubmarinePreview.ParseUpgrades(prefabConfigElement, scale) end
 
 ---@private
@@ -27285,6 +27340,8 @@ function CS.Barotrauma.EventEditorScreen.AddSpecial(type) end
 ---@param hadNodes System.Boolean
 ---@param parent? Barotrauma.EditorNode
 ---@param ident? System.Int32
+---@return nil
+---@return System.Boolean # hadNodes
 function CS.Barotrauma.EventEditorScreen.CreateNodes(element, hadNodes, parent, ident) end
 
 ---@private
@@ -29885,6 +29942,7 @@ function CS.Barotrauma.SettingsMenu.HandleAlErrors(message) end
 ---@param current System.String
 ---@return nil
 ---@return System.Collections.Generic.IReadOnlyList<System.String> # list
+---@return System.String # current
 function CS.Barotrauma.SettingsMenu.GetAudioDevices(listSpecifier, defaultSpecifier, current) end
 
 ---@private
@@ -30253,18 +30311,21 @@ CS.Barotrauma.DecorativeSprite = {}
 ---@param randomOffsetMultiplier Microsoft.Xna.Framework.Vector2
 ---@param rotation? System.Single
 ---@return Microsoft.Xna.Framework.Vector2
+---@return System.Single # offsetState
 function CS.Barotrauma.DecorativeSprite.GetOffset(offsetState, randomOffsetMultiplier, rotation) end
 
 ---@nodiscard
 ---@param rotationState System.Single
 ---@param randomRotationFactor System.Single
 ---@return System.Single
+---@return System.Single # rotationState
 function CS.Barotrauma.DecorativeSprite.GetRotation(rotationState, randomRotationFactor) end
 
 ---@nodiscard
 ---@param scaleState System.Single
 ---@param randomScaleModifier System.Single
 ---@return Microsoft.Xna.Framework.Vector2
+---@return System.Single # scaleState
 function CS.Barotrauma.DecorativeSprite.GetScale(scaleState, randomScaleModifier) end
 
 ---@private
@@ -30272,6 +30333,7 @@ function CS.Barotrauma.DecorativeSprite.GetScale(scaleState, randomScaleModifier
 ---@param state System.Single
 ---@param speed System.Single
 ---@return Microsoft.Xna.Framework.Vector2
+---@return System.Single # state
 function CS.Barotrauma.DecorativeSprite.GetNoiseVector(state, speed) end
 
 ---@param spriteGroups System.Collections.Immutable.ImmutableDictionary<System.Int32, System.Collections.Immutable.ImmutableArray<Barotrauma.DecorativeSprite>>
@@ -30475,6 +30537,9 @@ function CS.Barotrauma.Sprite.ToString() end
 ---@private
 ---@param sourceVector Microsoft.Xna.Framework.Vector4
 ---@param shouldReturn System.Boolean
+---@return nil
+---@return Microsoft.Xna.Framework.Vector4 # sourceVector
+---@return System.Boolean # shouldReturn
 function CS.Barotrauma.Sprite.LoadTexture(sourceVector, shouldReturn) end
 
 ---@private
@@ -40856,22 +40921,25 @@ function CS.Barotrauma.ContentXElement.GetAttributeBool(key, def) end
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Point
 ---@return Microsoft.Xna.Framework.Point
+---@return Microsoft.Xna.Framework.Point # def
 function CS.Barotrauma.ContentXElement.GetAttributePoint(key, def) end
 
 ---@nodiscard
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Vector2
 ---@return Microsoft.Xna.Framework.Vector2
+---@return Microsoft.Xna.Framework.Vector2 # def
 function CS.Barotrauma.ContentXElement.GetAttributeVector2(key, def) end
 
 ---@nodiscard
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Vector4
 ---@return Microsoft.Xna.Framework.Vector4
+---@return Microsoft.Xna.Framework.Vector4 # def
 function CS.Barotrauma.ContentXElement.GetAttributeVector4(key, def) end
 
 ---@nodiscard
----@overload fun(key: System.String, def: Microsoft.Xna.Framework.Color): Microsoft.Xna.Framework.Color
+---@overload fun(key: System.String, def: Microsoft.Xna.Framework.Color): Microsoft.Xna.Framework.Color, Microsoft.Xna.Framework.Color
 ---@param key System.String
 ---@return Microsoft.Xna.Framework.Color | nil
 function CS.Barotrauma.ContentXElement.GetAttributeColor(key) end
@@ -40886,6 +40954,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeColorArray(key, def) end
 ---@param key System.String
 ---@param def Microsoft.Xna.Framework.Rectangle
 ---@return Microsoft.Xna.Framework.Rectangle
+---@return Microsoft.Xna.Framework.Rectangle # def
 function CS.Barotrauma.ContentXElement.GetAttributeRect(key, def) end
 
 ---@nodiscard
@@ -40898,6 +40967,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeVersion(key, def) end
 ---@param key System.String
 ---@param def Barotrauma.Range<System.Int32>
 ---@return Barotrauma.Range<System.Int32>
+---@return Barotrauma.Range<System.Int32> # def
 function CS.Barotrauma.ContentXElement.GetAttributeRange(key, def) end
 
 ---@nodiscard
@@ -40947,6 +41017,7 @@ function CS.Barotrauma.ContentXElement.ToString() end
 ---@param key System.String
 ---@param def T
 ---@return T
+---@return T # def
 function CS.Barotrauma.ContentXElement.GetAttributeEnum(generic0, key, def) end
 
 ---@nodiscard
@@ -40965,6 +41036,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeEnumArray(generic0, key, def)
 ---@param key System.String
 ---@param def System.ValueTuple<T1, T2>
 ---@return System.ValueTuple<T1, T2>
+---@return System.ValueTuple<T1, T2> # def
 function CS.Barotrauma.ContentXElement.GetAttributeTuple(generic0, generic1, key, def) end
 
 ---@nodiscard
@@ -40975,6 +41047,7 @@ function CS.Barotrauma.ContentXElement.GetAttributeTuple(generic0, generic1, key
 ---@param key System.String
 ---@param def System.ValueTuple<T1, T2>[]
 ---@return System.ValueTuple<T1, T2>[]
+---@return System.ValueTuple<T1, T2>[] # def
 function CS.Barotrauma.ContentXElement.GetAttributeTupleArray(generic0, generic1, key, def) end
 
 ---@param contentPackage Barotrauma.ContentPackage
@@ -41496,6 +41569,7 @@ CS.Barotrauma.AfflictionAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.AfflictionAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41528,11 +41602,12 @@ function CS.Barotrauma.BinaryOptionAction.GetSubActions() end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.BinaryOptionAction.IsFinished(goTo) end
 
 ---@protected
 ---@nodiscard
----@overload fun(goTo: System.String): System.Boolean
+---@overload fun(goTo: System.String): System.Boolean, System.String
 ---@return System.Boolean
 function CS.Barotrauma.BinaryOptionAction.DetermineFinished() end
 
@@ -41571,6 +41646,7 @@ CS.Barotrauma.CancelEventAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.CancelEventAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41731,6 +41807,7 @@ function CS.Barotrauma.CombatAction.Update(deltaTime) end
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.CombatAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41754,6 +41831,7 @@ CS.Barotrauma.EventAction = {}
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.EventAction.IsFinished(goToLabel) end
 
 ---@nodiscard
@@ -41809,6 +41887,7 @@ CS.Barotrauma.OnRoundEndAction = {}
 ---@nodiscard
 ---@param goToLabel System.String
 ---@return System.Boolean
+---@return System.String # goToLabel
 function CS.Barotrauma.OnRoundEndAction.IsFinished(goToLabel) end
 
 ---@param deltaTime System.Single
@@ -41837,6 +41916,7 @@ CS.Barotrauma.PersistentTagCharacterAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.PersistentTagCharacterAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41874,6 +41954,7 @@ CS.Barotrauma.SetEventStateAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.SetEventStateAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41924,6 +42005,7 @@ CS.Barotrauma.StatusEffectAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.StatusEffectAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41952,6 +42034,7 @@ CS.Barotrauma.TriggerEventAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.TriggerEventAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -41977,6 +42060,7 @@ CS.Barotrauma.UnhideSubmarineEncounterAction = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.UnhideSubmarineEncounterAction.IsFinished(goTo) end
 
 ---@param shouldEndConversations? System.Boolean
@@ -45066,6 +45150,8 @@ function CS.Barotrauma.OutpostGenerator.GenerateFromModules(generationParams, ou
 ---@param idOffset System.Int32
 ---@param useGapWithRect? Microsoft.Xna.Framework.Rectangle | nil
 ---@param forcePreviousGap? Barotrauma.Gap
+---@return nil
+---@return System.Int32 # idOffset
 function CS.Barotrauma.OutpostGenerator.LoadModule(sub, selectedModule, moduleIndex, generationParams, idOffset, useGapWithRect, forcePreviousGap) end
 
 ---@private
@@ -45183,6 +45269,8 @@ function CS.Barotrauma.OutpostGenerator.GetRandomModule(modules, moduleFlag, loc
 ---@param startModule Barotrauma.PlacedModule
 ---@param allModules System.Collections.Generic.IEnumerable<Barotrauma.PlacedModule>
 ---@param subsequentModules System.Collections.Generic.List<Barotrauma.PlacedModule>
+---@return nil
+---@return System.Collections.Generic.List<Barotrauma.PlacedModule> # subsequentModules
 function CS.Barotrauma.OutpostGenerator.GetSubsequentModules(startModule, allModules, subsequentModules) end
 
 ---@nodiscard
@@ -47026,6 +47114,8 @@ CS.Barotrauma.GameSettings = {}
 function CS.Barotrauma.GameSettings.Init() end
 
 ---@param newConfig Barotrauma.GameSettings.Config
+---@return nil
+---@return Barotrauma.GameSettings.Config # newConfig
 function CS.Barotrauma.GameSettings.SetCurrentConfig(newConfig) end
 
 function CS.Barotrauma.GameSettings.SaveCurrentConfig() end
@@ -47915,6 +48005,8 @@ function CS.Barotrauma.TextManager.GetWithVariables(tag, ...) end
 ---@param description Barotrauma.LocalizedString
 ---@param descriptionElement System.Xml.Linq.XElement
 ---@param customTagReplacer? fun(arg: System.String): System.String
+---@return nil
+---@return Barotrauma.LocalizedString # description
 function CS.Barotrauma.TextManager.ConstructDescription(description, descriptionElement, customTagReplacer) end
 
 ---@nodiscard
@@ -53790,6 +53882,7 @@ CS.Barotrauma.EventAction.SubactionGroup = {}
 ---@nodiscard
 ---@param goTo System.String
 ---@return System.Boolean
+---@return System.String # goTo
 function CS.Barotrauma.EventAction.SubactionGroup.IsFinished(goTo) end
 
 ---@nodiscard
@@ -54610,6 +54703,7 @@ function CS.Barotrauma.GameSettings.Config.GetDefault() end
 ---@param element System.Xml.Linq.XElement
 ---@param fallback? Barotrauma.GameSettings.Config | nil
 ---@return Barotrauma.GameSettings.Config
+---@return Barotrauma.GameSettings.Config | nil # fallback
 function CS.Barotrauma.GameSettings.Config.FromElement(element, fallback) end
 
 ---@enum Barotrauma.DelayedEffect.DelayTypes
@@ -55050,6 +55144,7 @@ function CS.Barotrauma.GameSettings.Config.GraphicsSettings.GetDefault() end
 ---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param fallback? Barotrauma.GameSettings.Config.GraphicsSettings | nil
 ---@return Barotrauma.GameSettings.Config.GraphicsSettings
+---@return Barotrauma.GameSettings.Config.GraphicsSettings | nil # fallback
 function CS.Barotrauma.GameSettings.Config.GraphicsSettings.FromElements(elements, fallback) end
 
 ---@class Barotrauma.GameSettings.Config.AudioSettings: System.ValueType
@@ -55078,6 +55173,7 @@ function CS.Barotrauma.GameSettings.Config.AudioSettings.GetDefault() end
 ---@param elements System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>
 ---@param fallback? Barotrauma.GameSettings.Config.AudioSettings | nil
 ---@return Barotrauma.GameSettings.Config.AudioSettings
+---@return Barotrauma.GameSettings.Config.AudioSettings | nil # fallback
 function CS.Barotrauma.GameSettings.Config.AudioSettings.FromElements(elements, fallback) end
 
 ---@class Barotrauma.GameSettings.Config.KeyMapping: System.ValueType

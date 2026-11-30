@@ -87,6 +87,8 @@ CS.Barotrauma.Networking.ChatMessage = {}
 
 ---@param segmentTableWriter Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment> # segmentTableWriter
 function CS.Barotrauma.Networking.ChatMessage.ClientWrite(segmentTableWriter, msg) end
 
 ---@param msg Barotrauma.Networking.IReadMessage
@@ -799,6 +801,7 @@ function CS.Barotrauma.Networking.GameClient.WriteEventErrorData(error, expected
 ---@param errorMsg System.String
 ---@param e System.Exception
 ---@return nil
+---@return System.String # errorMsg
 ---@return Barotrauma.Entity # causingEntity
 function CS.Barotrauma.Networking.GameClient.AppendExceptionInfo(errorMsg, e) end
 
@@ -839,6 +842,8 @@ function CS.Barotrauma.Networking.ClientEntityEventManager.CreateEvent(entity, e
 ---@param segmentTable Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
 ---@param serverConnection Barotrauma.Networking.NetworkConnection
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment> # segmentTable
 function CS.Barotrauma.Networking.ClientEntityEventManager.Write(segmentTable, msg, serverConnection) end
 
 ---@nodiscard
@@ -933,6 +938,8 @@ CS.Barotrauma.Networking.OrderChatMessage = {}
 
 ---@param segmentTableWriter Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment>
 ---@param msg Barotrauma.Networking.IWriteMessage
+---@return nil
+---@return Barotrauma.Networking.SegmentTableWriter<Barotrauma.Networking.ClientNetSegment> # segmentTableWriter
 function CS.Barotrauma.Networking.OrderChatMessage.ClientWrite(segmentTableWriter, msg) end
 
 ---@nodiscard

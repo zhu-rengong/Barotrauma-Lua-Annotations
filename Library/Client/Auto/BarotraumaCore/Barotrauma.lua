@@ -67,6 +67,7 @@ CS.Barotrauma.Identifier = {}
 ---@nodiscard
 ---@param id Barotrauma.Identifier
 ---@return Barotrauma.Identifier
+---@return Barotrauma.Identifier # id
 function CS.Barotrauma.Identifier.IfEmpty(id) end
 
 ---@nodiscard
@@ -74,6 +75,8 @@ function CS.Barotrauma.Identifier.IfEmpty(id) end
 ---@param subStr Barotrauma.Identifier
 ---@param newStr Barotrauma.Identifier
 ---@return Barotrauma.Identifier
+---@return Barotrauma.Identifier # subStr
+---@return Barotrauma.Identifier # newStr
 function CS.Barotrauma.Identifier.Replace(subStr, newStr) end
 
 ---@nodiscard
@@ -111,7 +114,7 @@ function CS.Barotrauma.Identifier.AppendIfMissing(suffix) end
 function CS.Barotrauma.Identifier.RemoveFromEnd(suffix) end
 
 ---@nodiscard
----@overload fun(id: Barotrauma.Identifier): System.Boolean
+---@overload fun(id: Barotrauma.Identifier): System.Boolean, Barotrauma.Identifier
 ---@param str System.String
 ---@return System.Boolean
 function CS.Barotrauma.Identifier.Contains(str) end
@@ -231,6 +234,7 @@ function CS.Barotrauma.MathUtils.EaseOut(t) end
 ---@param smoothTime System.Single
 ---@param deltaTime System.Single
 ---@return System.Single
+---@return System.Single # velocity
 function CS.Barotrauma.MathUtils.SmoothDamp(current, target, velocity, smoothTime, deltaTime) end
 
 ---@nodiscard
@@ -840,6 +844,7 @@ CS.Barotrauma.Range = {}
 ---@generic T
 ---@param v T
 ---@return System.Boolean
+---@return T # v
 function CS.Barotrauma.Range.Contains(v) end
 
 ---@private
